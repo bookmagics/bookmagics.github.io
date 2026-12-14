@@ -8,6 +8,7 @@ const PARA_THEMES = {
   night:  { label: 'Yulduzlar ertagi', head: 'Yulduzlar ostidagi suhbat' },
   study:  { label: 'Mulohaza sahifasi', head: 'Sham yorug‘ida o‘qing' },
   deco:   { label: 'Jaz davri', head: 'Yashil chiroq tomon' },
+  grief:  { label: 'Qayg‘uli muhabbat', head: 'Kuygan maktubdan qolgan satrlar' },
 };
 const WC = 'Wikimedia Commons';
 const PARAS = [
@@ -43,6 +44,12 @@ Kechasi Iona otxonaga chiqadi. Ot pichan kavshab turibdi.
 Otcha kavshab turib, quloq soladi va xo‘jayinining qo‘llariga iliq nafas puflaydi.
 Iona berilib ketadi va ==unga hammasini aytib beradi...==` },
 
+  { theme: 'grief', title: 'Shamolli tepaliklar', orig: 'Wuthering Heights', author: 'Emili Bronte',
+    img: [['John Atkinson Grimshaw - A Wet Moon, Putney Road (1886).jpg', 'J. A. Grimshou, «Yomg‘irli oy» (1886)'], ['Person reading an open book with fallen leaves outdoors during autumn.jpg', 'Kuzgi kitob — ' + WC]],
+    text: `— U mendan ko‘ra ko‘proq men o‘zimman. ==Qalblarimiz nimadan yaratilgan bo‘lmasin, uniki va meniki bir xil.==
+Bu dunyodagi eng katta g‘amlarim — Xitklifning g‘amlari edi; men ularning har birini boshidan kuzatib, o‘zim his qildim. Hayotimdagi eng buyuk fikr — u. ==Agar hamma narsa yo‘q bo‘lib, faqat u qolsa, men ham borligimcha qolaveraman;== agar hamma narsa qolib, u yo‘q bo‘lsa, ==butun olam menga begona bo‘lib qoladi.==
+Mening Lintonga muhabbatim o‘rmondagi barglarga o‘xshaydi: qish daraxtlarni o‘zgartirgandek, vaqt uni ham o‘zgartiradi. Xitklifga muhabbatim esa ==yer ostidagi mangu qoyalarga== o‘xshaydi: ko‘zni quvontirmaydi, lekin usiz bo‘lmaydi. ==Nelli, men — Xitklifman!==` },
+
   { theme: 'study', title: 'Bechoralar', orig: 'Les Misérables', author: 'Viktor Gyugo',
     img: [['Emile Bayard - Cosette.jpg', 'E. Bayar, Kozetta (1862)'], ['Kerze_--_2021_--_5335.jpg', 'Sham — D. Rabich, ' + WC]],
     text: `— Do‘stim, — dedi yepiskop, — ketishdan oldin mana bu shamdonlaringizni oling. Ular ham sizniki.
@@ -51,11 +58,11 @@ Keyin u Jan Valjanga yaqinlashib, past ovozda dedi:
 Jan Valjan hech qanday va’da berganini eslamasdi; u gangib qolgan edi. Yepiskop esa tantanali ohangda davom etdi:
 — Jan Valjan, birodarim, ==siz endi yovuzlikka emas, ezgulikka tegishlisiz.== Men sizning qalbingizni sotib olyapman; ==uni qora o‘ylardan tortib olib, Xudoga topshiryapman.==` },
 
-  { theme: 'love', title: 'Shamolli tepaliklar', orig: 'Wuthering Heights', author: 'Emili Bronte',
-    img: [['Top Withins, Stanbury Moor - geograph.org.uk - 3759809.jpg', 'Top-Uitins, Yorkshir — ' + WC], ['Path across the moor (5909593412).jpg', 'Yorkshir yaylovlari — ' + WC]],
-    text: `— U mendan ko‘ra ko‘proq men o‘zimman. ==Qalblarimiz nimadan yaratilgan bo‘lmasin, uniki va meniki bir xil.==
-Bu dunyodagi eng katta g‘amlarim — Xitklifning g‘amlari edi; men ularning har birini boshidan kuzatib, o‘zim his qildim. Hayotimdagi eng buyuk fikr — u. ==Agar hamma narsa yo‘q bo‘lib, faqat u qolsa, men ham borligimcha qolaveraman;== agar hamma narsa qolib, u yo‘q bo‘lsa, ==butun olam menga begona bo‘lib qoladi.==
-Mening Lintonga muhabbatim o‘rmondagi barglarga o‘xshaydi: qish daraxtlarni o‘zgartirgandek, vaqt uni ham o‘zgartiradi. Xitklifga muhabbatim esa ==yer ostidagi mangu qoyalarga== o‘xshaydi: ko‘zni quvontirmaydi, lekin usiz bo‘lmaydi. ==Nelli, men — Xitklifman!==` },
+  { theme: 'deco', title: 'Buyuk Getsbi', orig: 'The Great Gatsby', author: 'F. Skott Fitsjerald',
+    img: [['DSC 6585 A colorful fishing boat moored at night as a lone fisherman sits on the dock watching the harbor lights.jpg', 'Tungi bandargoh — ' + WC]],
+    text: `Getsbi o‘sha ==yashil chiroqqa== ishonardi — yildan-yilga oldimizdan uzoqlashib borayotgan o‘sha jo‘shqin kelajakka.
+U o‘shanda bizdan sirg‘alib qochgan edi, ammo bu muhim emas: ertaga biz yanada tezroq yuguramiz, qo‘llarimizni yanada uzoqroqqa cho‘zamiz... Va bir go‘zal tongda —
+Shunday qilib, biz eshkak eshishda davom etamiz: ==oqimga qarshi suzayotgan qayiqlar kabi,== ==tinimsiz o‘tmish sari qaytarilib.==` },
 
   { theme: 'detect', title: 'To‘rtlik belgisi', orig: 'The Sign of the Four', author: 'Artur Konan Doyl',
     img: [['Sherlock Holmes - The Adventure of the Abbey Grange - Sidney Paget.jpg', 'Xolms va Uotson — S. Paget chizgan'], ['Sherlock Holmes and Professor Moriarty at the Reichenbach Falls - Sidney Paget.jpg', 'Raxenbax sharsharasi — S. Paget']],
@@ -66,11 +73,13 @@ Mening Lintonga muhabbatim o‘rmondagi barglarga o‘xshaydi: qish daraxtlarni 
 — ==Tomdagi tuynukdan!== — deb qichqirib yubordim.
 — Albatta. Boshqa yo‘li yo‘q edi.` },
 
-  { theme: 'deco', title: 'Buyuk Getsbi', orig: 'The Great Gatsby', author: 'F. Skott Fitsjerald',
-    img: [['DSC 6585 A colorful fishing boat moored at night as a lone fisherman sits on the dock watching the harbor lights.jpg', 'Tungi bandargoh — ' + WC]],
-    text: `Getsbi o‘sha ==yashil chiroqqa== ishonardi — yildan-yilga oldimizdan uzoqlashib borayotgan o‘sha jo‘shqin kelajakka.
-U o‘shanda bizdan sirg‘alib qochgan edi, ammo bu muhim emas: ertaga biz yanada tezroq yuguramiz, qo‘llarimizni yanada uzoqroqqa cho‘zamiz... Va bir go‘zal tongda —
-Shunday qilib, biz eshkak eshishda davom etamiz: ==oqimga qarshi suzayotgan qayiqlar kabi,== ==tinimsiz o‘tmish sari qaytarilib.==` },
+  { theme: 'grief', title: 'Romeo va Julyetta', orig: 'Romeo and Juliet', author: 'Uilyam Shekspir',
+    img: [['Frank Bernard Dicksee - Romeo and Juliet, 1884.jpg', 'F. Diksi, «Romeo va Julyetta» (1884)'], ['036 Milky Way during Perseids seen from Oeschinensee with water reflections Photo by Giles Laurent.jpg', 'Yulduzli tun — G. Laurent, ' + WC]],
+    text: `— Ey sevgilim! Ey rafiqam! Nafasingning asalini so‘rib olgan o‘lim ==go‘zalligingga hali kuch yetkaza olmabdi.== Lablaringda, yonoqlaringda hamon go‘zallik bayrog‘i qip-qizil hilpirab turibdi...
+Ey aziz Julyetta, ==nega sen hamon bunchalik go‘zalsan?==
+Men shu yerda, sen bilan qolaman va ==bu qorong‘i tun saroyidan boshqa hech qachon ketmayman.==
+Ko‘zlar, so‘nggi bor boqinglar! Qo‘llar, ==so‘nggi bor quchinglar!== Lablar, ey nafas eshiklari, pok bo‘sa bilan muhr bosinglar...
+Shunday qilib — ==bir bo‘sa bilan...==` },
 
   { theme: 'winter', title: 'Gugurt sotuvchi qizcha', orig: 'Den lille Pige med Svovlstikkerne', author: 'Hans Kristian Andersen',
     img: [['Match Girl 01.jpg', 'Gugurt sotuvchi qizcha — eski nashr rasmi'], ['Street lamps on a snowy corner of Rue Ontario at night, Montreal.jpg', 'Qorli tun — ' + WC]],
@@ -85,12 +94,6 @@ Ammo ==uning qanday go‘zal narsalarni ko‘rganini,== buvisi bilan birga Yangi
 ==Men kambag‘al, nomsiz, xunuk va kichkina bo‘lganim uchun qalbim ham, yuragim ham yo‘q deb o‘ylaysizmi?== Adashasiz! ==Mening ham sizdek qalbim bor — va xuddi sizdek to‘la yuragim bor!==
 Men siz bilan hozir na odatlar, na bu tana orqali gaplashyapman: ==mening ruhim sizning ruhingizga murojaat qilyapti== — go‘yo ikkimiz ham qabrdan o‘tib, Xudoning huzurida turgandek, ==teng holda — chunki biz tengmiz!==` },
 
-  { theme: 'winter', title: 'Shinel', orig: 'Шинель', author: 'Nikolay Gogol',
-    img: [['Carl Kollmann Saint-Pétersbourg hiver.jpg', 'K. Kolman, «Qishki Peterburg»'], ['The winter Palace (North facade) in St. Petersburg in the 19th century.jpg', 'Qishki saroy, XIX asr']],
-    text: `Faqat hazil haddan oshib, qo‘lini turtib, ishlashga qo‘yishmaganda, u: ==«Meni tinch qo‘ying, nega meni ranjitasiz?»== — derdi.
-Uning so‘zlari va ovozida g‘alati bir narsa bor edi: unda shunday achinish uyg‘otadigan nimadir jaranglardiki, yaqinda ishga kirgan bir yigit, boshqalarga qo‘shilib uni masxara qilmoqchi bo‘lgan joyida, birdan ==yuragiga nayza sanchilgandek== to‘xtab qoldi.
-Shundan keyin ham uzoq vaqt, eng quvnoq damlarida ham, ko‘z oldiga o‘sha past bo‘yli, peshonasi taqir amaldor kelaverardi. Va o‘sha yurakni ezuvchi so‘zlarda yigit boshqa so‘zlarni eshitardi: ==«Men sening birodaringman».==` },
-
   { theme: 'night', title: 'Baxtiyor Shahzoda', orig: 'The Happy Prince', author: 'Oskar Uayld',
     img: [['Plate 1 of The Happy Prince and Other Tales (1888).png', 'W. Kreyn, «Baxtiyor Shahzoda» (1888)'], ['Hirundo rustica - Barn Swallow 09.jpg', 'Qaldirg‘och — ' + WC]],
     text: `— Xayr, aziz Shahzoda! — dedi Qaldirg‘och. — Qo‘lingni o‘pishimga ruxsat berasanmi?
@@ -98,6 +101,21 @@ Shundan keyin ham uzoq vaqt, eng quvnoq damlarida ham, ko‘z oldiga o‘sha pas
 — Men Misrga ketmayapman, — dedi Qaldirg‘och. — Men O‘lim uyiga ketyapman. ==O‘lim — Uyquning ukasi-ku,== shunday emasmi?
 U Baxtiyor Shahzodani lablaridan o‘pdi va uning oyoqlari ostiga jonsiz qulab tushdi.
 O‘sha lahzada haykal ichida nimadir singandek g‘alati qarsillagan tovush eshitildi. ==Qo‘rg‘oshin yurak ikkiga bo‘linib ketgan edi.==` },
+
+  { theme: 'winter', title: 'Shinel', orig: 'Шинель', author: 'Nikolay Gogol',
+    img: [['Carl Kollmann Saint-Pétersbourg hiver.jpg', 'K. Kolman, «Qishki Peterburg»'], ['The winter Palace (North facade) in St. Petersburg in the 19th century.jpg', 'Qishki saroy, XIX asr']],
+    text: `Faqat hazil haddan oshib, qo‘lini turtib, ishlashga qo‘yishmaganda, u: ==«Meni tinch qo‘ying, nega meni ranjitasiz?»== — derdi.
+Uning so‘zlari va ovozida g‘alati bir narsa bor edi: unda shunday achinish uyg‘otadigan nimadir jaranglardiki, yaqinda ishga kirgan bir yigit, boshqalarga qo‘shilib uni masxara qilmoqchi bo‘lgan joyida, birdan ==yuragiga nayza sanchilgandek== to‘xtab qoldi.
+Shundan keyin ham uzoq vaqt, eng quvnoq damlarida ham, ko‘z oldiga o‘sha past bo‘yli, peshonasi taqir amaldor kelaverardi. Va o‘sha yurakni ezuvchi so‘zlarda yigit boshqa so‘zlarni eshitardi: ==«Men sening birodaringman».==` },
+
+  { theme: 'grief', title: 'Sehrgarlar sovg‘asi', orig: 'The Gift of the Magi', author: 'O. Genri',
+    img: [['Book-rose-and-candle-on-teak.jpg', 'Kitob, atirgul va sham — ' + WC], ['Couple sharing an umbrella in Nottingham, England.jpg', 'Bir soyabon ostida — ' + WC]],
+    text: `Della sochini sotib, Jimning soatiga oltin zanjir olgan edi. Jim esa paketni ochib, Della uzoq yillar vitrinada orzu qilib qaragan ==toshbaqa chig‘anog‘idan yasalgan taroqlarni== ko‘rdi — endi ularni taqadigan sochlar yo‘q edi.
+Della taroqlarni ko‘ksiga bosdi va nihoyat ko‘zlarini ko‘tarib, jilmayib dedi:
+— Mening sochim juda tez o‘sadi, Jim!
+Jim esa divanga cho‘kdi, qo‘llarini boshi ortiga qo‘yib kuldi:
+— Della, keling, sovg‘alarimizni bir chetga olib qo‘yaylik. Ular hozircha ishlatish uchun juda go‘zal. ==Men taroqlaringizga pul topish uchun soatimni sotdim.==
+Ular bir-biri uchun ==uyidagi eng qimmatli xazinasini== nodonlarcha qurbon qilgan ikki bola edi. Lekin shuni aytib qo‘yay: ==sovg‘a beruvchilarning eng donolari aynan shu ikkisi edi.==` },
 
   { theme: 'study', title: 'Jinoyat va jazo', orig: 'Преступление и наказание', author: 'Fyodor Dostoyevskiy',
     img: [['Moika river Griboedov Canal Adamini House Saint Petersburg.jpg', 'Peterburg kanallari — ' + WC]],
@@ -156,6 +174,10 @@ const PARA_DECOR = {
       ${Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (i + 1) / 10; return `<path d="M100 100L${(100 - Math.cos(a) * 90).toFixed(1)} ${(100 - Math.sin(a) * 90).toFixed(1)}"/>`; }).join('')}
       <path d="M10 100a90 90 0 0 1 180 0M30 100a70 70 0 0 1 140 0M50 100a50 50 0 0 1 100 0"/></g></svg>
     <div class="pd-green" aria-hidden="true"></div>`,
+  grief: `<svg class="pd-burn" aria-hidden="true"><defs><filter id="burnF" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="26"/></filter>
+      <filter id="burnG" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="26"/><feGaussianBlur stdDeviation="3"/></filter></defs>
+      <rect class="b-ember" x="0" y="0" width="100%" height="100%" filter="url(#burnG)"/><rect class="b-char" x="0" y="0" width="100%" height="100%" filter="url(#burnF)"/><rect class="b-out" x="0" y="0" width="100%" height="100%" filter="url(#burnF)"/></svg>
+    <div class="pd-embers">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 41 + 7) % 100}%;--d:${5 + (i % 5)}s;--t:${-((i * 9) % 13) / 2}s"></i>`).join('')}</div>`,
 };
 
 const markup = s => esc(s).replace(/==(.+?)==/g, '<mark>$1</mark>');
