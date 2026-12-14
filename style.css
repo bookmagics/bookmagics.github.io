@@ -607,3 +607,16 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .tabbar svg.tfl{width:26px;height:26px}
 .tabbar a.on::after{bottom:auto;top:3px}
 .tile .icon-ill svg{transform:scale(1.12);transform-origin:0 100%}
+
+/* ===== v12: icons as flat gold engravings that sit in the dark library ===== */
+.icon-ill .eng,.kmedal .eng{fill:none;stroke:#d9b45f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.icon-ill .eng .hatch,.kmedal .eng .hatch{stroke-width:.8;stroke-opacity:.65}
+.icon-ill .eng .fillg,.kmedal .eng .fillg{fill:rgba(240,208,138,.18)}
+.icon-ill .eng .dot,.kmedal .eng .dot{fill:#f0d08a;stroke:none}
+.tile .icon-ill{width:54px;height:54px;filter:drop-shadow(0 0 6px rgba(217,180,95,.28));opacity:.95}
+.tile .icon-ill svg{transform:none}
+.tile:hover .icon-ill{filter:drop-shadow(0 0 10px rgba(240,208,138,.55))}
+.tile.soon .icon-ill{opacity:.6;filter:none}
+.kmedal{background:transparent;box-shadow:0 0 0 1px rgba(217,180,95,.6),0 0 0 4px transparent,inset 0 0 0 4px rgba(217,180,95,.08)}
+.kmedal svg{width:40px;height:40px}
+.tile .tlock{opacity:.75;filter:none}
