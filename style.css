@@ -693,12 +693,12 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .pg-detect .pg-title-top{font-family:'Special Elite',monospace;font-size:15px;letter-spacing:2px;text-transform:uppercase;border-top:1px dashed #5a4224;border-bottom:1px dashed #5a4224;padding:5px 0}
 .pg-detect .pg-book{font-family:'Special Elite',monospace;font-size:22px;text-transform:uppercase;letter-spacing:1px}
 .pg-detect .pg-author{color:#5a3a16}
-.pd-hat{position:absolute;right:6px;top:36px;width:84px;opacity:.75;transform:rotate(10deg)}
+.pd-hat{position:absolute;right:8px;bottom:16px;width:80px;opacity:.7;transform:rotate(-8deg)}
 .pd-lens{position:absolute;left:-18px;bottom:110px;width:92px;opacity:.65;transform:rotate(-20deg);animation:lensDrift 14s ease-in-out infinite alternate}
-.pd-pipe{position:absolute;right:14px;bottom:70px;width:84px;opacity:.6}
+.pd-pipe{position:absolute;left:12px;bottom:22px;width:74px;opacity:.55}
 .pd-glint{animation:glintLens 4s ease-in-out infinite}
 .pd-smoke{animation:smoke 5s ease-in-out infinite}
-.pd-stamp{position:absolute;right:20px;top:88px;padding:2px 10px;border:3px double #a0221a;color:#a0221a;font:700 18px 'Special Elite',monospace;letter-spacing:3px;
+.pd-stamp{position:absolute;right:14px;top:8px;padding:1px 8px;border:3px double #a0221a;color:#a0221a;font:700 14px 'Special Elite',monospace;letter-spacing:3px;
   transform:rotate(-14deg);opacity:.55;mix-blend-mode:multiply}
 .pd-ring{position:absolute;left:22px;top:140px;width:110px;height:110px;border-radius:50%;border:7px solid rgba(110,70,30,.16);filter:blur(.6px);box-shadow:inset 0 0 6px rgba(110,70,30,.2)}
 .pd-fog{position:absolute;inset:-20%;background:radial-gradient(40% 30% at 30% 40%,rgba(255,255,255,.35),transparent 70%),radial-gradient(35% 25% at 70% 70%,rgba(255,255,255,.3),transparent 70%);
