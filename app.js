@@ -288,13 +288,66 @@ function setTab(name) {
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === name));
   document.getElementById('tabbar').classList.toggle('hidden', name === 'quiz');
 }
+/* ---------- illustrated, engraved-gold icons (original drawings) ---------- */
+const ILL = {
+  wand: `<svg viewBox="0 0 64 64"><g transform="rotate(-40 32 34)">
+      <rect x="29" y="14" width="6" height="44" rx="3" fill="url(#iWood)"/><rect x="28" y="42" width="8" height="14" rx="3" fill="url(#iWoodD)"/>
+      <rect x="27.5" y="40" width="9" height="3" rx="1.2" fill="url(#iGold)"/><rect x="27.5" y="51" width="9" height="2.4" rx="1" fill="url(#iGold)"/>
+      <path d="M30 20h4M30 27h4" stroke="#2a1606" stroke-opacity=".35"/></g>
+    <circle cx="47" cy="13" r="9" fill="url(#iGlow)"/>
+    <path d="M47 5l1.8 6.2L55 13l-6.2 1.8L47 21l-1.8-6.2L39 13l6.2-1.8z" fill="#fff6d8"/>
+    <circle cx="56" cy="24" r="1.4" fill="#ffe7a3"/><circle cx="38" cy="6" r="1.1" fill="#ffe7a3"/><circle cx="55" cy="5" r=".9" fill="#ffe7a3"/></svg>`,
+  book: `<svg viewBox="0 0 64 64">
+      <path d="M6 44c8-4 18-4 26 1 8-5 18-5 26-1v6c-8-4-18-4-26 1-8-5-18-5-26-1z" fill="url(#iLeather)"/>
+      <path d="M8 42c8-6 16-6 24-1v6c-8-5-16-5-24 0zM32 41c8-5 16-5 24 1v5c-8-5-16-5-24 0z" fill="url(#iPage)"/>
+      <path d="M12 41c5-2 10-2 16 0M12 44c5-2 10-2 16 0M36 41c6-2 11-2 16 0M36 44c6-2 11-2 16 0" stroke="#8a6a32" stroke-width=".7" fill="none"/>
+      <path d="M32 41v6" stroke="#b8863b" stroke-width="1.2"/>
+      <circle cx="32" cy="36" r="13" fill="url(#iGlow)" opacity=".7"/>
+      <path d="M30 28c-6-6-12-6-16-2 4 0 7 2 9 5 2-3 4-3 7-3z" fill="#fbf1d6" stroke="#b8863b" stroke-width=".6"/>
+      <path d="M36 20c4-6 10-7 14-4-4 1-6 3-7 6-2-2-4-2-7-2z" fill="#fbf1d6" stroke="#b8863b" stroke-width=".6"/>
+      <circle cx="42" cy="30" r="1" fill="#ffe7a3"/><circle cx="24" cy="20" r="1" fill="#ffe7a3"/></svg>`,
+  potion: `<svg viewBox="0 0 64 64">
+      <circle cx="32" cy="40" r="20" fill="url(#iGlow)" opacity=".55"/>
+      <rect x="26" y="6" width="12" height="8" rx="2" fill="url(#iCork)"/>
+      <path d="M27 14h10v8c8 3 13 10 13 18 0 10-8 17-18 17s-18-7-18-17c0-8 5-15 13-18z" fill="url(#iGlass)" stroke="#e9d6a6" stroke-width="1"/>
+      <path d="M16 40c5-3 11 1 16-1s11-4 16 0c0 9-7 15-16 15s-16-6-16-14z" fill="url(#iPotion)"/>
+      <circle cx="26" cy="46" r="2" fill="#fff3c0" opacity=".8"/><circle cx="36" cy="43" r="1.3" fill="#fff3c0" opacity=".8"/><circle cx="31" cy="50" r="1" fill="#fff3c0" opacity=".8"/>
+      <path d="M21 30c-2 4-3 7-3 10" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <rect x="25.5" y="13" width="13" height="2.6" rx="1" fill="url(#iGold)"/></svg>`,
+  key: `<svg viewBox="0 0 64 64">
+      <path d="M22 26c-8-10-18-10-20-4 4-1 7 0 9 2-4 0-7 2-8 5 4-2 8-1 11 1-3 1-5 3-5 6 5-4 10-5 14-3z" fill="url(#iWing)" stroke="#bfae88" stroke-width=".6"/>
+      <path d="M42 26c8-10 18-10 20-4-4-1-7 0-9 2 4 0 7 2 8 5-4-2-8-1-11 1 3 1 5 3 5 6-5-4-10-5-14-3z" fill="url(#iWing)" stroke="#bfae88" stroke-width=".6"/>
+      <circle cx="32" cy="24" r="9" fill="none" stroke="url(#iGold)" stroke-width="4"/>
+      <circle cx="32" cy="24" r="3" fill="url(#iGold)"/>
+      <rect x="30" y="32" width="4" height="24" rx="1.5" fill="url(#iGold)"/>
+      <path d="M34 48h6v3h-6zM34 53h4v3h-4z" fill="url(#iGold)"/>
+      <circle cx="47" cy="14" r="1.1" fill="#ffe7a3"/><circle cx="16" cy="40" r="1" fill="#ffe7a3"/></svg>`,
+  scroll: `<svg viewBox="0 0 64 64">
+      <path d="M12 12h30c3 0 5 2 5 5v32H16c-3 0-5-2-5-5V15c0-2 0-3 1-3z" fill="url(#iPage)" stroke="#a8823e" stroke-width=".8"/>
+      <path d="M10 12c-3 0-4 2-4 4s1 4 4 4h3v-5c0-2-1-3-3-3z" fill="#d9bf86" stroke="#a8823e" stroke-width=".8"/>
+      <path d="M17 22h22M17 27h20M17 32h22M17 37h14" stroke="#5a3a12" stroke-opacity=".5" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M58 4c-10 4-16 14-18 26l2 1c4-10 10-18 16-27z" fill="url(#iWing)" stroke="#bfae88" stroke-width=".6"/>
+      <path d="M40 30l-2 7" stroke="#1a0f05" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M42 50c0-5 3-7 7-7s7 2 7 7v6H42z" fill="url(#iInk)"/><rect x="44" y="40" width="10" height="4" rx="1" fill="url(#iGold)"/></svg>`,
+  gramo: `<svg viewBox="0 0 64 64">
+      <circle cx="40" cy="22" r="18" fill="url(#iGlow)" opacity=".5"/>
+      <rect x="8" y="44" width="36" height="14" rx="2" fill="url(#iWood)"/><rect x="8" y="44" width="36" height="3" fill="url(#iGold)"/><rect x="8" y="55" width="36" height="2" fill="url(#iGold)" opacity=".6"/>
+      <ellipse cx="25" cy="43" rx="14" ry="2.4" fill="#1a0f05"/><circle cx="25" cy="43" r="1.2" fill="url(#iGold)"/>
+      <path d="M36 43V34l2-4" stroke="url(#iGold)" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M37 31 L44 26 C46 16 52 8 60 6 C62 14 58 24 50 30 Z" fill="url(#iHorn)" stroke="#7a5018" stroke-width=".8"/>
+      <ellipse cx="55" cy="17" rx="5.5" ry="11.5" transform="rotate(38 55 17)" fill="url(#iHorn)" stroke="#7a5018" stroke-width=".8"/>
+      <ellipse cx="55.6" cy="16.6" rx="3.4" ry="8.6" transform="rotate(38 55.6 16.6)" fill="#3a2208" opacity=".85"/>
+      <path d="M14 30c1.6 0 2.6 1 2.6 2.6S15.6 35 14 35s-2.6-1-2.6-2.4V22l5.4-1.6" stroke="#e9c977" stroke-width="1.4" fill="none"/>
+      <path d="M24 22c1.3 0 2.2.8 2.2 2s-.9 2.1-2.2 2.1-2.2-.8-2.2-2V15l4.4-1.2" stroke="#e9c977" stroke-width="1.2" fill="none" opacity=".8"/></svg>`,
+};
+const LOCK = `<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="1.6" fill="url(#iGold)"/><path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="url(#iGold)" stroke-width="2"/><circle cx="10" cy="13" r="1.4" fill="#2a1606"/></svg>`;
 const backBtn = (to = '#home') => `<button class="back" onclick="location.hash='${to}'">‹ Orqaga</button>`;
 const tile = (icon, title, sub, onclick, cls = '') => `
-  <button class="tile ${cls}" onclick="${onclick}">
+  <button class="tile ill ${cls}" onclick="${onclick}">
     ${['tl', 'tr', 'bl', 'br'].map(p => `<svg class="fl ${p}" aria-hidden="true"><use href="#flour"/></svg>`).join('')}
-    <span class="tstar" aria-hidden="true"><svg><use href="#spark"/></svg></span>
-    <span class="medal">${svg(icon)}</span>
-    <span><b>${title}</b>${sub ? `<br><small>${sub}</small>` : ''}</span>
+    ${cls.includes('soon') ? `<span class="tlock">${LOCK}</span>` : `<span class="tstar" aria-hidden="true"><svg><use href="#spark"/></svg></span>`}
+    <span class="icon-ill" aria-hidden="true">${ILL[icon] || ''}</span>
+    <span class="tt"><b>${title}</b>${sub ? `<small>${sub}${cls.includes('soon') ? ` <i class="lk">${LOCK}</i>` : ''}</small>` : ''}</span>
   </button>`;
 function toggleSound(btn) { FX.setMuted(!FX.muted); if (!FX.muted) FX.bgm.play(); if (btn) btn.innerHTML = svg(ICON_SOUND(!FX.muted)); if (!FX.muted) FX.play('tap'); toast(FX.muted ? 'Ovoz o‘chirildi' : 'Ovoz yoqildi'); }
 
@@ -500,7 +553,7 @@ const OWL = `<svg class="owl" viewBox="0 0 80 70" aria-hidden="true">
 function medallion(score) {
   return `<div class="medal-wrap" aria-label="Jami ball: ${score}">
     <div class="nseal"><b>${score}</b><small>BALL</small>
-      <span class="ntick" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.8 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <span class="ntick" aria-hidden="true">${Array.from({ length: 9 }, (_, k) => `<i style="--d:${(k * .55).toFixed(2)}s;--x:${(Math.random() * 26 - 13).toFixed(1)}px;--s:${(1.5 + Math.random() * 2).toFixed(1)}px"></i>`).join('')}<svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.8 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     <div class="owl-perch">${OWL}</div>
   </div>`;
 }
@@ -561,16 +614,17 @@ function home() {
         <div class="quote-by">— ${esc(author)}${source ? ', ' + esc(source) : ''}</div></div>
       </div>
     </section>
-    ${getKey() ? '' : `<button class="item" style="text-align:left;color:inherit" onclick="location.hash='#settings'">
-      <span class="medal">${svg(ICON.key)}</span>
+    ${getKey() ? '' : `<button class="item keycard" style="text-align:left;color:inherit" onclick="location.hash='#settings'">
+      ${['tl', 'tr', 'bl', 'br'].map(p => `<svg class="fl ${p}" aria-hidden="true"><use href="#flour"/></svg>`).join('')}
+      <span class="kmedal" aria-hidden="true">${ILL.key}</span>
       <div class="grow"><div class="t">Bepul AI kalitni ulang</div><div class="s">2 daqiqa: Google AI Studio’dan kalit oling va shu yerga qo‘ying</div></div></button>`}
     <div class="grid">
-      ${tile(ICON.test, 'Test yechish', 'istalgan kitob', "location.hash='#books'")}
-      ${tile(ICON.cup, 'Kitoblar', 'o‘zbek va jahon', "location.hash='#books'")}
-      ${tile(ICON.chart, 'Natijalarim', h.length ? h.length + ' ta test' : '', "location.hash='#results'")}
-      ${tile(ICON.key, 'AI kalit', getKey() ? 'ulangan ✓' : 'ulanmagan', "location.hash='#settings'")}
-      ${tile(ICON.book, 'Kun paragrafi', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
-      ${tile(ICON.audio, 'Audio kitoblar', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
+      ${tile('wand', 'Test yechish', 'istalgan kitob', "location.hash='#books'")}
+      ${tile('book', 'Kitoblar', 'o‘zbek va jahon', "location.hash='#books'")}
+      ${tile('potion', 'Natijalarim', h.length ? h.length + ' ta test' : '', "location.hash='#results'")}
+      ${tile('key', 'AI kalit', getKey() ? 'ulangan ✓' : 'ulanmagan', "location.hash='#settings'")}
+      ${tile('scroll', 'Kun paragrafi', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
+      ${tile('gramo', 'Audio kitoblar', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
     </div>`, true);
   FX.revealQuote && FX.revealQuote($app);
   setTimeout(owlShow, 700);
