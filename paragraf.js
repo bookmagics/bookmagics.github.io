@@ -179,7 +179,7 @@ function paragraf(arg) {
       ${p.img[0] ? photo(p.img[0], 0) : ''}
       <div class="pg-text">
         ${p.img[1] ? photo(p.img[1], 1) : ''}
-        ${lines.map((l, i) => `<p style="--i:${i}">${markup(l)}</p>`).join('')}
+        ${lines.map((l, i) => `<p style="--i:${i}">${i === 0 && /^[A-Za-zА-Яа-яЁё]/.test(l) ? `<span class="dc">${l[0]}</span>${markup(l.slice(1))}` : markup(l)}</p>`).join('')}
       </div>
       <footer class="pg-end" style="--i:${lines.length}">
         <div class="pg-orn" aria-hidden="true">❦</div>
@@ -189,8 +189,8 @@ function paragraf(arg) {
       </footer>
     </article>
     <div class="row pg-btns">
-      <button class="btn" onclick="PICK={title:'${esc(p.title).replace(/'/g, "\\'")}',author:'${esc(p.author)}'};location.hash='#setup'">Shu kitobdan test</button>
-      <button class="btn ghost" onclick="location.hash='#home'">Bosh sahifa</button>
+      <button class="btn" onclick="PICK={title:'${esc(p.title).replace(/'/g, "\\'")}',author:'${esc(p.author)}'};location.hash='#setup'">TEST YECHISH</button>
+      <button class="btn ghost" onclick="location.hash='#home'">BOSH SAHIFA</button>
     </div>`, true);
   const pg = document.getElementById('pg');
   requestAnimationFrame(() => pg.classList.add('show'));
