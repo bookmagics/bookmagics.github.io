@@ -622,7 +622,7 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .tile .tlock{opacity:.75;filter:none}
 
 /* ===================== KUN PARAGRAFI ===================== */
-.pg{position:relative;padding:34px 22px 26px;border-radius:4px;overflow:hidden;isolation:isolate;color:#2b1d0e;
+.pg{position:relative;padding:34px 22px 26px;border-radius:4px;overflow:hidden;overflow:clip;isolation:isolate;color:#2b1d0e;
   font-family:'IM Fell English','EB Garamond',Georgia,serif;font-size:18px;line-height:1.62;
   box-shadow:0 16px 36px rgba(0,0,0,.6);animation:pgIn 1s cubic-bezier(.2,.9,.3,1) both}
 .pg .ribbon{top:0;border-radius:0 0 3px 3px}
