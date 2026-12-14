@@ -615,7 +615,7 @@ function home() {
       ${tile('book', 'Kitoblar', 'o‘zbek va jahon', "location.hash='#books'")}
       ${tile('potion', 'Natijalarim', h.length ? h.length + ' ta test' : '', "location.hash='#results'")}
       ${tile('key', 'AI kalit', getKey() ? 'ulangan ✓' : 'ulanmagan', "location.hash='#settings'")}
-      ${tile('scroll', 'Kun paragrafi', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
+      ${tile('scroll', 'Kun paragrafi', typeof dayPara === 'function' ? '«' + dayPara().title + '»' : '', "location.hash='#paragraf'")}
       ${tile('gramo', 'Audio kitoblar', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
     </div>`, true);
   FX.revealQuote && FX.revealQuote($app);
@@ -859,8 +859,9 @@ function settings() {
 function route() {
   if (QUIZ) return;
   FX.music.stop(); FX.bgm.play();
-  const h = location.hash.slice(1) || 'home';
+  const [h, arg] = (location.hash.slice(1) || 'home').split('/');
   FX.play('page');
+  if (h === 'paragraf' && typeof paragraf === 'function') return paragraf(arg);
   ({ books, setup, results, settings }[h] || home)();
 }
 window.addEventListener('beforeunload', e => { if (QUIZ) { e.preventDefault(); e.returnValue = ''; } });
