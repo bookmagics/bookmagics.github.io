@@ -382,7 +382,22 @@ const FX = (() => {
     }).catch(() => 0);
   }
   const slug = s => String(s).toLowerCase().replace(/[‘’'ʻʼ`]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const FREE = { 'o‘tkan kunlar': 'https://commons.wikimedia.org/wiki/Special:FilePath/Bygone_Days.jpg?width=400' };
+  /* Uzbek-edition covers (shop thumbnails); local covers/<slug>.jpg still wins */
+  const FREE = {
+    '1984': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/690057d0013a4.jpg.webp',
+    'o‘tkan kunlar': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/6a48bbd82c48d.jpg.webp',
+    'mehrobdan chayon': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/6a48bc94ae4d5.jpg.webp',
+    'kecha va kunduz': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/6a48bb03a225b.jpg.webp',
+    'shum bola': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/64d9150d9fc43.jpg',
+    'dunyoning ishlari': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/63d0f0415a0d8.jpg.webp',
+    'ufq': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/66bf190145413.jpg.webp',
+    'atom odatlar': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/6900a640c756a.jpg.webp',
+    'jinoyat va jazo': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/66e294e013975.jpg.webp',
+    'alkimyogar': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/693aab1239dbe.png.webp',
+    'kichkina shahzoda': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/6900a68f0742f.jpg.webp',
+    'chol va dengiz': 'https://cdn.asaxiy.uz/asaxiy-content/product/main_image/desktop/642d6f5b46406.jpg.webp',
+    'sariq devni minib': 'https://images.uzum.uz/cm490k1s99ouqbfom6kg/t_product_540_high.jpg',
+  };
   function tryImg(el, src, next) {
     const img = new Image(); img.alt = ''; img.className = 'cphoto'; img.referrerPolicy = 'no-referrer';
     img.onload = () => { el.appendChild(img); requestAnimationFrame(() => img.classList.add('ok')); };

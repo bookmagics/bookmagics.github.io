@@ -210,6 +210,9 @@ function QUILL_SCENE(kind) {
       <radialGradient id="pg" cx=".42" cy=".38" r=".8"><stop offset="0" stop-color="#fbf0d2"/><stop offset=".55" stop-color="#ecd7a4"/><stop offset=".85" stop-color="#c99f5c"/><stop offset="1" stop-color="#7a4f1e"/></radialGradient>
       <radialGradient id="ink" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1a0f05"/><stop offset=".7" stop-color="#2b1a0b"/><stop offset="1" stop-color="#2b1a0b" stop-opacity="0"/></radialGradient>
       <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#efe3c8"/><stop offset="1" stop-color="#c9b48a"/></linearGradient>
+      <radialGradient id="iwGlass" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#4a5a7a"/><stop offset=".35" stop-color="#1d2538"/><stop offset=".8" stop-color="#0a0d16"/><stop offset="1" stop-color="#05060a"/></radialGradient>
+      <radialGradient id="iwInk" cx=".45" cy=".25" r=".9"><stop offset="0" stop-color="#1a2a55"/><stop offset=".5" stop-color="#0b1230"/><stop offset="1" stop-color="#03040a"/></radialGradient>
+      <linearGradient id="iwBrass" x1="0" x2="1"><stop offset="0" stop-color="#5a3a12"/><stop offset=".25" stop-color="#c9963f"/><stop offset=".45" stop-color="#fff0c0"/><stop offset=".6" stop-color="#d9a84a"/><stop offset="1" stop-color="#4a2e0e"/></linearGradient>
       <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#1b2433"/><stop offset=".35" stop-color="#3b4a63"/><stop offset=".5" stop-color="#9fb2cf" stop-opacity=".7"/><stop offset=".65" stop-color="#2c3850"/><stop offset="1" stop-color="#121822"/></linearGradient>
     </defs>
     <g filter="url(#burn)"><rect x="14" y="12" width="352" height="214" rx="6" fill="#3a200b"/><rect x="18" y="16" width="344" height="206" rx="5" fill="url(#pg)"/></g>
@@ -217,8 +220,26 @@ function QUILL_SCENE(kind) {
     <g stroke="#8a6a32" stroke-opacity=".16">${[0, 1, 2, 3, 4].map(i => `<line x1="40" x2="340" y1="${54 + i * 34}" y2="${54 + i * 34}"/>`).join('')}</g>
     <ellipse cx="318" cy="70" rx="10" ry="7" fill="url(#ink)" opacity=".55"/><circle cx="332" cy="80" r="1.8" fill="#2b1a0b" opacity=".5"/>
     ${lines}
-    <g transform="translate(24 176)"><ellipse cx="22" cy="40" rx="24" ry="5" fill="#000" opacity=".35"/>
-      <path d="M4 14 Q4 40 22 40 Q40 40 40 14 Z" fill="url(#glass)"/><rect x="10" y="6" width="24" height="9" rx="2" fill="#b8863b"/><ellipse cx="22" cy="6" rx="12" ry="3" fill="#1a0f05"/></g>
+    <g transform="translate(24 176)">
+      <ellipse cx="23" cy="42" rx="27" ry="5.5" fill="#2a1606" opacity=".45"/><ellipse cx="23" cy="41.5" rx="20" ry="3.2" fill="#000" opacity=".35"/>
+      <path d="M2 29 C2 18 9 14.5 14 13.5 L32 13.5 C37 14.5 44 18 44 29 C44 37.5 35 41 23 41 C11 41 2 37.5 2 29 Z" fill="url(#iwGlass)"/>
+      <path d="M5 30 C5 24 10 21 23 21 C36 21 41 24 41 30 C41 36 34 38.6 23 38.6 C12 38.6 5 36 5 30 Z" fill="url(#iwInk)" opacity=".92"/>
+      <path d="M7 24 C9 19 13 17 17 16.4" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M8.5 28 C8.5 32 10.5 35 13.5 36.5" stroke="#cfe0ff" stroke-opacity=".22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M36 18.5 C39 21 40.5 24 40.6 27" stroke="#fff" stroke-opacity=".25" stroke-width="1" fill="none"/>
+      <path d="M15 14 L13 40 M23 14 V41 M31 14 L33 40" stroke="#fff" stroke-opacity=".06" stroke-width="1"/>
+      <path d="M2.4 30.5 C4 38 12 41 23 41 C34 41 42 38 43.6 30.5 L43.6 32.8 C42 39.8 34 43.2 23 43.2 C12 43.2 4 39.8 2.4 32.8 Z" fill="url(#iwBrass)"/>
+      <path d="M4 34.6 C8 39.6 16 41.4 23 41.4 C30 41.4 38 39.6 42 34.6" stroke="#5a3a12" stroke-width=".5" fill="none" stroke-dasharray="1.2 1.6"/>
+      <path d="M11 14.6 C11 12 13 11.4 15 11.4 L31 11.4 C33 11.4 35 12 35 14.6 C35 16.2 30 17 23 17 C16 17 11 16.2 11 14.6 Z" fill="url(#iwBrass)"/>
+      ${[14, 19, 23, 27, 32].map(x => `<circle cx="${x}" cy="${x === 23 ? 15.6 : 15.2}" r=".75" fill="#fff3c9" opacity=".8"/>`).join('')}
+      <rect x="14" y="4.5" width="18" height="7.5" rx="1.2" fill="url(#iwBrass)"/>
+      <path d="M14 7 H32 M14 9.6 H32" stroke="#6b4a18" stroke-width=".55" opacity=".8"/>
+      <path d="M16 4.6 v7.2" stroke="#fff6d6" stroke-opacity=".55" stroke-width="1"/>
+      <ellipse cx="23" cy="4.8" rx="9.6" ry="2.8" fill="url(#iwBrass)"/><ellipse cx="23" cy="4.8" rx="7.6" ry="2" fill="#07080d"/>
+      <ellipse cx="21" cy="4.4" rx="3.2" ry=".7" fill="#6a7fae" opacity=".55"/>
+      <path d="M30.6 5.6 C31.4 7.4 31.2 9.6 30.8 11.2" stroke="#0b0d14" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <circle cx="30.8" cy="11.6" r=".9" fill="#0b0d14"/>
+    </g>
     <g class="quill"><g transform="rotate(-32) translate(-3 -96)">
       <path d="M0 96 L3 72 C-16 52 -10 14 22 0 C18 22 20 46 8 70 Z" fill="url(#feather)" stroke="#a8946c" stroke-width=".8"/>
       <path d="M3 72 C10 48 15 24 22 0" fill="none" stroke="#8a7a5a" stroke-width="1"/>
