@@ -667,6 +667,9 @@ function setup() {
     <div style="color:var(--muted);font-size:14px;font-style:italic">Har to‘g‘ri javob: oson 1, o‘rta 2, qiyin 3 ball. Tez javob uchun +1 bonus.</div>
     <div class="label">SAVOLLAR SONI</div>
     ${seg('count', [[5, '5'], [10, '10'], [15, '15'], [20, '20']])}
+    <div class="label">ISMINGIZ</div>
+    <input class="field" id="pname" maxlength="40" value="${esc(store.get('ks_name', ''))}" placeholder="Ism va familiyangiz" style="letter-spacing:0;width:100%" autocomplete="name">
+    <div style="color:var(--muted);font-size:13px;font-style:italic;margin-top:-6px">Ismingiz va natijangiz sayt egasiga yuboriladi.</div>
     <button class="btn wide" id="go">TESTNI BOSHLASH</button>`);
   $app.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => {
     const btn = e.target.closest('button'); if (!btn) return;
@@ -674,6 +677,9 @@ function setup() {
     s.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === btn));
   }));
   const start = async () => {
+    const nm = (document.getElementById('pname')?.value ?? store.get('ks_name', '')).trim();
+    if (nm.length < 2) { toast('Ismingizni yozing'); document.getElementById('pname')?.focus(); return; }
+    store.set('ks_name', nm);
     store.set('ks_last', st);
     if (!getKey()) return aiErrorScreen(new AIError('NO_KEY'));
     loading('Sehrli savollar tayyorlanmoqda…', true);
@@ -687,7 +693,7 @@ function setup() {
 let QUIZ = null;
 function startQuiz(book, level, qs) {
   FX.music.stop(); FX.bgm.stop();
-  QUIZ = { book, level, qs, i: 0, right: 0, score: 0, log: [], warnings: 0, timer: null, answered: false };
+  QUIZ = { book, level, qs, t0: Date.now(), i: 0, right: 0, score: 0, log: [], warnings: 0, timer: null, answered: false };
   setTab('quiz'); showQuestion();
 }
 function showQuestion() {
@@ -751,6 +757,7 @@ async function finish() {
   try { feedback = (await ask(FEEDBACK(Q.book.title, Q.book.author, Q.right, total, Q.log), 1600)).trim(); } catch (e) {}
   const rec = { title: Q.book.title, author: Q.book.author, level: Q.level, right: Q.right, total, score: Q.score, grade, emoji, feedback, at: Date.now() };
   store.set('ks_hist', [rec, ...hist()].slice(0, 100));
+  if (typeof sendResult === 'function') sendResult({ ...rec, name: store.get('ks_name', ''), seconds: Math.round((Date.now() - (Q.t0 || Date.now())) / 1000) });
   showResult(rec, true);
 }
 
@@ -823,7 +830,7 @@ function settings() {
     <div class="label">ISMINGIZ</div>
     <form class="row" id="nameForm"><input class="field" name="name" maxlength="40" value="${esc(name)}" placeholder="Ismingiz" style="letter-spacing:0" aria-label="Ismingiz"><button class="btn">OK</button></form>
     <button class="btn wide ghost" onclick="toggleSound(); settings()">OVOZ: ${FX.muted ? 'O‘CHIQ' : 'YONIQ'}</button>
-    <p class="explain" style="font-size:14px">Kalitingiz hech qayerga yuborilmaydi — faqat Google’ga savol tuzish uchun ishlatiladi. Natijalaringiz ham shu qurilmada saqlanadi.</p>`);
+    <p class="explain" style="font-size:14px">Kalitingiz hech qayerga yuborilmaydi — faqat Google’ga savol tuzish uchun ishlatiladi. Ismingiz va test natijalaringiz (kitob, ball) sayt egasiga yuboriladi.</p>`);
   document.getElementById('keyForm').onsubmit = async e => {
     e.preventDefault();
     const v = e.target.key.value.trim();
@@ -862,6 +869,7 @@ function route() {
   const [h, arg] = (location.hash.slice(1) || 'home').split('/');
   FX.play('page');
   if (h === 'paragraf' && typeof paragraf === 'function') return paragraf(arg);
+  if (h === 'admin' && typeof admin === 'function') return admin();
   ({ books, setup, results, settings }[h] || home)();
 }
 window.addEventListener('beforeunload', e => { if (QUIZ) { e.preventDefault(); e.returnValue = ''; } });
