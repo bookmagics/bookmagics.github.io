@@ -811,3 +811,20 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .adm-row{position:relative;padding:10px 38px 10px 12px;border:1px solid var(--edge);border-radius:6px;background:rgba(30,21,12,.85);font-size:15px;line-height:1.4}
 .adm-row small{color:var(--muted)}.adm-sub{font-size:13px;color:var(--muted);margin-top:3px}.adm-sub b{color:var(--ink)}
 .adm-del{position:absolute;right:6px;top:8px;width:28px;height:28px;border-radius:50%;border:1px solid var(--edge);background:none;color:#c97a6a;font-size:18px;line-height:1}
+
+/* ===== creator name: glowing gilded signature with scroll ornaments ===== */
+.cr-by{font-family:'IM Fell English SC',serif;font-size:14px;letter-spacing:3px;color:#b8a27a;text-transform:uppercase}
+.cr-name{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 2px}
+.cn-text{font-family:'Almendra Display','Almendra',serif;font-size:32px;line-height:1.15;letter-spacing:.5px;white-space:nowrap;
+  background:linear-gradient(100deg,#a8762c 10%,#fff6d4 35%,#f0d08a 50%,#fff6d4 62%,#a8762c 90%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 6px rgba(255,214,140,.55)) drop-shadow(0 2px 2px rgba(0,0,0,.7));
+  animation:nameShine 5s ease-in-out infinite,nameGlow 3.2s ease-in-out infinite}
+@keyframes nameShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes nameGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,214,140,.35)) drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+  50%{filter:drop-shadow(0 0 14px rgba(255,214,140,.95)) drop-shadow(0 0 28px rgba(240,190,90,.45)) drop-shadow(0 2px 2px rgba(0,0,0,.7))}}
+.cn-orn{width:46px;height:16px;flex:none;color:#d9b45f;opacity:.85;filter:drop-shadow(0 0 4px rgba(240,208,138,.5))}
+.cn-orn.r{transform:scaleX(-1)}
+.cr-school{margin-top:4px;font-family:'IM Fell English SC',serif;font-size:15px;letter-spacing:2.5px;color:#e6cf98;text-shadow:0 0 10px rgba(240,208,138,.35)}
+.cr-school span{color:#d9b45f;font-size:11px;vertical-align:2px;animation:starPulse 3s ease-in-out infinite;display:inline-block}
+@media (max-width:380px){.cn-text{font-size:27px}.cn-orn{width:32px}}
