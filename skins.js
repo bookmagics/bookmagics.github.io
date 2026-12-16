@@ -1,50 +1,55 @@
 /* Kitob Sehri — genre skins for "Sehrli hikoyalar": a premium page template per genre (paper, stickers, watermark,
    ornament) and the new Jon medallion, whose colours and badge follow the chosen genre. */
 
-/* ---------- Jon: the librarian's medallion ---------- */
+/* ---------- Jon: a young, serious librarian — slicked-back hair, round glasses, a fedora ---------- */
 let jonN = 0;
 function jonSvg(gk) {
   const u = 'j' + (++jonN);
   const src = gk ? (gk === 'sehrli' ? (typeof ILL !== 'undefined' ? ILL.wand : '') : ST_ICON[ST_GENRES[gk]?.icon]) : '';
   const badge = src ? src.replace('<svg ', '<svg class="jb-ic" x="59.5" y="1.5" width="21" height="21" ') : '';
-  // scalloped outer rim
   let rim = '', n = 40;
   for (let i = 0; i <= n; i++) {
     const a = i / n * Math.PI * 2 - Math.PI / 2, x = (70 + 64 * Math.cos(a)).toFixed(2), y = (70 + 64 * Math.sin(a)).toFixed(2);
     rim += i ? `A5.2 5.2 0 0 1 ${x} ${y}` : `M${x} ${y}`;
   }
-  const star = (x, y, r) => `<path d="M${x} ${y - r}L${x + r * .28} ${y - r * .28}L${x + r} ${y}L${x + r * .28} ${y + r * .28}L${x} ${y + r}L${x - r * .28} ${y + r * .28}L${x - r} ${y}L${x - r * .28} ${y - r * .28}z"/>`;
   return `<svg class="jon" viewBox="-2 -4 144 148" aria-hidden="true">
   <defs><radialGradient id="${u}Bg" cx=".5" cy=".4" r=".62"><stop offset="0" style="stop-color:var(--jb1)"/><stop offset="1" style="stop-color:var(--jb2)"/></radialGradient>
     <linearGradient id="${u}Ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--jr1)"/><stop offset=".35" style="stop-color:var(--jr2)"/><stop offset=".7" style="stop-color:var(--jr3)"/><stop offset="1" style="stop-color:var(--jr1)"/></linearGradient>
-    <radialGradient id="${u}Glow"><stop offset="0" style="stop-color:var(--ji);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--ji);stop-opacity:0"/></radialGradient>
+    <radialGradient id="${u}Glow"><stop offset="0" style="stop-color:var(--ji);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--ji);stop-opacity:0"/></radialGradient>
     <clipPath id="${u}Clip"><circle cx="70" cy="70" r="55"/></clipPath></defs>
-  <path class="j-rim" d="${rim}z" fill="url(#${u}Ring)"/>
+  <path d="${rim}z" fill="url(#${u}Ring)"/>
   <circle cx="70" cy="70" r="60" fill="url(#${u}Bg)"/>
   <circle cx="70" cy="70" r="60" fill="none" stroke="url(#${u}Ring)" stroke-width="1"/>
   <circle cx="70" cy="70" r="56.5" fill="none" stroke="url(#${u}Ring)" stroke-width=".8" stroke-dasharray="1 3"/>
   <g clip-path="url(#${u}Clip)"><g class="eng">
-    <circle class="jon-glow" cx="70" cy="96" r="30" fill="url(#${u}Glow)" stroke="none"/>
-    <path class="j-hat" d="M46 50C52 42 58 36 62 30 66 24 74 22 84 26 78 28 76 32 80 38 84 44 90 47 94 50z"/>
-    <path d="M48 46c14 4 30 4 44 0" /><path d="M56 42c8-2 20-2 28 0M60 36c6-1 12-1 16 0" class="hatch"/>
-    <path class="j-hat" d="M34 51c14 6 58 6 72 0-12-5-60-5-72 0z"/>
-    <path d="M74 31a4.2 4.2 0 1 1-2.4-5 3.4 3.4 0 1 0 2.4 5z" class="fillg"/><g class="fillg">${star(64, 40, 2.4)}${star(82, 42, 1.6)}</g>
-    <path d="M51 56c-4 6-4 14-2 20M89 56c4 6 4 14 2 20" class="hatch"/>
-    <path d="M56 58c3-3 8-3 11 0M73 58c3-3 8-3 11 0" stroke-width="2"/>
-    <path class="j-lens" d="M55 62h12a6 6 0 0 1-12 0zM73 62h12a6 6 0 0 1-12 0z"/><path d="M67 62.5h6"/>
-    <path d="M58 64.5l2.5-1.6M76 64.5l2.5-1.6" stroke-width=".9" class="j-glint"/>
-    <g class="jon-eyes"><circle cx="61" cy="64" r="1.2" class="dot"/><circle cx="79" cy="64" r="1.2" class="dot"/></g>
-    <path d="M70 65c-1 3-3 6-1 8 2 1 4 0 4-1"/>
-    <path class="j-hat" d="M58 75c4-3 9-3 12-1 3-2 8-2 12 1-4 3-8 3-12 1-4 2-8 2-12-1z"/>
-    <path d="M54 67c-2 10 0 21 6 29 3 5 7 9 10 12 3-3 7-7 10-12 6-8 8-19 6-29"/>
-    <path d="M60 79c1 8 4 14 8 20M70 79v24M80 79c-1 8-4 14-8 20M65 81c0 8 2 13 5 18M75 81c0 8-2 13-5 18" class="hatch"/>
-    <path d="M28 132c4-20 14-30 26-34M112 132c-4-20-14-30-26-34M40 120c5-6 10-9 15-11M100 120c-5-6-10-9-15-11" class="hatch"/>
-    <g class="jon-book"><path class="j-page" d="M46 100c8-3 16-3 24 2 8-5 16-5 24-2v10c-8-3-16-3-24 2-8-5-16-5-24-2z"/>
-      <path d="M70 102v10M50 103c5-1 10-1 15 1M50 106.5c5-1 10-1 15 1M75 104c5-2 10-2 15-1M75 107.5c5-2 10-2 15-1" class="hatch"/></g>
-    <g class="fillg j-spark">${star(60, 92, 2.2)}${star(80, 88, 1.8)}${star(70, 84, 1.4)}</g>
+    <circle cx="70" cy="66" r="34" fill="url(#${u}Glow)" stroke="none"/>
+    <path class="j-coat" d="M22 142C26 114 42 103 57 99L70 113 83 99C98 103 114 114 118 142z"/>
+    <path class="j-hat" d="M57 99l9 26 4-12zM83 99l-9 26-4-12z"/>
+    <path d="M62 95l8 13 8-13"/><path class="j-tie" d="M67.6 108h4.8l2 15-4.4 6-4.4-6z"/>
+    <path d="M36 128c4-10 10-17 18-21M104 128c-4-10-10-17-18-21" class="hatch"/>
+    <path d="M62 84v12M78 84v12"/><path d="M64 88c2 3 10 3 12 0" class="hatch"/>
+    <path d="M53 55c-1 17 4 31 17 35 13-4 18-18 17-35"/>
+    <path d="M53 62c-4-1-5.5 6-1 9.5M87 62c4-1 5.5 6 1 9.5"/>
+    <path d="M56 71c1 5 3 9 6 12" class="hatch"/>
+    <path class="j-hair" d="M51 58c-2-9 1-14 7-16 6-1 18-1 24 0 6 2 9 7 7 16-2-6-6-9-11-10-6-1-10-1-16 0-5 1-9 4-11 10z"/>
+    <path class="j-hair" d="M50 50c-3 5-3 11-1 16l3 1c-1-6 0-11 3-15zM90 50c3 5 3 11 1 16l-3 1c1-6 0-11-3-15z"/>
+    <path d="M51 53c2-2 5-3 8-3M50 58c2-3 5-4 8-4M89 53c-2-2-5-3-8-3M90 58c-2-3-5-4-8-4" class="hatch"/>
+    <g transform="rotate(-5 70 42)">
+      <path class="j-hat" d="M49 44l3-15c2-6 9-5 18-2 9-3 16-4 18 2l3 15z"/>
+      <path d="M70 27v8M56 34c6 2 22 2 28 0" class="hatch"/>
+      <path class="j-band" d="M47 39c10 3 36 3 46 0v5c-10 3-36 3-46 0z"/>
+      <path class="j-hat" d="M30 46c10-5 70-5 80 0 2 2-3 4-6 3-18-3-50-3-68 0-3 1-8-1-6-3z"/>
+    </g>
+    <path d="M56 59.5l10 1.6M84 59.5l-10 1.6" stroke-width="2.3"/>
+    <circle class="j-lens" cx="61" cy="66" r="5.6"/><circle class="j-lens" cx="79" cy="66" r="5.6"/>
+    <path d="M66.6 65.4q3.4-1.6 6.8 0M55.4 65l-2.2-1.2M84.6 65l2.2-1.2"/>
+    <path d="M58 64.2l2.6-1.8M76 64.2l2.6-1.8" stroke-width=".9" class="j-glint"/>
+    <g class="jon-eyes"><ellipse cx="61" cy="66.4" rx="1.6" ry="1.1" class="dot"/><ellipse cx="79" cy="66.4" rx="1.6" ry="1.1" class="dot"/></g>
+    <path d="M70 67l-2.2 9.5q2.2 1.6 4.6 0"/>
+    <path d="M63.5 82.6q6.5-.7 13 0" stroke-width="1.8"/><path d="M67 86.4h6" class="hatch"/>
   </g></g>
-  <path class="j-rib" d="M22 111h96l-6 9 6 9H22l6-9z" fill="url(#${u}Ring)"/><path d="M28 113h84M28 127h84" stroke="var(--jb2)" stroke-opacity=".35" stroke-width=".6"/>
-  <text x="70" y="124" text-anchor="middle" class="j-name">JON</text>
+  <path d="M22 113h96l-6 8.5 6 8.5H22l6-8.5z" fill="url(#${u}Ring)"/><path d="M28 115h84M28 128h84" stroke="var(--jb2)" stroke-opacity=".35" stroke-width=".6"/>
+  <text x="70" y="125.5" text-anchor="middle" class="j-name">JON</text>
   ${badge ? `<circle cx="70" cy="12" r="13" fill="url(#${u}Bg)" stroke="url(#${u}Ring)" stroke-width="2"/><g class="eng j-badge">${badge}</g>` : ''}
 </svg>`;
 }
@@ -150,49 +155,94 @@ const STK = {
     <circle cx="35" cy="6" r="6" fill="#ff6a3d"/><path d="M6 70h58" stroke="#ff6a3d" stroke-width="6" stroke-linecap="round"/></svg>`,
 };
 
-/* big faint drawing behind the text */
-const STK_WM = {
-  muhabbat: `<svg viewBox="0 0 200 180"><g fill="none" stroke="currentColor" stroke-width="1.3"><path d="M100 170C40 122 8 92 8 52 8 26 28 8 54 8c20 0 36 12 46 30 10-18 26-30 46-30 26 0 46 18 46 44 0 40-32 70-92 118z"/>
-    <path d="M100 150C54 112 26 86 26 55c0-18 14-30 30-30 18 0 32 12 44 34 12-22 26-34 44-34 16 0 30 12 30 30 0 31-28 57-74 95z" stroke-dasharray="2 5"/>
-    <path d="M100 60c-6 18-26 30-46 28M100 60c6 18 26 30 46 28M100 60v78M78 104c8 2 16 8 22 18M122 104c-8 2-16 8-22 18"/><circle cx="100" cy="58" r="4"/></g></svg>`,
-  detektiv: `<svg viewBox="0 0 160 200"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">${Array.from({ length: 13 }, (_, i) => { const r = 8 + i * 5.6; return `<path d="M${80 - r} ${112 + i * .6} a${r} ${r * 1.28} 0 1 1 ${2 * r} 0" stroke-dasharray="${40 + i * 9} ${5 + (i % 3) * 3}"/>`; }).join('')}
-    ${Array.from({ length: 6 }, (_, i) => `<path d="M${80 - 10 - i * 8} ${122 + i * 8} q${10 + i * 8} ${10 + i * 2} ${20 + i * 16} 0" />`).join('')}</g></svg>`,
-  sehrli: `<svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="84" stroke-dasharray="1 4"/><circle cx="100" cy="100" r="60"/>
-    <path d="M100 8L180 146H20z"/><path d="M100 192L20 54h160z"/><circle cx="100" cy="100" r="22"/>${Array.from({ length: 24 }, (_, i) => `<path transform="rotate(${i * 15} 100 100)" d="M100 12v${i % 2 ? 4 : 8}"/>`).join('')}
-    <path d="M110 88a14 14 0 1 1-9-12 11 11 0 1 0 9 12z"/></g></svg>`,
-  sarguzasht: `<svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="80" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="40"/>
-    <path d="M100 6l12 82 82 12-82 12-12 82-12-82-82-12 82-12z"/><path d="M100 30l7 63 63 7-63 7-7 63-7-63-63-7 63-7z" transform="rotate(45 100 100)"/>
-    <text x="100" y="20" text-anchor="middle" font-size="14" fill="currentColor" stroke="none" font-family="Cinzel,serif">N</text></g></svg>`,
-  qish: `<svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${[0, 60, 120, 180, 240, 300].map(d => `<g transform="rotate(${d} 100 100)"><path d="M100 100V10M100 34l-16-16M100 34l16-16M100 58l-20-14M100 58l20-14M100 80l-12-8M100 80l12-8"/></g>`).join('')}<circle cx="100" cy="100" r="12"/></g></svg>`,
-  kosmos: `<svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="1"><circle cx="100" cy="100" r="10"/><ellipse cx="100" cy="100" rx="40" ry="16"/><ellipse cx="100" cy="100" rx="66" ry="28" transform="rotate(-12 100 100)"/>
-    <ellipse cx="100" cy="100" rx="94" ry="40" transform="rotate(8 100 100)" stroke-dasharray="3 5"/><circle cx="140" cy="100" r="3" fill="currentColor"/><circle cx="40" cy="112" r="4" fill="currentColor"/><circle cx="186" cy="114" r="5" fill="currentColor"/></g></svg>`,
-  sirli: `<svg viewBox="0 0 160 220"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="80" cy="70" r="40"/><path d="M62 96l-14 104h64L98 96"/><circle cx="80" cy="70" r="52" stroke-dasharray="2 6"/></g></svg>`,
-  kulgili: `<svg viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M100 100c0-8 12-8 12 0s-20 14-24 0 20-30 36-10-10 46-40 36-34-46 2-62 60 14 50 52"/></g></svg>`,
+/* real paintings and photos (Wikimedia Commons, verified), one is chosen to fit each story's scenario */
+const ST_IMG = {
+  detektiv: {
+    kocha: ['John Atkinson Grimshaw (1836-1893) - View of Heath Street by Night - T00626 - Tate.jpg', 'J. A. Grimshou, «Tungi ko‘cha»', 'tungi ko‘cha, fonar, tuman, shahar, ta’qib'],
+    tergov: ['Sidney Paget - The Red-Headed League 01.jpg', 'S. Paget, Sherlok Xolms hikoyasi uchun (1891)', 'tergovchi, xona, suhbat, mijoz, so‘roq'],
+    lupa: ['Magnifying glass on antique table.jpg', 'Lupa — Wikimedia Commons, CC BY-SA 4.0', 'dalil, iz, xat, xarita, yo‘qolgan buyum'],
+    port: ['John Atkinson Grimshaw (1836-1893) - Thames Moonlight - LEEUA 2009.025 - Stanley ^ Audrey Burton Gallery.jpg', 'J. A. Grimshou, «Temza ustida oy»', 'daryo, port, kema, kontrabanda'],
+  },
+  muhabbat: {
+    maktub: ['Marcus Stone - Her First love Letter - 1930-2-1 - Auckland Art Gallery.jpg', 'M. Stoun, «Ilk ishq maktubi»', 'xat, maktub, sir, bog‘, kutish'],
+    vido: ['Francesco Hayez 008.jpg', 'F. Ayes, «O‘pich» (1859)', 'uchrashuv, vido, ayriliq, qaytish'],
+    ritsar: ['Edmund blair leighton accolade.jpg', 'E. B. Leyton, «Ritsarlik» (1901)', 'ritsar, malika, qasr, sadoqat, qasamyod'],
+    bog: ['Joean Honoré Fragonard - The Swing.jpg', 'J. O. Fragonar, «Arg‘imchoq» (1767)', 'bog‘, bahor, o‘yin, quvonch, gullar'],
+  },
+  sehrli: {
+    gilam: ['Vasnetsov samolet.jpg', 'V. Vasnetsov, «Uchar gilam» (1880)', 'uchar gilam, osmon, uzoq safar, sehr'],
+    bahodir: ['Viktor Vasnetsov - Богатыри - Google Art Project.jpg', 'V. Vasnetsov, «Bahodirlar» (1898)', 'pahlavon, otliq, jasorat, yov'],
+    malika: ['Stories from Hans Andersen - Edmund Dulac illustration at frontispiece.jpg', 'E. Dyulak, Andersen ertaklari uchun (1911)', 'malika, ertak, tush, gul'],
+    sehrgar: ['Viktor Vasnetsov Kashchey the Immortal.jpg', 'V. Vasnetsov, «O‘lmas Kashchey»', 'yovuz sehrgar, qasr, xazina, asir'],
+    saroy: ['Ivan Bilibin 182.jpg', 'I. Bilibin, ertak uchun rasm', 'shoh saroyi, podsho, ziyofat, sovchi'],
+  },
+  sarguzasht: {
+    bo_ron: ['Ivan Aivazovsky - Ship in the Stormy Sea.jpg', 'I. Ayvazovskiy, «Bo‘rondagi kema»', 'kema, dengiz, bo‘ron, to‘lqin, halokat'],
+    oydin: ['Steamship on a moonlit night (by Ivan Aivazovsky).jpg', 'I. Ayvazovskiy, «Oydin kechada kema»', 'tungi dengiz, oy, sokin suv, orol'],
+    chol: ['Jean-Léon Gérôme - Riders Crossing The Desert (1870) HQ.jpg', 'J.-L. Jerom, «Cho‘ldagi chavandozlar» (1870)', 'cho‘l, karvon, otliq, qum, vohа'],
+    tog: ['Albert Bierstadt - Among the Sierra Nevada, California - Google Art Project.jpg', 'A. Birshtadt, «Syerra-Nevada tog‘larida» (1868)', 'tog‘, vodiy, ko‘l, o‘rmon, dovon'],
+    xazina: ['N. C. Wyeth - Treasure Island - Captain Bones routs Black Dog.jpg', 'N. K. Uayet, «Xazina oroli» uchun (1911)', 'qaroqchi, xazina, xarita, mehmonxona, jang'],
+    sharshara: ['Frederic Edwin Church - Niagara Falls, from the American Side - Google Art Project.jpg', 'F. E. Cherch, «Niagara sharsharasi» (1867)', 'sharshara, daryo, kamalak, jarlik'],
+  },
+  qish: {
+    ormon: ['Ivan Shishkin - Winter.JPG', 'I. Shishkin, «Qish» (1890)', 'qorli o‘rmon, sukunat, iz, hayvon'],
+    qishloq: ['Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg', 'P. Breygel, «Qordagi ovchilar» (1565)', 'qishloq, ovchilar, muz, bolalar, uchish'],
+    bayram: ['Julaftonen av Carl Larsson 1904.jpg', 'K. Larsson, «Bayram oqshomi» (1904)', 'bayram, oila, dasturxon, sovg‘a, mehmon'],
+    yolgiz: ['Caspar David Friedrich - Winterlandschaft (London).jpg', 'K. D. Fridrix, «Qishki manzara» (1811)', 'yolg‘iz yo‘lovchi, qor, ibodatxona, umid'],
+    shimol: ['Shishkin na severe dikom1.jpg', 'I. Shishkin, «Yovvoyi shimolda» (1891)', 'tun, qarag‘ay, tog‘, sovuq, yolg‘izlik'],
+  },
+  kosmos: {
+    yer: ['NASA-Apollo8-Dec24-Earthrise.jpg', '«Yer chiqishi», Apollon-8 — NASA', 'Yer, Oy, qaytish, sog‘inch'],
+    tumanlik: ['Orion Nebula - Hubble 2006 mosaic 18000.jpg', 'Orion tumanligi — NASA, ESA', 'tumanlik, yulduz tug‘ilishi, sirli signal'],
+    saturn: ['Saturn from Cassini Orbiter (2004-10-06).jpg', 'Saturn — NASA, Kassini', 'sayyora, halqalar, sayohat, yo‘ldosh'],
+    fazogir: ['STS-116 spacewalk 1.jpg', 'Ochiq kosmosda — NASA', 'fazogir, kema ta’miri, ochiq kosmos, xavf'],
+    galaktika: ['Hubble2005-01-barred-spiral-galaxy-NGC1300.jpg', 'NGC 1300 galaktikasi — NASA, ESA', 'galaktika, uzoq olam, o‘zga tsivilizatsiya'],
+    start: ['Kepler mission Delta II liftoff.jpg', 'Raketa uchishi — NASA', 'raketa, start, tayyorgarlik, orzu'],
+  },
+  sirli: {
+    oy: ['Friedrich - Two Men Contemplating the Moon.jpg', 'K. D. Fridrix, «Oyni kuzatayotgan ikki kishi»', 'oy, o‘rmon, do‘stlar, tungi sayr'],
+    uy: ['John Atkinson Grimshaw (1836-1893) - Silver Moonlight - 1983.444 - Kirklees Museums and Galleries.jpg', 'J. A. Grimshou, «Kumush oy nuri»', 'eski uy, tumanli ko‘cha, oy, darvoza'],
+    sham: ['Three Persons Viewing the Gladiator by Candlelight.jpg', 'J. Rayt, «Sham yorug‘ida» (1765)', 'sham, haykal, qorong‘i xona, sirli buyum'],
+    qarga: ['Dore The Raven 1884-23.jpg', 'G. Dore, «Qarg‘a» uchun gravyura (1884)', 'qarg‘a, kutubxona, yarim tun, kitob'],
+  },
+  kulgili: {
+    bolalar: ['Pieter Bruegel the Elder - Children’s Games - Google Art Project.jpg', 'P. Breygel, «Bolalar o‘yinlari» (1560)', 'bolalar, o‘yin, maydon, sho‘xlik, mahalla'],
+    mushuk: ['Louis Wain Cats at the play.jpg', 'L. Ueyn, «Teatrdagi mushuklar»', 'mushuklar, hayvonlar, teatr, tomosha'],
+    oila: ['Frukost under stora björken av Carl Larsson 1896.jpg', 'K. Larsson, «Qayin ostida nonushta» (1896)', 'oila, nonushta, bog‘, mehmon, ovqat'],
+    eshak: ['Âne d\'Ethiopie.jpg', 'Eshak — Wikimedia Commons, jamoat mulki', 'eshak, Nasriddin, bozor, qishloq, qaysarlik'],
+  },
 };
+const stImgList = gk => Object.entries(ST_IMG[gk] || {}).map(([k, v]) => `${k} — ${v[2]}`).join('\n');
+function stPickImg(gk, key, text = '') {
+  const set = ST_IMG[gk] || {};
+  if (key && set[key]) return key;
+  // no valid key from the model: pick the picture whose keywords appear most in the story
+  const t = text.toLowerCase(); let best = Object.keys(set)[0], sc = -1;
+  for (const [k, v] of Object.entries(set)) { const n = v[2].split(/,\s*/).reduce((a, w) => a + (t.includes(w.split(' ')[0].slice(0, 5)) ? 1 : 0), 0); if (n > sc) { sc = n; best = k; } }
+  return best;
+}
+function stShowImg(gk, key) {
+  const fig = document.getElementById('stPlate'), it = ST_IMG[gk]?.[key]; if (!fig || !it || fig.dataset.k === key) return;
+  fig.dataset.k = key;
+  const img = new Image(); img.referrerPolicy = 'no-referrer'; img.alt = '';
+  img.onload = () => { const box = fig.querySelector('.pl-in'); box.innerHTML = ''; box.appendChild(img); fig.classList.add('ok'); };
+  img.onerror = () => fig.classList.add('fail');
+  img.src = photoUrl(it[0]).replace('width=360', 'width=900');
+  fig.querySelector('figcaption').textContent = it[1];
+}
 
-/* where each genre puts its stickers: [sticker, css position] */
-const SKIN = {
-  muhabbat:   { orn: '❦', st: [['rose', 'top:-18px;left:-14px;width:clamp(60px,15vw,92px);--rot:-18deg'], ['wax', 'bottom:-14px;right:-10px;width:clamp(56px,13vw,82px);--rot:12deg'],
-               ['letter', 'top:-12px;right:-8px;width:clamp(58px,14vw,92px);--rot:9deg'], ['hearts', 'bottom:30px;left:-6px;width:clamp(36px,9vw,54px);--rot:-8deg']] },
-  detektiv:   { orn: '✕', st: [['clip', 'top:-26px;left:34px;width:clamp(16px,4vw,24px);--rot:6deg'], ['stamp', 'bottom:58px;right:-16px;width:clamp(96px,24vw,150px);--rot:-14deg'],
-               ['lens', 'bottom:-18px;left:-16px;width:clamp(60px,15vw,96px);--rot:-12deg'], ['coffee', 'top:150px;right:-34px;width:clamp(70px,18vw,120px);--rot:0deg'], ['photo', 'top:-16px;left:-18px;width:clamp(48px,12vw,74px);--rot:-10deg']] },
-  sehrli:     { orn: '✦', st: [['moon', 'top:-18px;right:-12px;width:clamp(56px,14vw,86px);--rot:-8deg'], ['potion', 'bottom:-16px;left:-12px;width:clamp(44px,11vw,66px);--rot:-10deg'],
-               ['sparks', 'top:-10px;left:-8px;width:clamp(48px,12vw,70px);--rot:0deg'], ['owlfeather', 'bottom:-10px;right:-6px;width:clamp(26px,7vw,40px);--rot:28deg']] },
-  sarguzasht: { orn: '✠', st: [['compass', 'top:-18px;right:-14px;width:clamp(58px,15vw,90px);--rot:12deg'], ['ship', 'bottom:-16px;left:-14px;width:clamp(62px,15vw,96px);--rot:-6deg'],
-               ['xmark', 'bottom:22px;right:6px;width:clamp(80px,20vw,130px);--rot:0deg'], ['palm', 'top:-14px;left:-10px;width:clamp(42px,10vw,62px);--rot:-8deg']] },
-  qish:       { orn: '❄', st: [['flake', 'top:-16px;left:-14px;width:clamp(50px,12vw,76px);--rot:0deg'], ['pine', 'bottom:-14px;right:-14px;width:clamp(80px,20vw,120px);--rot:-6deg'],
-               ['flake', 'top:30px;right:-12px;width:clamp(28px,7vw,40px);--rot:20deg'], ['mitten', 'bottom:-14px;left:-10px;width:clamp(40px,10vw,60px);--rot:-14deg']] },
-  kosmos:     { orn: '✧', st: [['planet', 'top:-18px;right:-16px;width:clamp(70px,17vw,104px);--rot:-6deg'], ['rocket', 'bottom:-18px;left:-10px;width:clamp(36px,9vw,54px);--rot:24deg'],
-               ['constel', 'bottom:20px;right:4px;width:clamp(76px,19vw,116px);--rot:0deg'], ['moon', 'top:-12px;left:-10px;width:clamp(34px,8vw,48px);--rot:20deg']] },
-  sirli:      { orn: '☾', st: [['candle', 'top:-30px;right:-4px;width:clamp(36px,9vw,54px);--rot:0deg'], ['key', 'bottom:-10px;left:-12px;width:clamp(76px,18vw,110px);--rot:-16deg'],
-               ['moth', 'top:-12px;left:-12px;width:clamp(52px,13vw,78px);--rot:-12deg'], ['candle', 'bottom:-24px;right:-4px;width:clamp(28px,7vw,40px);--rot:0deg']] },
-  kulgili:    { orn: '★', st: [['sun', 'top:-20px;right:-16px;width:clamp(62px,15vw,92px);--rot:10deg'], ['balloon', 'bottom:-20px;left:-14px;width:clamp(36px,9vw,54px);--rot:-12deg'],
-               ['star5', 'top:-14px;left:-14px;width:clamp(48px,12vw,70px);--rot:-16deg'], ['hat', 'bottom:-14px;right:-6px;width:clamp(40px,10vw,60px);--rot:16deg']] },
-};
-
+const SKIN = { muhabbat: { orn: '❦' }, detektiv: { orn: '✕' }, sehrli: { orn: '✦' }, sarguzasht: { orn: '✠' }, qish: { orn: '❄' }, kosmos: { orn: '✧' }, sirli: { orn: '☾' }, kulgili: { orn: '★' } };
+/* the frame around the picture is different for each genre */
 function skinDeco(gk) {
-  const s = SKIN[gk]; if (!s) return '';
-  return `<div class="sk-wm" aria-hidden="true">${STK_WM[gk] || ''}</div>
-    <div class="sk-stk" aria-hidden="true">${s.st.map(([k, pos], i) => `<i class="stk stk-${k}" style="${pos};--i:${i}">${STK[k]}</i>`).join('')}</div>
-    ${gk === 'detektiv' || gk === 'kulgili' ? '<i class="sk-tape t1"></i><i class="sk-tape t2"></i>' : ''}`;
+  const extra = {
+    detektiv: `<i class="pl-clip">${STK.clip}</i><b class="pl-tag">DALIL № ${7 + (Date.now() % 90)}</b>`,
+    muhabbat: `<i class="pl-bow">${STK.hearts}</i>`,
+    sehrli: `<i class="pl-st s1">${STK.sparks}</i>`,
+    sarguzasht: `<i class="pl-cmp">${STK.compass}</i>`,
+    qish: `<i class="pl-frost"></i>`,
+    kosmos: `<i class="pl-rivets">${Array.from({ length: 12 }, (_, i) => `<b style="--a:${i * 30}deg"></b>`).join('')}</i>`,
+    sirli: `<i class="pl-glow"></i>`,
+    kulgili: `<i class="sk-tape t1"></i><i class="sk-tape t2"></i>`,
+  }[gk] || '';
+  return `<figure class="st-plate pl-${gk}" id="stPlate"><div class="pl-in"><span class="pl-wait"></span></div>${extra}<figcaption></figcaption></figure>`;
 }

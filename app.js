@@ -75,7 +75,14 @@ const dayQuote = () => { const n = QUOTES.length; let step = 7; const g = (x, y)
   return QUOTES[(dayNum() * step) % n]; };
 /* if the page stays open past midnight, the quote changes by itself */
 (function midnight() { const ms = 864e5 - ((Date.now() + 5 * 3600e3) % 864e5) + 1500;
-  setTimeout(() => { if ((location.hash || '#home') === '#home' && !QUIZ) home(); midnight(); }, ms); })();
+  setTimeout(() => {                                    // daily quote, passage and article all turn over at 00:00 Tashkent
+    const h = location.hash || '#home';
+    if (!QUIZ && ['#home', '#paragraf', '#maqola'].includes(h)) route();
+    midnight(); }, ms); })();
+/* a tab left in the background past midnight refreshes when it comes back */
+let shownDay = dayNum();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && dayNum() !== shownDay) { shownDay = dayNum();
+  if (!QUIZ && ['#home', '#paragraf', '#maqola', ''].includes(location.hash)) route(); } });
 
 
 /* original sepia "engravings" for the quote of the day (drawn in code, viewBox 92x116) */
@@ -171,9 +178,58 @@ const PHOTO = {
   snow: ['Snowy_garden_in_Bois_de_Roly_(DSC00089).jpg', 'Qorli bog‘ — Trougnouf, Wikimedia Commons, CC BY'],
   candle: ['Kerze_--_2021_--_5335.jpg', 'Sham — Dietmar Rabich, Wikimedia Commons, CC BY-SA 4.0'],
 };
+/* a picture chosen for each quote's book or theme (Wikimedia Commons) */
+const QPHOTO = [
+  ["Go‘zallik dunyoni", "Kramskoy Portrait of a Woman.jpg", "I. Kramskoy, «Ayol portreti» (1883)"],
+  ["Barcha baxtli oilalar", "Anna Karenina - a novel (1919) (14578124148).jpg", "«Anna Karenina» nashri (1919) rasmi"],
+  ["Bo‘lmoq yoki", "Eugène Delacroix - La mort d'Ophélie, 1853 (Louvre).jpg", "E. Delakrua, «Ofeliyaning o‘limi» (1853)"],
+  ["Odami ersang", "Divan of Nava'i, in Chaghatay Turkish -Painted covers over illuminated manuscript- - Lower cover (Or1374).jpg", "Navoiy devoni muqovasi, Britaniya kutubxonasi"],
+  ["Eng muhim narsani", "Sahara Night Sky (229876491).jpeg", "Sahro osmoni — Wikimedia Commons, CC BY-SA 3.0"],
+  ["Sen qo‘lga", "Night Skies at Little Sahara (49991333898).jpg", "Cho‘l ustidagi yulduzlar — jamoat mulki"],
+  ["Inson mag‘lubiyat", "Winslow Homer - The Gulf Stream - Metropolitan Museum of Art.jpg", "U. Xomer, «Golfstrim» (1899)"],
+  ["Agar biror narsani", "Night Skies at Little Sahara (49991333898).jpg", "Cho‘l ustidagi yulduzlar — jamoat mulki"],
+  ["Soddalik, ezgulik", "Battle of Borodino.jpg", "L.-F. Lejen, «Borodino jangi» (1822)"],
+  ["Haqiqiy muhabbat", "Sir Joseph Noel Paton - The Quarrel of Oberon and Titania - Google Art Project 2.jpg", "J. N. Peyton, «Oberon va Titaniya» (1849)"],
+  ["Tilga ixtiyorsiz", "Registan Samarkand Uzbekistan.JPG", "Registon, Samarqand — Wikimedia Commons, CC BY-SA 2.0"],
+  ["Har kimki vafo", "Clouds and horses detail, from - Divan of Nava'i, in Chaghatay Turkish -Painted covers over illuminated manuscript- - Lower cover (Or1374) (cropped).jpg", "Temuriylar davri qo‘lyozmasi bezagi"],
+  ["Tarbiya biz uchun", "Nizami's Divan - Nasta'liq calligraphy style.jpg", "Nasta’liq xati, qo‘lyozma"],
+  ["Fikrlayapman", "A Scholar at his Desk (SM 441).png", "«Stol ustidagi olim» — jamoat mulki"],
+  ["Men faqat hech", "David - The Death of Socrates.jpg", "J.-L. David, «Suqrotning o‘limi» (1787)"],
+  ["Ilm olish", "Old Library, History Reading Room, 1964 (3926511830).jpg", "Eski kutubxona o‘quv zali (1964)"],
+  ["Hamma dunyoni", "Tula Oblast. Yasnaya Polyana. Leo Tolstoy House P5131474 2800.jpg", "Yasnaya Polyana — Wikimedia Commons, CC BY-SA 4.0"],
+  ["Kitob — bilim manbai", "Old Library, History Reading Room, 1964 (3926511550).jpg", "Eski kutubxona o‘quv zali (1964)"],
+  ["Kimki bir ko‘ngli", "Islamic Manuscript by Muhammad Baqir al-Sabzevari- 1641 AD - 1050 A.H.jpg", "Qo‘lyozma (1641)"],
+  ["Moziyga qaytib", "Shohi-Zinda majmuasi (Shah-i-Zinda, Шахи-Зинда).jpg", "Shohi Zinda, Samarqand — Wikimedia Commons, CC BY-SA 4.0"],
+  ["Har kimki chuchuk", "Islamic Manuscript by Muhammad Jafar Sabzevari- محمد جعفر سبزواری ،روئت الهلال قبل از زوال.jpg", "Qadimiy qo‘lyozma"],
+  ["Butun dunyo — sahna", "Francis Hayman (1708-1776) - The Wrestling Scene from 'As You Like It' - N06206 - National Gallery.jpg", "F. Xeyman, «Sizga yoqqanicha» sahnasi"],
+  ["Har yaltiragan", "Ca' Rezzonico - Canal Grande da Palazzo Balbi a Rialto C.1722 - Canaletto.jpg", "Kanaletto, «Venetsiya, Katta kanal» (1722)"],
+  ["Bu zamonlarning", "Charles Dickens- A Tale of Two Cities-With Illustrations by H K Browne, 1859.jpg", "Fiz, «Ikki shahar qissasi» (1859)"],
+  ["Kim ko‘p o‘qisa", "Don Quixote 1.jpg", "G. Dore, «Don Kixot» uchun gravyura"],
+  ["Eng kuchli ikki", "Battle of Borodino 1812.png", "«Borodino jangi, 1812»"],
+  ["Insonda hamma", "Levitan Zolotaya Osen.jpg", "I. Levitan, «Oltin kuz» (1895)"],
+  ["Dunyo hammani", "Sella da Ciandepinëi.jpg", "Alp tog‘lari — Wikimedia Commons, CC BY-SA 3.0"],
+  ["Barcha hayvonlar", "Farm scene with horses, pigs and chickens by John Frederick Herring, Sr.jpg", "J. F. Xerring, «Ferma manzarasi»"],
+  ["Barcha kattalar", "Sahara Night Sky (229876491).jpeg", "Sahro osmoni — Wikimedia Commons, CC BY-SA 3.0"],
+  ["Bir joyda qolish", "John Tenniel Alice and the Knitting Sheep.jpeg", "J. Tenniel, «Alisa» uchun rasm (1871)"],
+  ["Bilganingni", "Confucius and His Disciples Yanzi and Huizi at the Apricot Altar (Confucius).jpg", "Konfutsiy shogirdlari bilan — Xitoy rasmi"],
+  ["Bizga berilgan", "A Scholar at his Desk (SM 441).png", "«Stol ustidagi olim» — jamoat mulki"],
+  ["Ming chaqirimlik", "Zhang Lu-Laozi Riding an Ox (cropped).jpg", "Chjan Lu, «Ho‘kizga mingan Lao-szi»"],
+  ["Ta’limning ildizi", "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg", "Rafael, «Afina maktabi» (1511)"],
+  ["Har bir millatning", "Nizami's Divan - Nasta'liq calligraphy style.jpg", "Nasta’liq xati, qo‘lyozma"],
+  ["Ikki til emas", "Southern dome of Bibi-Khanym Mosque, Samarkand, Uzbekistan (2025).jpg", "Bibixonim, Samarqand — Wikimedia Commons, CC BY-SA 4.0"],
+  ["Kitob — bilim bulog‘i", "Old Library, History Reading Room, 1964 (3925726829).jpg", "Eski kutubxona o‘quv zali (1964)"],
+  ["Yaxshilik qil", "Madeira The old man and the sea (2066611125).jpg", "Dengizdagi qayiq — Wikimedia Commons, CC BY-SA 2.0"],
+  ["Butun inson donoligi", "Château d'If @ Baie de Marseille 01.jpg", "If qal’asi, Marsel — Wikimedia Commons, CC BY-SA 4.0"],
+  ["Sevmoq yoki", "Cosette-sweeping-les-miserables-emile-bayard-1862.jpg", "E. Bayar, Kozetta (1862)"],
+  ["Men qush emasman", "Haworth Moor in August - geograph.org.uk - 5900070.jpg", "Xouort yaylovlari — Wikimedia Commons, CC BY-SA 2.0"],
+  ["Boy bo‘ydoq", "Houghton Typ 805.94.8320 - Pride and Prejudice, 1894, Hugh Thomson - superior dancing.jpg", "X. Tomson, «G‘urur va xurofot» uchun (1894)"],
+  ["Do‘zax — sevishga", "St Panteleimon Russian Orthodox Church, Minneapolis 2018.jpg", "Pravoslav ibodatxonasi — Wikimedia Commons, CC BY-SA 4.0"],
+  ["Orzuning ro‘yobga", "Night Skies at Little Sahara (49991333898).jpg", "Cho‘l ustidagi yulduzlar — jamoat mulki"],
+  ["Barcha sayr", "Emigrants Crossing the Plains, or The Oregon Trail (Albert Bierstadt), 1869.jpg", "A. Birshtadt, «Uzoq yo‘l» (1869)"]
+];
 const photoUrl = f => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=360`;
 const quoteArt0 = key => `<svg class="qart" viewBox="0 0 92 116" aria-hidden="true">${ART_DEFS}<g class="kb">${ART[key] || ART.book}</g><rect width="92" height="116" fill="url(#aVig)"/></svg>`;
-const quoteArt = key => { const p = PHOTO[key] || PHOTO.book;
+const quoteArt = (key, text = '') => { const q = QPHOTO.find(x => text.startsWith(x[0])), p = q ? [q[1], q[2]] : PHOTO[key] || PHOTO.book;
   return `${quoteArt0(key)}<img class="qphoto" src="${photoUrl(p[0])}" alt="" title="${esc(p[1])}" loading="lazy" referrerpolicy="no-referrer" onload="this.classList.add('ok')" onerror="this.remove()">`; };
 
 const ICON = {
@@ -670,7 +726,7 @@ function home() {
     <section class="parch" style="margin-top:6px">${corners}
       <div class="ribbon">KUN IBORASI</div>
       <div class="quote">
-        <div class="portrait">${quoteArt(art)}</div>
+        <div class="portrait">${quoteArt(art, text)}</div>
         <div><div class="quote-text">${('«' + text + '»').split(' ').map((w, k, all) => `<span class="w hl" style="--k:${k}">${esc(w)}${k < all.length - 1 ? ' ' : ''}</span>`).join('')}</div>
         <div class="quote-by">— ${esc(author)}${source ? ', ' + esc(source) : ''}</div></div>
       </div>

@@ -106,8 +106,11 @@ Talablar:
 - O‘rtada hayajon kuchaysin, oxirida kutilmagan, lekin mantiqiy burilish va qoniqarli yakun bo‘lsin.
 - Mashhur kitob yoki filmlardagi qahramonlar va nomlarni ishlatma — hammasi o‘zingniki bo‘lsin.
 - Markdown, yulduzcha yoki # belgilarini ishlatma.
+Rasmlar (syujetni shulardan biriga mos qilib yozsang ham bo‘ladi):
+${stImgList(ST.g)}
 Format (aynan shunday):
 SARLAVHA: <qisqa, sehrli sarlavha>
+RASM: <quyidagi rasmlardan hikoyangga eng mos keladiganining kaliti, faqat kalit so‘zi>
 
 <1-xatboshi>
 
@@ -172,11 +175,11 @@ function storyPage(g, title = '') {
       <svg class="st-edge" aria-hidden="true"><defs><filter id="stBurn" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="4" seed="11"/><feDisplacementMap in="SourceGraphic" scale="18"/></filter></defs>
         <rect class="e1" rx="8" filter="url(#stBurn)"/></svg>
       <div class="st-paper" aria-hidden="true"></div>
-      ${skinDeco(gk)}
       ${['tl', 'tr', 'bl', 'br'].map(p => `<svg class="st-fl ${p}" aria-hidden="true"><use href="#flour"/></svg>`).join('')}
       <div class="st-top"><span class="st-seal">${jonSvg(gk)}</span><div><div class="st-genre">${g.name} · ${ST_LEVELS[ST.l]?.name || ''}</div>
         <div class="st-ttl" id="stTitle">${esc(title)}</div></div></div>
       <div class="st-div" aria-hidden="true"><i></i><b>${SKIN[gk]?.orn || '❦'}</b><i></i></div>
+      ${skinDeco(gk)}
       <div class="st-lines" id="stLines"><div class="st-wait" id="stWait"><p class="st-jline" id="stJline"></p></div></div>
       <div class="st-progress"><i id="stProg"></i></div>
     </section>
@@ -198,7 +201,7 @@ async function storyRead() {
   render(storyPage(g));
   storyFx(g.fx);
   const titleEl = document.getElementById('stTitle'), linesEl = document.getElementById('stLines'), prog = document.getElementById('stProg');
-  let raw = '', title = '', body = '', moral = '', done = false, fast = false, shown = 0, wait = document.getElementById('stWait');
+  let imgKey = '', raw = '', title = '', body = '', moral = '', done = false, fast = false, shown = 0, wait = document.getElementById('stWait');
   const queue = [], all = [], typed = ST.g === 'detektiv';
   // Jon talks while the first sentences are being written
   const jl = document.getElementById('stJline'), lines = JON_LINES.slice(); let li = 0;
@@ -215,6 +218,10 @@ async function storyRead() {
     }
     if (!title) return;
     let rest = nl > 0 ? clean.slice(nl + 1) : '';
+    const rm = rest.match(/^\s*RASM\s*:\s*([^\n]*)\n/i);
+    if (rm) { imgKey = stPickImg(ST.g, rm[1].trim().toLowerCase().split(/[\s—-]/)[0], ''); stShowImg(ST.g, imgKey); rest = rest.slice(rm[0].length); }
+    else if (!imgKey && (rest.length > 160 || final)) { imgKey = stPickImg(ST.g, '', title + ' ' + rest); stShowImg(ST.g, imgKey); }
+    rest = rest.replace(/^\s*RASM\s*:[^\n]*\n?/im, '');
     const mi = rest.search(/HIKMAT\s*:/i);
     if (mi >= 0) { moral = rest.slice(mi).replace(/HIKMAT\s*:/i, '').trim(); rest = rest.slice(0, mi); }
     const sents = stSentences(rest);
@@ -249,7 +256,7 @@ async function storyRead() {
       document.getElementById('stFast').onclick = () => showFull(title, all, moral);
       FX.music.stop(); FX.bgm.play();
     }, 1200);
-    const h = stHistory(); h.unshift({ g: ST.g, l: ST.l, title, text: all.join(' '), moral, at: Date.now() }); store.set('ks_stories', h.slice(0, 12));
+    const h = stHistory(); h.unshift({ g: ST.g, l: ST.l, img: imgKey, title, text: all.join(' '), moral, at: Date.now() }); store.set('ks_stories', h.slice(0, 12));
   }
   document.getElementById('stFast').onclick = () => { fast = true; FX.play('tap'); };
   document.getElementById('stAgain').onclick = () => storyRead();
@@ -275,6 +282,7 @@ function storyShowSaved(i) {
   const g = ST_GENRES[h.g] || ST_GENRES.sehrli;
   render(storyPage(g, h.title)); storyFx(g.fx);
   document.getElementById('stTitle').classList.add('in');
+  stShowImg(h.g, h.img || stPickImg(h.g, '', h.title + ' ' + (h.text || '')));
   const sents = stSentences(h.text || '');
   document.getElementById('stLines').innerHTML = `<div class="st-fin">${h.moral ? `<div class="st-m-l">Hikmat</div><p class="st-moral-t">${words(h.moral)}</p>` : ''}<div class="st-end-orn">${SKIN[ST.g]?.orn || '❦'}</div></div>`;
   document.getElementById('stFast').textContent = 'TO‘LIQ MATN';

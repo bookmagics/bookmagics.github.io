@@ -1177,7 +1177,61 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 @media (max-width:520px){.st-parch{padding:24px 16px 20px}.sl{font-size:calc(var(--bs) - 3px)}.sk-detektiv .sl{padding-left:26px}.st-seal{width:58px;height:58px}}
 @media (prefers-reduced-motion:reduce){.stk,.sk-wm svg{animation:none;opacity:1}}
 
-/* ===== v14: night castle & lake background ===== */
-#shelves{filter:none}
-.veil{background:radial-gradient(ellipse 130% 90% at 50% 40%,rgba(0,0,0,0) 45%,rgba(2,3,8,.55) 100%),linear-gradient(rgba(2,3,8,.15),rgba(2,3,8,0) 30%,rgba(2,3,8,0) 70%,rgba(2,3,8,.35))}
-.candle.r{display:none}.candle.l{left:-180px;top:auto;bottom:-160px;opacity:.5}
+
+/* ===== v15: picture plates on the story page, one frame style per genre ===== */
+.st-plate{position:relative;z-index:2;margin:14px auto 4px;width:min(78%,440px);opacity:0;transform:translateY(8px) scale(.98);transition:opacity 1.4s ease,transform 1.4s ease}
+.st-plate.ok,.st-plate:not(.fail){opacity:1;transform:none}.st-plate.fail{display:none}
+.st-plate .pl-in{position:relative;overflow:hidden;aspect-ratio:16/10;background:rgba(0,0,0,.18)}
+.st-plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:plIn 2.2s ease forwards,kenburns 40s ease-in-out 2s infinite alternate}
+@keyframes plIn{from{opacity:0;filter:blur(10px) brightness(1.4)}to{opacity:1;filter:none}}
+@keyframes kenburns{to{transform:scale(1.12) translate(-2%,-1%)}}
+.pl-wait{position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%) -100% 0/200% 100%;animation:plShim 1.6s linear infinite}
+@keyframes plShim{to{background-position:100% 0}}
+.st-plate figcaption{margin-top:6px;text-align:center;font-family:'IM Fell English',serif;font-style:italic;font-size:12px;color:var(--ink2);opacity:.85}
+.st-plate>i,.st-plate>b{position:absolute;z-index:3;pointer-events:none}
+.st-plate>i svg{display:block;width:100%;height:auto}
+
+/* ♥ oval cameo in rose-gold */
+.pl-muhabbat{width:min(58%,300px)}
+.pl-muhabbat .pl-in{aspect-ratio:4/5;border-radius:50%;box-shadow:0 0 0 3px #f3d3c6,0 0 0 6px #b86a5e,0 0 0 8px #f6e1d6,0 10px 24px rgba(90,20,30,.45),inset 0 0 40px rgba(120,20,40,.5)}
+.pl-muhabbat img{filter:saturate(1.05) sepia(.12)}
+.pl-muhabbat .pl-bow{left:50%;bottom:16px;width:48px;transform:translateX(-50%)}
+/* 🔍 evidence photo, clipped and tagged */
+.pl-detektiv{width:min(70%,380px);padding:10px 10px 30px;background:#f5f1e6;box-shadow:0 8px 18px rgba(0,0,0,.4);transform:rotate(-2.4deg)}
+.pl-detektiv.ok{transform:rotate(-2.4deg)}
+.pl-detektiv img{filter:grayscale(.55) sepia(.35) contrast(1.08)}
+.pl-detektiv figcaption{position:absolute;left:12px;right:12px;bottom:7px;font-family:'Special Elite',monospace;font-style:normal;font-size:11px;color:#3a352c;text-align:left}
+.pl-detektiv .pl-clip{top:-22px;left:22px;width:20px}
+.pl-detektiv .pl-tag{top:12px;right:-14px;padding:3px 8px;background:#a3221c;color:#fff;font:12px 'Special Elite',monospace;letter-spacing:1px;transform:rotate(8deg);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+/* ✦ gothic arch window in gold */
+.pl-sehrli{width:min(62%,320px)}
+.pl-sehrli .pl-in{aspect-ratio:3/4;border-radius:999px 999px 6px 6px;box-shadow:0 0 0 2px #f3d57c,0 0 0 6px #2e1c5a,0 0 0 8px #c9a040,0 0 30px rgba(180,140,255,.45),inset 0 0 50px rgba(30,10,70,.55)}
+.pl-sehrli .s1{top:-14px;right:-26px;width:58px;animation:twinkle 3s ease-in-out infinite}
+/* ✠ torn map inset with a compass seal */
+.pl-sarguzasht{width:min(84%,460px)}
+.pl-sarguzasht .pl-in{clip-path:polygon(0 3%,6% 0,14% 2%,22% 0,33% 3%,44% 0,56% 2%,67% 0,78% 3%,90% 0,100% 2%,99% 30%,100% 55%,98% 80%,100% 98%,88% 100%,75% 97%,62% 100%,50% 97%,38% 100%,25% 97%,12% 100%,0 97%,2% 70%,0 45%,2% 20%);box-shadow:none}
+.pl-sarguzasht img{filter:sepia(.45) saturate(.9) contrast(1.05)}
+.pl-sarguzasht .pl-cmp{right:-18px;bottom:6px;width:64px;transform:rotate(14deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+/* ❄ round frosted window */
+.pl-qish{width:min(56%,290px)}
+.pl-qish .pl-in{aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 7px #8fb4dc,0 0 22px rgba(140,180,230,.7)}
+.pl-qish .pl-frost{inset:0;bottom:22px;border-radius:50%;background:radial-gradient(circle,transparent 55%,rgba(255,255,255,.75) 82%,#fff 100%);mix-blend-mode:screen}
+/* ✧ spaceship porthole */
+.pl-kosmos{width:min(56%,290px)}
+.pl-kosmos .pl-in{aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 10px #3d4a63,0 0 0 12px #9fb2d0,0 0 0 13px #1a2236,0 0 30px rgba(127,211,255,.35),inset 0 0 30px rgba(0,0,0,.6)}
+.pl-kosmos .pl-rivets{inset:0;bottom:22px}
+.pl-kosmos .pl-rivets b{position:absolute;inset:0;transform:rotate(var(--a))}
+.pl-kosmos .pl-rivets b::before{content:'';position:absolute;left:50%;top:-8px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#6a7a96)}
+/* ☾ candle-lit picture that melts into the dark page */
+.pl-sirli{width:min(86%,460px)}
+.pl-sirli .pl-in{-webkit-mask:radial-gradient(ellipse 70% 72% at 50% 48%,#000 45%,transparent 100%);mask:radial-gradient(ellipse 70% 72% at 50% 48%,#000 45%,transparent 100%);background:none}
+.pl-sirli img{filter:sepia(.3) brightness(.85) contrast(1.1)}
+.pl-sirli .pl-glow{inset:-10%;background:radial-gradient(circle at 70% 30%,rgba(255,170,80,.25),transparent 60%);animation:flicker 2.6s ease-in-out infinite}
+/* ★ snapshot taped to the notebook */
+.pl-kulgili{width:min(72%,380px);padding:8px;background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.25);transform:rotate(2deg)}
+.pl-kulgili.ok{transform:rotate(2deg)}
+.pl-kulgili figcaption{font-family:'Caveat',cursive;font-style:normal;font-size:16px;color:#26324a}
+.pl-kulgili .sk-tape{z-index:4}.pl-kulgili .sk-tape.t1{top:-10px;left:-18px;transform:rotate(-30deg)}.pl-kulgili .sk-tape.t2{bottom:auto;top:-10px;left:auto;right:-18px;transform:rotate(28deg)}
+.st-parch .sk-stk,.st-parch .sk-wm{display:none}
+@media (max-width:520px){.st-plate{width:86%}.pl-muhabbat,.pl-sehrli{width:50%}.pl-qish,.pl-kosmos{width:56%}}
+.jon .j-hair{fill:var(--ji);fill-opacity:.32}.jon .j-coat{fill:var(--ji);fill-opacity:.1}.jon .j-band{fill:var(--ji);fill-opacity:.45}.jon .j-tie{fill:var(--ji);fill-opacity:.35}
