@@ -1176,3 +1176,8 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 
 @media (max-width:520px){.st-parch{padding:24px 16px 20px}.sl{font-size:calc(var(--bs) - 3px)}.sk-detektiv .sl{padding-left:26px}.st-seal{width:58px;height:58px}}
 @media (prefers-reduced-motion:reduce){.stk,.sk-wm svg{animation:none;opacity:1}}
+
+/* ===== v14: night castle & lake background ===== */
+#shelves{filter:none}
+.veil{background:radial-gradient(ellipse 130% 90% at 50% 40%,rgba(0,0,0,0) 45%,rgba(2,3,8,.55) 100%),linear-gradient(rgba(2,3,8,.15),rgba(2,3,8,0) 30%,rgba(2,3,8,0) 70%,rgba(2,3,8,.35))}
+.candle.r{display:none}.candle.l{left:-180px;top:auto;bottom:-160px;opacity:.5}
