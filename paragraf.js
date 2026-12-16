@@ -1,4 +1,4 @@
-/* Kitob Sehri — "Kun paragrafi": every day one of the most meaningful passages from a great book,
+/* Kitob Sehri — "Kitobdan parcha": every day one of the most meaningful passages from a great book,
    on a page dressed for its genre (love letter, detective's case file, winter tale, starry night, candlelit study, jazz age).
    ==text== marks the words that get the yellow highlighter. Translations of public-domain classics are our own. */
 const PARA_THEMES = {
@@ -131,6 +131,26 @@ Agar u so‘nggi o‘ylarini aytib ketganida, ular, ehtimol, shunday bo‘lardi:
 ==Men qilayotgan ish — hayotimda qilgan har qanday ishimdan ko‘ra ancha, ancha ezguroq;== men boradigan oromgoh esa — men bilgan har qanday oromdan ancha, ancha osudaroq.»` },
 ];
 
+/* two questions to think about after each passage */
+const PARA_Q = {
+  'Kichkina shahzoda': ['Siz kimga yoki nimaga eng ko‘p vaqtingizni bergansiz — va u sizga shu sabab qadrlimi?', '«Qo‘lga o‘rgatgan» insoningiz uchun bugun qanday mas’uliyatni his qilasiz?'],
+  'Bogemiyadagi janjal': ['Har kuni ko‘rib, lekin hech qachon «kuzatmagan» narsangiz nima?', 'Bugun bir odamni yoki joyni Xolms ko‘zi bilan kuzatsangiz, nimani birinchi payqardingiz?'],
+  'G‘urur va xurofot': ['Siz ham kimnidir birinchi taassurotga qarab noto‘g‘ri baholaganmisiz?', 'Fikringizni o‘zgartirish uchun ko‘proq jasorat kerakmi yoki g‘urur?'],
+  'Hasrat': ['Atrofingizda gapini eshitadigan odami yo‘q kim bor deb o‘ylaysiz?', 'Oxirgi marta kimnidir shoshmasdan, oxirigacha qachon tingladingiz?'],
+  'Shamolli tepaliklar': ['Muhabbat insonni kuchli qiladimi yoki zaif?', 'Ketrin Lintonni emas, Xitklifni tanlasa, hikoya qanday tugardi deb o‘ylaysiz?'],
+  'Bechoralar': ['Sizga bir marta ko‘rsatilgan ishonch hayotingizni o‘zgartirganmi?', 'Jazo emas, kechirim odamni ko‘proq tuzata oladimi?'],
+  'Buyuk Getsbi': ['O‘tmishni qaytarib bo‘lmasligini bila turib, nega unga intilamiz?', 'Sizning «yashil chirog‘ingiz» — uzoqdagi orzuingiz nima?'],
+  'To‘rtlik belgisi': ['Imkonsiz narsalarni chiqarib tashlagach qolgan haqiqatni qabul qilish nega qiyin?', 'Hayotingizdagi bir muammoni Xolms usulida — faqat dalillar bilan — yechib ko‘rsangiz-chi?'],
+  'Romeo va Julyetta': ['Ism yoki nasl insonni qadrli qiladimi, yoki uning o‘zi?', 'Oilalar dushmanligi bo‘lmaganida, bu sevgi baribir fojia bilan tugarmidi?'],
+  'Gugurt sotuvchi qizcha': ['Bayram kechasi biz kimlarni ko‘rmay o‘tib ketamiz?', 'Bugun bitta «gugurt» — kichik yaxshilik bilan kimningdir kunini yoritsangiz, kim bo‘lardi?'],
+  'Jeyn Eyr': ['O‘zingizni erkin his qilish uchun nimadan voz kechishga tayyor emassiz?', 'Hurmatsiz muhabbat muhabbat bo‘la oladimi?'],
+  'Baxtiyor Shahzoda': ['Boshqalarga berib, o‘zi «kambag‘al» qolgan odamni bilasizmi?', 'Baxt nimada: borligida yoki berishdami?'],
+  'Shinel': ['Kichik odamni kim himoya qiladi — jamiyatmi, yoki har birimizmi?', 'Siz ham kimnidir faqat «lavozimiga» qarab baholaganmisiz?'],
+  'Sehrgarlar sovg‘asi': ['Eng qimmat sovg‘a narxi bilan o‘lchanadimi?', 'Siz yaqiningiz uchun eng qadrli narsangizdan voz kecha olarmidingiz?'],
+  'Jinoyat va jazo': ['«Buyuk maqsad» yomon vositani oqlay oladimi?', 'Vijdon azobi qonun jazosidan og‘irroqmi?'],
+  'Ikki shahar qissasi': ['Boshqa birov uchun o‘z hayotini berishni nima mumkin qiladi?', 'Sidni Karton oxirida haqiqatan ham «baxtliroq» edimi?'],
+};
+
 const UZ_MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
 const tashDay = () => Math.floor((Date.now() + 5 * 3600e3) / 864e5);
 const dayPara = (n) => PARAS[((n ?? tashDay()) % PARAS.length + PARAS.length) % PARAS.length];
@@ -195,7 +215,7 @@ function paragraf(arg) {
   render(`${backBtn()}
     <article class="pg pg-${p.theme}" id="pg">
       <div class="pg-orn-layer" aria-hidden="true">${PARA_DECOR[p.theme] || ''}</div>
-      <div class="ribbon">KUN PARAGRAFI</div>
+      <div class="ribbon">KITOBDAN PARCHA</div>
       <header class="pg-head"><span class="pg-genre">${th.label}</span><span class="pg-date">${date} · ~${Math.max(1, Math.round(nw / 150))} daqiqa</span></header>
       <div class="pg-title-top">${th.head}</div>
       ${p.img[0] ? photo(p.img[0], 0) : ''}
@@ -209,6 +229,10 @@ function paragraf(arg) {
         ${p.orig ? `<div class="pg-orig">${esc(p.orig)}</div>` : ''}
         <div class="pg-author">${esc(p.author)}</div>
       </footer>
+      ${(PARA_Q[p.title] || []).length ? `<section class="pg-q" style="--i:${lines.length + 1}">
+        <div class="pg-q-head"><span>❧</span> O‘ylab ko‘ring <span class="r">❧</span></div>
+        ${PARA_Q[p.title].map((q, k) => `<div class="pg-q-item"><b>${k + 1}</b><p>${esc(q)}</p></div>`).join('')}
+      </section>` : ''}
     </article>
     <div class="row pg-btns">
       <button class="btn" onclick="PICK={title:'${esc(p.title).replace(/'/g, "\\'")}',author:'${esc(p.author)}'};location.hash='#setup'">TEST YECHISH</button>

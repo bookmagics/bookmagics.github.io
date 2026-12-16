@@ -393,6 +393,11 @@ const ILL = {
       <ellipse cx="55" cy="17" rx="5.5" ry="11.5" transform="rotate(38 55 17)"/>
       <path d="M46 24c2-6 5-11 10-14M44 27c3-4 6-7 11-9" class="hatch"/>
       <path d="M14 30c1.6 0 2.6 1 2.6 2.6S15.6 35 14 35s-2.6-1-2.6-2.4V22l5.4-1.6M24 22c1.3 0 2.2.8 2.2 2s-.9 2.1-2.2 2.1-2.2-.8-2.2-2V15l4.4-1.2"/></g></svg>`,
+  paper: `<svg viewBox="0 0 64 64"><g class="eng">
+      <path d="M10 12h40v40c0 3 2 5 5 5H15c-3 0-5-2-5-5z"/><path d="M50 22h6v30c0 3-2 5-5 5"/>
+      <path d="M16 18h28M16 22h28" /><path d="M16 29h12v10H16z" class="fillg"/>
+      <path d="M32 30h12M32 34h12M32 38h12M16 44h28M16 48h22" class="hatch"/>
+      <circle cx="56" cy="10" r="1" class="dot"/><path d="M58 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" class="fillg"/></g></svg>`,
 };
 const LOCK = `<svg viewBox="0 0 20 20" aria-hidden="true" class="lock"><rect x="4" y="9" width="12" height="9" rx="1.6" fill="none" stroke="#d9b45f" stroke-width="1.3"/><path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="#d9b45f" stroke-width="1.3"/><path d="M10 12.5v2.5" stroke="#d9b45f" stroke-width="1.3"/></svg>`;
 const backBtn = (to = '#home') => `<button class="back" onclick="location.hash='${to}'">‹ Orqaga</button>`;
@@ -677,8 +682,9 @@ function home() {
       ${tile('book', 'Kitoblar', 'o‘zbek va jahon', "location.hash='#books'")}
       ${tile('potion', 'Natijalarim', h.length ? h.length + ' ta test' : '', "location.hash='#results'")}
       ${tile('key', 'AI kalit', getKey() ? 'ulangan ✓' : 'ulanmagan', "location.hash='#settings'")}
-      ${tile('scroll', 'Kun paragrafi', typeof dayPara === 'function' ? '«' + dayPara().title + '»' : '', "location.hash='#paragraf'")}
+      ${tile('scroll', 'Kitobdan parcha', typeof dayPara === 'function' ? '«' + dayPara().title + '»' : '', "location.hash='#paragraf'")}
       ${tile('gramo', 'Audio kitoblar', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
+      ${tile('paper', 'Kun maqolasi', typeof dayArticle === 'function' ? dayArticle().title : '', "location.hash='#maqola'", 'wide')}
     </div>`, true);
   FX.revealQuote && FX.revealQuote($app);
   setTimeout(owlShow, 700);
@@ -931,6 +937,7 @@ function route() {
   const [h, arg] = (location.hash.slice(1) || 'home').split('/');
   FX.play('page');
   if (h === 'paragraf' && typeof paragraf === 'function') return paragraf(arg);
+  if (h === 'maqola' && typeof maqola === 'function') return maqola(arg);
   if (h === 'admin' && typeof admin === 'function') return admin();
   ({ books, setup, results, settings }[h] || home)();
 }

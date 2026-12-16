@@ -835,3 +835,40 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .cr-school .cs-text{background:linear-gradient(100deg,#a8762c 10%,#fff6d4 35%,#f0d08a 50%,#fff6d4 62%,#a8762c 90%);background-size:260% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:nameShine 5s ease-in-out .6s infinite,nameGlow 3.2s ease-in-out .6s infinite}
 @media (max-width:380px){.cn-text{font-size:21px}.cn-orn{width:26px}}
+
+/* ===== reflection questions (passage + article) ===== */
+.pg-q{margin:22px 4px 6px;padding:16px 16px 8px;border-top:1px dashed rgba(90,60,20,.35);opacity:0;animation:inkIn .8s ease-out both;animation-delay:calc(.4s + var(--i,0) * 80ms)}
+.pg-q-head{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Almendra',serif;font-weight:700;font-size:20px;color:#5a3a12;margin-bottom:10px}
+.pg-q-head span{color:#a8823e}.pg-q-head .r{transform:scaleX(-1);display:inline-block}
+.pg-q-item{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.pg-q-item b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:'Libre Baskerville',serif;font-size:13px;color:#fbe3b0;
+  background:radial-gradient(circle at 35% 30%,#a03a2c,#6e1a14);box-shadow:0 0 0 1.5px #d9b45f,0 2px 4px rgba(0,0,0,.35)}
+.pg-q-item p{margin:2px 0 0;font-family:'IM Fell English',serif;font-style:italic;font-size:18px;line-height:1.45;color:inherit}
+
+/* ===== Kun maqolasi: an old gazette page ===== */
+.tile.wide{grid-column:1 / -1;min-height:120px;flex-direction:row;align-items:center;gap:18px}
+.tile.wide .tt b{font-size:20px}
+.ar{position:relative;padding:22px 20px 24px;color:#2a1a0b;border-radius:3px;opacity:0;transform:translateY(10px);transition:opacity .8s,transform .8s;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 50% 20%,#f8efd8,#ead9b0 70%,#d6bc86);
+  box-shadow:0 0 0 1px #a8823e,0 0 0 5px #f1e2bd,0 0 0 6px #a8823e,0 18px 40px rgba(0,0,0,.6),inset 0 0 40px rgba(110,70,20,.25)}
+.ar.show{opacity:1;transform:none}
+.ar .ribbon{position:relative;left:auto;top:auto;transform:none;margin:8px auto 4px;display:table}
+.ar-mast{display:flex;align-items:center;gap:10px;font-family:'Almendra Display','Almendra',serif;font-size:13px;letter-spacing:3px;color:#5a3a12;justify-content:center}
+.ar-mast b{font-weight:400;white-space:nowrap}
+.ar-rule{flex:1;height:5px;border-top:2px solid #5a3a12;border-bottom:1px solid #5a3a12}
+.ar-meta{display:flex;justify-content:space-between;gap:10px;margin:8px 0 4px;padding-bottom:6px;border-bottom:1px solid rgba(90,58,18,.4);font-family:'IM Fell English SC',serif;font-size:12.5px;letter-spacing:1px;color:#6a4a20}
+.ar-title{font-family:'Almendra',serif;font-weight:700;font-size:29px;line-height:1.15;text-align:center;margin:10px 4px 8px;color:#2a1606}
+.ar-lede{font-family:'IM Fell English',serif;font-style:italic;font-size:18.5px;line-height:1.5;text-align:center;color:#4a3218;margin:0 4px 14px}
+.ar-body p{font-family:'IM Fell English','EB Garamond',serif;font-size:18px;line-height:1.62;margin:0 0 12px;text-align:left;opacity:0;animation:inkIn .7s ease-out both;animation-delay:calc(.3s + var(--i) * 90ms)}
+.ar-body .dc{float:left;font-family:'Almendra Display','Almendra',serif;font-size:56px;line-height:.85;margin:6px 8px 0 0;color:#8e2a22}
+.ar mark{background:linear-gradient(transparent 8%,rgba(242,211,91,.85) 8%,rgba(242,211,91,.85) 92%,transparent 92%);padding:0 2px;color:inherit}
+.ar-pull{margin:16px 6px;padding:12px 14px;border-top:2px solid #5a3a12;border-bottom:2px solid #5a3a12;text-align:center;
+  font-family:'Almendra',serif;font-size:21px;line-height:1.35;color:#5a1a12;opacity:0;animation:inkIn .7s ease-out both;animation-delay:calc(.3s + var(--i) * 90ms)}
+.ar-ph{margin:14px 0 16px;padding:8px 8px 6px;background:#fbf6ea;box-shadow:0 6px 14px rgba(60,35,10,.35),0 0 0 1px rgba(90,58,18,.25);opacity:0;transform:rotate(-.6deg)}
+.ar-ph.ph1{transform:rotate(.7deg)}
+.ar-ph.ok{opacity:1;transition:opacity .9s}
+.ar-ph img{display:block;width:100%;max-height:340px;object-fit:cover;filter:sepia(.25) contrast(1.03)}
+.ar-ph figcaption{margin-top:6px;text-align:center;font-family:'IM Fell English',serif;font-style:italic;font-size:13.5px;color:#6a4a20}
+.ar-end{text-align:center;color:#8a6a32;letter-spacing:8px;margin-top:10px}
+.ar-q{color:#2a1a0b}
