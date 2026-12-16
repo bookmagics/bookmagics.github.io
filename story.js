@@ -41,17 +41,28 @@ const ST_ICON = {
 };
 
 /* Jon — the old librarian who finds, studies and writes every story */
-const JON = `<svg class="jon" viewBox="0 0 120 130" aria-hidden="true"><g class="eng">
-    <path d="M30 26c4-14 18-20 30-20s26 6 30 20"/><path d="M26 28h68"/><path d="M34 26c2-8 12-14 26-14s24 6 26 14" class="hatch"/>
-    <path d="M38 30c0 16 9 28 22 28s22-12 22-28"/>
-    <circle cx="50" cy="38" r="6"/><circle cx="70" cy="38" r="6"/><path d="M56 38h8M44 37l-6-2M76 37l6-2"/>
-    <g class="jon-eyes"><circle cx="50" cy="38" r="1.6" class="dot"/><circle cx="70" cy="38" r="1.6" class="dot"/></g>
-    <path d="M60 42l-2 6h4"/><path d="M42 50c4 18 10 26 18 26s14-8 18-26"/><path d="M48 58c3 8 7 12 12 12s9-4 12-12M52 64v8M60 66v8M68 64v8" class="hatch"/>
-    <path d="M52 52c4 2 12 2 16 0"/>
-    <path d="M24 128c2-30 14-48 36-50 22 2 34 20 36 50"/><path d="M40 96l20 12 20-12" class="hatch"/>
-    <g class="jon-book"><path d="M18 100l22-6v22l-22 6zM40 94l22 6v22l-22-6z"/><path d="M22 104l14-4M22 109l14-4M44 100l14 4M44 105l14 4" class="hatch"/></g>
-    <g class="jon-candle"><path d="M98 96h8v22h-8z"/><path d="M102 94c-3-4-1-8 0-10 2 3 4 6 0 10z" class="fillg"/><path d="M94 118h16"/></g></g>
-  <circle class="jon-glow" cx="102" cy="88" r="16" fill="url(#iGlow)"/></svg>`;
+const JON = `<svg class="jon" viewBox="0 0 140 140" aria-hidden="true">
+  <defs><radialGradient id="jonBg" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#3a2410"/><stop offset=".75" stop-color="#1a0e05"/><stop offset="1" stop-color="#0c0602"/></radialGradient>
+    <linearGradient id="jonRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c9"/><stop offset=".3" stop-color="#d9b45f"/><stop offset=".65" stop-color="#8a6020"/><stop offset="1" stop-color="#f0d08a"/></linearGradient>
+    <clipPath id="jonClip"><circle cx="70" cy="70" r="54"/></clipPath></defs>
+  <circle cx="70" cy="70" r="66" fill="none" stroke="url(#jonRing)" stroke-width="3"/>
+  <circle cx="70" cy="70" r="61" fill="none" stroke="url(#jonRing)" stroke-width="1" stroke-dasharray="1.5 3.5"/>
+  <circle cx="70" cy="70" r="56" fill="url(#jonBg)" stroke="url(#jonRing)" stroke-width="2.5"/>
+  ${[0, 45, 90, 135, 180, 225, 270, 315].map(d => `<path transform="rotate(${d} 70 70)" d="M70 1l1.4 3.6L75 6l-3.6 1.4L70 11l-1.4-3.6L65 6l3.6-1.4z" fill="url(#jonRing)"/>`).join('')}
+  <g clip-path="url(#jonClip)"><g class="eng">
+    <circle class="jon-glow" cx="70" cy="104" r="30" fill="url(#iGlow)" stroke="none"/>
+    <path d="M48 46 L70 6 L92 46" /><path d="M44 47c8 4 44 4 52 0" /><path d="M54 40c6-2 26-2 32 0M60 28c4-1 16-1 20 0" class="hatch"/>
+    <path d="M77 20a5 5 0 1 1-3-6 4 4 0 1 0 3 6z" class="fillg"/><path d="M62 34l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" class="fillg"/>
+    <path d="M52 48c0 10 8 18 18 18s18-8 18-18" />
+    <path d="M57 55c2-2 6-2 8 0M75 55c2-2 6-2 8 0" />
+    <path d="M56 58a5 4 0 0 0 10 0zM74 58a5 4 0 0 0 10 0z" /><path d="M66 58h8" />
+    <g class="jon-eyes"><circle cx="61" cy="59" r="1.3" class="dot"/><circle cx="79" cy="59" r="1.3" class="dot"/></g>
+    <path d="M70 60l-2 7h4" />
+    <path d="M52 62c-2 18 6 34 18 44 12-10 20-26 18-44" /><path d="M58 70c0 12 5 22 12 28M70 72v30M82 70c0 12-5 22-12 28M64 68c-1 10 1 18 6 24M76 68c1 10-1 18-6 24" class="hatch"/>
+    <path d="M62 66c3 2 13 2 16 0" />
+    <path d="M30 140c2-26 14-40 26-44M110 140c-2-26-14-40-26-44" /><path d="M36 120c6-6 12-10 18-12M104 120c-6-6-12-10-18-12" class="hatch"/>
+    <g class="jon-book"><path d="M44 112c9-3 18-3 26 2 8-5 17-5 26-2v12c-9-3-18-3-26 2-8-5-17-5-26-2z" class="fillg"/><path d="M70 114v12M49 114c6-1 11-1 17 1M49 118c6-1 11-1 17 1M74 115c6-2 11-2 17-1M74 119c6-2 11-2 17-1" class="hatch"/></g>
+  </g></g></svg>`;
 const JON_LINES = ['Jon chang bosgan javonlarni ochyapti…', 'Jon sizning didingizni o‘rganyapti…', 'Jon kitoblar orasidan mos syujet izlayapti…',
   'Jon ko‘zoynagini artib, qahramonlarni tanlayapti…', 'Jon patini siyohga botiryapti…', 'Jon birinchi jumlani pichirlab o‘qiyapti…',
   'Jon shamni yaqinroq surib qo‘ydi…', 'Jon: «Shoshmang, eng qiziq joyi hali oldinda!»'];
@@ -64,32 +75,49 @@ function hikoya(arg) {
   setTab('home'); stInit();
   if (arg === 'oqish') return storyRead();
   if (arg && arg.startsWith('saqlangan-')) return storyShowSaved(+arg.split('-')[1]);
-  const chips = (obj, key, extra = k => '') => Object.entries(obj).map(([k, v]) => `<button class="st-chip ${ST[key] === k ? 'on' : ''}" data-k="${key}" data-v="${k}">${extra(k, v)}<b>${v.name || v[0]}</b>${v.sub ? `<small>${v.sub}</small>` : ''}</button>`).join('');
   const hist = stHistory();
   render(`${backBtn()}
     <section class="st-hero"><div class="st-jon">${JON}</div>
       <h1 class="st-h1">Sehrli hikoyalar</h1>
-      <p class="st-lead">${words('Salom! Men kutubxonachi Jon. Janr va darajani tanlang — siz uchun hech kim o‘qimagan yangi hikoya yozib beraman.')}</p></section>
-    <div class="label st-label">JANR</div>
-    <div class="st-genres">${chips(ST_GENRES, 'g', k => `<span class="st-gi">${k === 'sehrli' ? ILL.wand : ST_ICON[ST_GENRES[k].icon]}</span>`)}</div>
-    <div class="label st-label">DARAJA</div>
-    <div class="st-row">${chips(ST_LEVELS, 'l')}</div>
-    <div class="label st-label">HAJMI</div>
-    <div class="st-row">${chips(ST_LEN, 'n')}</div>
-    <button class="btn wide st-go" id="stGo">SEHRNI BOSHLASH</button>
-    ${hist.length ? `<div class="label st-label">MENING HIKOYALARIM</div>
+      <p class="st-lead" id="stLead"></p></section>
+    <div class="st-step" id="stStep"></div>
+    ${hist.length ? `<div class="st-mine" id="stMine"><div class="label st-label">MENING HIKOYALARIM</div>
       <div class="list">${hist.map((h, i) => `<button class="item" style="text-align:left;color:inherit" onclick="location.hash='#hikoya/saqlangan-${i}'">
         <span class="st-mini">${h.g === 'sehrli' ? ILL.wand : ST_ICON[ST_GENRES[h.g]?.icon || 'orb']}</span>
-        <div class="grow"><div class="t">${esc(h.title)}</div><div class="s">${esc(ST_GENRES[h.g]?.name || '')} · ${new Date(h.at).toLocaleDateString('uz')}</div></div></button>`).join('')}</div>` : ''}`, true);
-  $app.querySelectorAll('.st-chip').forEach(b => b.onclick = () => {
-    ST[b.dataset.k] = b.dataset.v; store.set('ks_st', ST);
-    $app.querySelectorAll(`.st-chip[data-k="${b.dataset.k}"]`).forEach(x => x.classList.toggle('on', x === b));
-    FX.play('tap');
-  });
-  document.getElementById('stGo').onclick = () => {
-    if (!getKey()) { toast('Avval bepul Gemini kalitingizni kiriting'); location.hash = '#settings'; return; }
-    location.hash = '#hikoya/oqish';
-  };
+        <div class="grow"><div class="t">${esc(h.title)}</div><div class="s">${esc(ST_GENRES[h.g]?.name || '')} · ${new Date(h.at).toLocaleDateString('uz')}</div></div></button>`).join('')}</div></div>` : ''}`, true);
+  const pick = {};
+  const steps = [
+    { key: 'g', say: 'Salom! Men kutubxonachi Jon. Bugun qanday hikoya o‘qiymiz?', cls: 'st-genres',
+      items: Object.entries(ST_GENRES).map(([k, v]) => [k, v.name, v.sub, k === 'sehrli' ? ILL.wand : ST_ICON[v.icon]]) },
+    { key: 'l', say: 'Zo‘r tanlov! Endi qanchalik murakkab bo‘lsin?', cls: 'st-row',
+      items: Object.entries(ST_LEVELS).map(([k, v]) => [k, v.name, v.sub]) },
+    { key: 'n', say: 'Va oxirgi savol: hikoya qancha davom etsin?', cls: 'st-row',
+      items: Object.entries(ST_LEN).map(([k, v]) => [k, v[0], k === 'qisqa' ? '~2 daqiqa' : k === 'orta' ? '~4 daqiqa' : '~6 daqiqa']) },
+  ];
+  const lead = document.getElementById('stLead'), box = document.getElementById('stStep');
+  function show(i) {
+    const st = steps[i];
+    lead.innerHTML = words(st.say);
+    box.innerHTML = `<div class="${st.cls} st-appear">${st.items.map(([k, name, sub, icon], j) => `<button class="st-chip" data-v="${k}" style="--j:${j}">
+        ${icon ? `<span class="st-gi">${icon}</span>` : ''}<b>${name}</b>${sub ? `<small>${sub}</small>` : ''}</button>`).join('')}</div>
+      ${i ? `<button class="st-backstep" id="stBack">‹ ortga</button>` : ''}`;
+    box.querySelectorAll('.st-chip').forEach((c, j) => setTimeout(() => FX.dust(c), 120 + j * 70));
+    box.querySelectorAll('.st-chip').forEach(c => c.onclick = () => {
+      pick[st.key] = c.dataset.v; FX.play('tap');
+      c.classList.add('chosen');
+      box.querySelectorAll('.st-chip').forEach(x => { FX.dust(x); x.classList.add('vanish'); });
+      const mine = document.getElementById('stMine'); if (mine) mine.classList.add('vanish');
+      setTimeout(() => {
+        if (i + 1 < steps.length) return show(i + 1);
+        Object.assign(ST, pick); store.set('ks_st', ST);
+        if (!getKey()) { toast('Avval bepul Gemini kalitingizni kiriting'); location.hash = '#settings'; return; }
+        location.hash = '#hikoya/oqish';
+      }, 750);
+    });
+    const back = document.getElementById('stBack');
+    if (back) back.onclick = () => { box.querySelectorAll('.st-chip').forEach(x => { FX.dust(x); x.classList.add('vanish'); }); setTimeout(() => show(i - 1), 600); };
+  }
+  show(0);
 }
 
 const ST_PROMPT = (g, l, n, hero) => `Sen — mohir o‘zbek yozuvchisi va ertakchisan. O‘zbek tilida (lotin yozuvida) butunlay YANGI, original ${g.brief} yoz.
@@ -158,23 +186,29 @@ async function askStream(prompt, maxTokens, onDelta) {
   throw new AIError('Google AI hozir band. Birozdan keyin qayta urinib ko‘ring.');
 }
 
-/* page + reveal engine: tokens are queued and shown one by one with an ink fade */
+/* reading stage: an old parchment; sentences appear one by one in the middle, rise, and the oldest fades away */
 function storyPage(g, title = '') {
   return `${backBtn('#hikoya')}
     <div class="st-stage" aria-hidden="true"><canvas class="st-fx" id="stFx"></canvas><div class="st-vignette"></div></div>
-    <article class="pg pg-${g.theme} st-page show" id="stPage">
-      <div class="pg-orn-layer" aria-hidden="true">${typeof PARA_DECOR !== 'undefined' ? PARA_DECOR[g.theme] || '' : ''}</div>
-      <div class="ribbon">SEHRLI HIKOYA</div>
-      <header class="pg-head"><span class="pg-genre">${g.name}</span><span class="pg-date" id="stMeta">${ST_LEVELS[ST.l]?.name || ''}</span></header>
-      <h1 class="st-title" id="stTitle">${esc(title)}</h1>
-      <div class="st-text" id="stText"><div class="st-wait" id="stWait"><div class="st-jon sm">${JON}</div><p class="st-jline" id="stJline"></p></div></div>
-      <div class="st-moral" id="stMoral"></div>
-      <div class="st-end" id="stEnd">❦</div>
-    </article>
+    <section class="st-parch st-${g.theme}" id="stParch">
+      <svg class="st-edge" aria-hidden="true"><defs><filter id="stBurn" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="4" seed="11"/><feDisplacementMap in="SourceGraphic" scale="18"/></filter></defs>
+        <rect class="e1" rx="8" filter="url(#stBurn)"/></svg>
+      <div class="st-paper" aria-hidden="true"></div>
+      ${['tl', 'tr', 'bl', 'br'].map(p => `<svg class="st-fl ${p}" aria-hidden="true"><use href="#flour"/></svg>`).join('')}
+      <div class="st-top"><span class="st-seal">${JON}</span><div><div class="st-genre">${g.name} · ${ST_LEVELS[ST.l]?.name || ''}</div>
+        <div class="st-ttl" id="stTitle">${esc(title)}</div></div></div>
+      <div class="st-lines" id="stLines"><div class="st-wait" id="stWait"><p class="st-jline" id="stJline"></p></div></div>
+      <div class="st-progress"><i id="stProg"></i></div>
+    </section>
     <div class="row pg-btns st-btns">
       <button class="btn ghost" id="stFast">TEZROQ</button>
       <button class="btn" id="stAgain">YANA HIKOYA</button>
-    </div>`;
+    </div>
+    <div class="st-full" id="stFull"></div>`;
+}
+function stSentences(text) {
+  // split into readable sentences, keeping closing quotes with their sentence
+  return text.replace(/\s+/g, ' ').match(/[^.!?…]+(?:[.!?…]+[»”"]?|$)/g)?.map(x => x.trim()).filter(Boolean) || [];
 }
 async function storyRead() {
   stInit();
@@ -182,65 +216,77 @@ async function storyRead() {
   FX.bgm.stop(); FX.music.start();
   render(storyPage(g));
   storyFx(g.fx);
-  const titleEl = document.getElementById('stTitle'), textEl = document.getElementById('stText'), moralEl = document.getElementById('stMoral');
-  let raw = '', pos = 0, title = '', titleDone = false, moral = '', inMoral = false, finished = false, fast = false;
-  const queue = []; let p = null, wait = document.getElementById('stWait');
+  const titleEl = document.getElementById('stTitle'), linesEl = document.getElementById('stLines'), prog = document.getElementById('stProg');
+  let raw = '', title = '', body = '', moral = '', done = false, fast = false, shown = 0, wait = document.getElementById('stWait');
+  const queue = [], all = [];
+  // Jon talks while the first sentences are being written
   const jl = document.getElementById('stJline'), lines = JON_LINES.slice(); let li = 0;
-  const sayJon = () => { if (!jl || !document.body.contains(jl)) return; jl.classList.add('out');
+  const sayJon = () => { if (!wait || !document.body.contains(jl)) return; jl.classList.add('out');
     setTimeout(() => { jl.innerHTML = words(lines[li++ % lines.length]); jl.classList.remove('out'); FX.dust(jl); }, 450); };
   sayJon(); const jonT = setInterval(() => { if (!wait) return clearInterval(jonT); sayJon(); }, 2800);
-  const clean = s => s.replace(/[*#_`]+/g, '');
-  function pump(final) {
-    // move complete words (up to the last whitespace) from raw into the queue
-    let upto = final ? raw.length : Math.max(raw.lastIndexOf(' '), raw.lastIndexOf('\n'));
-    if (upto <= pos) return;
-    let chunk = raw.slice(pos, upto); pos = upto;
-    if (!titleDone) {
-      const all = raw.slice(0, pos), nl = all.indexOf('\n');
-      if (nl < 0 && !final) { pos = 0; return; }
-      const first = (nl < 0 ? all : all.slice(0, nl)).trim();
-      title = clean(first.replace(/^SARLAVHA\s*:\s*/i, '')).replace(/^["«]|["»]$/g, '');
-      titleDone = true; titleEl.textContent = title; titleEl.classList.add('in'); FX.play('page');
-      chunk = nl < 0 ? '' : all.slice(nl + 1);
+
+  function parse(final) {
+    const clean = raw.replace(/[*#_`]+/g, '');
+    const nl = clean.indexOf('\n');
+    if (!title && (nl > 0 || final)) {
+      title = (nl > 0 ? clean.slice(0, nl) : clean).replace(/^\s*SARLAVHA\s*:\s*/i, '').replace(/^["«]|["»]$/g, '').trim();
+      titleEl.textContent = title; titleEl.classList.add('in'); FX.dust(titleEl);
     }
-    chunk.split(/(\n+)/).forEach(part => {
-      if (/^\n+$/.test(part)) { if (part.length > 1 || /\n\s*\n/.test(part)) queue.push('¶'); else queue.push('¶'); return; }
-      part.split(/\s+/).filter(Boolean).forEach(w => queue.push(clean(w)));
-    });
+    if (!title) return;
+    let rest = nl > 0 ? clean.slice(nl + 1) : '';
+    const mi = rest.search(/HIKMAT\s*:/i);
+    if (mi >= 0) { moral = rest.slice(mi).replace(/HIKMAT\s*:/i, '').trim(); rest = rest.slice(0, mi); }
+    const sents = stSentences(rest);
+    const ready = final || mi >= 0 ? sents : sents.slice(0, -1);       // the last one may still be growing
+    while (all.length < ready.length) { all.push(ready[all.length]); queue.push(ready[all.length - 1]); }
   }
-  let tick = null, wc = 0;
-  function step() {
-    if (!document.body.contains(textEl)) return clearInterval(tick);
-    let k = fast ? 40 : 1;
-    while (k-- > 0 && queue.length) {
-      const w = queue.shift();
-      if (w === '¶') { p = null; continue; }
-      if (/^HIKMAT:?$/i.test(w)) { inMoral = true; p = null; continue; }
-      if (inMoral) { moral += (moral ? ' ' : '') + w; moralEl.innerHTML = `<span class="st-m-l">Hikmat</span>${esc(moral)}`; moralEl.classList.add('in'); continue; }
-      if (wait) { wait.remove(); wait = null; }
-      if (!p) { p = document.createElement('p'); textEl.appendChild(p); if (textEl.children.length === 1 && /^[A-Za-z«]/.test(w)) p.classList.add('first'); }
-      const s = document.createElement('span'); s.className = 'sw'; s.textContent = w + ' '; p.appendChild(s);
-      if (!fast && (++wc % 3 === 0)) FX.dust(s);
+  function showNext() {
+    if (!document.body.contains(linesEl)) return;
+    if (!queue.length) {
+      if (done) return finish();
+      return setTimeout(showNext, 300);
     }
-    if (finished && !queue.length) {
-      clearInterval(tick); document.getElementById('stEnd').classList.add('in');
-      document.getElementById('stFast').style.display = 'none';
-      const text = [...textEl.querySelectorAll('p')].map(x => x.textContent.trim()).join('\n\n');
-      if (text) { const h = stHistory(); h.unshift({ g: ST.g, l: ST.l, title, text, moral, at: Date.now() }); store.set('ks_stories', h.slice(0, 12)); }
+    const t = queue.shift();
+    if (wait) { wait.classList.add('vanish'); const w = wait; wait = null; setTimeout(() => w.remove(), 600); }
+    const el = document.createElement('p'); el.className = 'sl'; el.innerHTML = words(t);
+    linesEl.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('in'));
+    setTimeout(() => FX.dust(el), 250);
+    const live = [...linesEl.querySelectorAll('.sl:not(.out)')];
+    if (live.length >= 3) { const old = live[0]; old.classList.add('out'); setTimeout(() => old.remove(), 1400); }
+    if (live.length >= 2) live[live.length - 2].classList.add('prev');
+    shown++; prog.style.width = Math.min(100, shown / Math.max(all.length + queue.length, 1) * 100) + '%';
+    const wc = t.split(/\s+/).length;
+    setTimeout(showNext, fast ? 1100 : Math.max(2600, wc * 380 + 900));
+  }
+  function finish() {
+    linesEl.querySelectorAll('.sl').forEach(x => x.classList.add('out'));
+    setTimeout(() => {
+      linesEl.innerHTML = `<div class="st-fin">${moral ? `<div class="st-m-l">Hikmat</div><p class="st-moral-t">${words(moral)}</p>` : ''}<div class="st-end-orn">❦</div></div>`;
+      FX.dust(linesEl.firstChild);
+      document.getElementById('stFast').textContent = 'TO‘LIQ MATN';
+      document.getElementById('stFast').onclick = () => showFull(title, all, moral);
       FX.music.stop(); FX.bgm.play();
-    }
+    }, 1200);
+    const h = stHistory(); h.unshift({ g: ST.g, l: ST.l, title, text: all.join(' '), moral, at: Date.now() }); store.set('ks_stories', h.slice(0, 12));
   }
-  tick = setInterval(step, 85);
   document.getElementById('stFast').onclick = () => { fast = true; FX.play('tap'); };
-  document.getElementById('stAgain').onclick = () => { clearInterval(tick); storyRead(); };
+  document.getElementById('stAgain').onclick = () => storyRead();
+  showNext();
   try {
-    await askStream(ST_PROMPT(g, l, n, ''), Math.round(n * 4.2) + 800, t => { raw += t; pump(false); });
-    pump(true); finished = true;
+    await askStream(ST_PROMPT(g, l, n, ''), Math.round(n * 4.2) + 800, t => { raw += t; parse(false); });
+    parse(true); done = true;
   } catch (e) {
-    clearInterval(tick); FX.music.stop();
+    FX.music.stop(); clearInterval(jonT);
     if (e.message === 'NO_KEY' || e.message === 'BAD_KEY') { toast(e.message === 'BAD_KEY' ? 'Kalit noto‘g‘ri — qayta kiriting' : 'Avval Gemini kalitini kiriting'); location.hash = '#settings'; return; }
-    textEl.innerHTML = `<p class="st-err">${e.message === 'LIMIT' ? 'Sehr kuchi biroz tindi — Google’ning bepul limiti shu daqiqa uchun tugadi. Bir daqiqadan so‘ng qayta urinib ko‘ring.' : esc(e.message)}</p>`;
+    linesEl.innerHTML = `<p class="sl in st-err">${e.message === 'LIMIT' ? 'Sehr kuchi biroz tindi — Google’ning bepul limiti shu daqiqa uchun tugadi. Bir daqiqadan so‘ng qayta urinib ko‘ring.' : esc(e.message)}</p>`;
   }
+}
+function showFull(title, sents, moral) {
+  const f = document.getElementById('stFull'); if (!f) return;
+  f.innerHTML = `<article class="st-fulltext"><h2>${esc(title)}</h2>${sents.map((s, i) => `<span style="--k:${i}">${esc(s)} </span>`).join('')}
+    ${moral ? `<p class="st-fm"><b>Hikmat:</b> ${esc(moral)}</p>` : ''}</article>`;
+  f.scrollIntoView({ behavior: 'smooth' });
 }
 function storyShowSaved(i) {
   stInit();
@@ -248,11 +294,12 @@ function storyShowSaved(i) {
   const g = ST_GENRES[h.g] || ST_GENRES.sehrli;
   render(storyPage(g, h.title)); storyFx(g.fx);
   document.getElementById('stTitle').classList.add('in');
-  document.getElementById('stText').innerHTML = h.text.split('\n\n').map((t, k) => `<p class="${k === 0 ? 'first' : ''}" style="animation:inkIn .8s ease-out both;animation-delay:${k * .25}s">${esc(t)}</p>`).join('');
-  if (h.moral) { const m = document.getElementById('stMoral'); m.innerHTML = `<span class="st-m-l">Hikmat</span>${esc(h.moral)}`; m.classList.add('in'); }
-  document.getElementById('stEnd').classList.add('in');
-  document.getElementById('stFast').style.display = 'none';
+  const sents = stSentences(h.text || '');
+  document.getElementById('stLines').innerHTML = `<div class="st-fin">${h.moral ? `<div class="st-m-l">Hikmat</div><p class="st-moral-t">${words(h.moral)}</p>` : ''}<div class="st-end-orn">❦</div></div>`;
+  document.getElementById('stFast').textContent = 'TO‘LIQ MATN';
+  document.getElementById('stFast').onclick = () => showFull(h.title, sents, h.moral);
   document.getElementById('stAgain').onclick = () => { ST.g = h.g; ST.l = h.l || ST.l; store.set('ks_st', ST); location.hash = '#hikoya/oqish'; };
+  showFull(h.title, sents, h.moral);
 }
 
 /* living background for each genre, drawn on one canvas that stops when the page closes */

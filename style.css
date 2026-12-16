@@ -946,3 +946,70 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .st-jline.out{opacity:0;filter:blur(4px)}
 .st-jline span,.st-lead span{display:inline-block;opacity:0;animation:inkIn .7s ease-out both;animation-delay:calc(var(--k) * 90ms)}
 .st-lead span{animation-delay:calc(.4s + var(--k) * 70ms)}
+
+/* ===== Sehrli hikoyalar v2: wizard steps, Jon medallion, parchment stage ===== */
+.st-jon{width:136px;height:136px;filter:drop-shadow(0 0 18px rgba(240,200,110,.35)) drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.jon .eng{stroke:#e6c06a}
+.pg .jon .eng{stroke:#e6c06a}
+.st-step{position:relative;min-height:220px}
+.st-appear .st-chip{opacity:0;animation:chipIn .8s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:calc(.15s + var(--j) * 70ms)}
+@keyframes chipIn{from{opacity:0;filter:blur(8px);transform:translateY(10px) scale(.94)}to{opacity:1;filter:none;transform:none}}
+.st-chip.vanish,.st-mine.vanish{animation:chipOut .65s ease-in forwards}
+.st-chip.chosen.vanish{animation:chipChosen .7s ease-in forwards}
+@keyframes chipOut{to{opacity:0;filter:blur(10px);transform:scale(.9) translateY(-6px)}}
+@keyframes chipChosen{40%{transform:scale(1.06);filter:brightness(1.4)}to{opacity:0;filter:blur(12px) brightness(1.6);transform:scale(1.12)}}
+.st-mine{transition:opacity .6s}
+.st-backstep{display:block;margin:14px auto 0;background:none;border:0;color:#c9b48a;font-family:'IM Fell English',serif;font-style:italic;font-size:16px;cursor:pointer}
+.st-row .st-chip{padding:18px 8px 14px}
+.st-row .st-chip b{font-size:19px}
+
+.st-parch{position:relative;z-index:1;min-height:min(72vh,620px);display:flex;flex-direction:column;padding:26px 26px 22px;isolation:isolate;color:#2a1608;
+  filter:drop-shadow(0 22px 34px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(255,190,100,.12))}
+.st-edge{position:absolute;inset:0;width:100%;height:100%;z-index:-2;overflow:visible}
+.st-edge .e1{x:6px;y:6px;width:calc(100% - 12px);height:calc(100% - 12px);fill:#3a1f0a}
+.st-paper{position:absolute;inset:14px;z-index:-1;border-radius:6px;
+  background:
+    radial-gradient(60% 40% at 22% 18%,rgba(120,80,30,.16),transparent 70%),
+    radial-gradient(45% 35% at 80% 75%,rgba(120,80,30,.14),transparent 70%),
+    radial-gradient(14% 10% at 72% 22%,rgba(110,60,20,.18),transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 100% at 50% 45%,#fbf0d4 0%,#efdcae 55%,#d9b97c 85%,#b88a4a 100%);
+  box-shadow:inset 0 0 50px rgba(90,50,10,.45),inset 0 0 0 1px rgba(120,80,30,.3)}
+.st-parch .st-fl{position:absolute;width:34px;height:34px;color:#8a6020;opacity:.75}
+.st-fl.tl{left:20px;top:20px}.st-fl.tr{right:20px;top:20px;transform:scaleX(-1)}.st-fl.bl{left:20px;bottom:20px;transform:scaleY(-1)}.st-fl.br{right:20px;bottom:20px;transform:scale(-1)}
+.st-top{display:flex;align-items:center;gap:12px;justify-content:center;margin:6px 26px 0;text-align:center}
+.st-seal{flex:none;width:52px;height:52px;filter:drop-shadow(0 3px 5px rgba(60,30,5,.5))}
+.st-genre{font-family:'IM Fell English SC',serif;font-size:13px;letter-spacing:2.5px;color:#7a5222}
+.st-ttl{font-family:'Great Vibes','Almendra',cursive;font-size:32px;line-height:1.1;color:#3a1c08;opacity:0;filter:blur(6px);transition:opacity 1.6s,filter 1.6s}
+.st-ttl.in{opacity:1;filter:none}
+.st-lines{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;margin:10px 8px;min-height:320px}
+.sl{margin:0;text-align:center;font-family:'IM Fell English','EB Garamond',serif;font-size:23px;line-height:1.5;color:#2a1608;
+  max-height:0;opacity:0;overflow:hidden;filter:blur(6px);
+  transition:max-height 1.3s cubic-bezier(.3,.7,.2,1),opacity 1.3s,filter 1.3s,margin 1.3s,font-size 1.3s,color 1.3s}
+.sl.in{max-height:420px;opacity:1;filter:none;margin:10px 0}
+.sl.prev{opacity:.62;font-size:20px;color:#4a3018}
+.sl.out{max-height:0;opacity:0;filter:blur(8px);margin:0}
+.sl span{display:inline-block;opacity:0;animation:inkIn .8s ease-out both;animation-delay:calc(.15s + var(--k) * 70ms)}
+.st-parch .st-jline{color:#4a2c10}
+.st-wait{transition:opacity .6s,filter .6s}.st-wait.vanish{opacity:0;filter:blur(8px)}
+.st-progress{height:3px;margin:4px 34px 0;border-radius:2px;background:rgba(120,80,30,.2);overflow:hidden}
+.st-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a8762c,#e6c06a);transition:width 1.2s}
+.st-fin{text-align:center;opacity:0;animation:inkIn 1.4s ease-out .2s forwards}
+.st-moral-t{font-family:'IM Fell English',serif;font-style:italic;font-size:24px;line-height:1.45;margin:6px 10px 10px;color:#3a1c08}
+.st-moral-t span{display:inline-block;opacity:0;animation:inkIn .8s ease-out both;animation-delay:calc(.4s + var(--k) * 90ms)}
+.st-parch .st-m-l{color:#8e2a22;opacity:1}
+.st-end-orn{font-size:30px;color:#8a6020}
+.st-fulltext{margin-top:16px;padding:22px 20px;border-radius:4px;color:#2a1608;font-family:'IM Fell English',serif;font-size:18.5px;line-height:1.65;
+  background:radial-gradient(120% 100% at 50% 30%,#fbf0d4,#ead6a4 70%,#d4b274);box-shadow:0 0 0 1px #a8823e,0 0 0 5px #f1e2bd,0 0 0 6px #a8823e,0 14px 30px rgba(0,0,0,.55)}
+.st-fulltext h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:34px;text-align:center;margin:0 0 10px}
+.st-fulltext span{opacity:0;animation:inkIn .6s ease-out both;animation-delay:calc(var(--k) * 40ms)}
+.st-fm{margin-top:12px;font-style:italic}
+.st-btns{position:relative;z-index:1}
+/* genre tints of the parchment */
+.st-night .st-paper{background-color:#e9dcc0;box-shadow:inset 0 0 70px rgba(30,30,80,.4),inset 0 0 0 1px rgba(120,80,30,.3)}
+.st-grief .st-paper{filter:sepia(.25) brightness(.92)}
+.st-winter .st-paper{box-shadow:inset 0 0 60px rgba(90,110,140,.45),inset 0 0 0 1px rgba(120,80,30,.3)}
+.st-love .st-paper{box-shadow:inset 0 0 60px rgba(140,40,50,.35),inset 0 0 0 1px rgba(120,80,30,.3)}
+.st-wait{display:flex;align-items:center;justify-content:center;padding:0}
+.st-wait .st-jline span{width:auto;height:auto;border-radius:0;background:none;display:inline-block;opacity:0;animation:inkIn .7s ease-out both;animation-delay:calc(var(--k) * 90ms)}
+.st-parch .st-jline{font-size:21px}
