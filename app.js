@@ -38,9 +38,44 @@ const QUOTES = [
   ['Hamma dunyoni o‘zgartirishni o‘ylaydi, ammo hech kim o‘zini o‘zgartirishni o‘ylamaydi', 'Lev Tolstoy', '', 'snow'],
   ['Kitob — bilim manbai, uni sevinglar', 'Maksim Gorkiy', '', 'book'],
   ['Kimki bir ko‘ngli buzug‘ning ko‘nglin obod aylagay, Oni Haq bir Ka’bani qilg‘oncha obod aylagay', 'Alisher Navoiy', '', 'domes'],
+  ['Moziyga qaytib ish ko‘rish xayrlik, deydilar', 'Abdulla Qodiriy', '«O‘tkan kunlar»', 'domes'],
+  ['Har kimki chuchuk so‘z elga izhor aylagay, Har nechaki ag‘yor erur, yor aylagay', 'Alisher Navoiy', '', 'domes'],
+  ['Butun dunyo — sahna, odamlar esa unda aktyorlar', 'Uilyam Shekspir', '«Sizga yoqqanicha»', 'candle'],
+  ['Har yaltiragan narsa ham oltin emas', 'Uilyam Shekspir', '«Venetsiya savdogari»', 'fire'],
+  ['Bu zamonlarning eng yaxshisi edi, bu zamonlarning eng yomoni edi', 'Charlz Dikkens', '«Ikki shahar qissasi»', 'house'],
+  ['Kim ko‘p o‘qisa va ko‘p yursa, ko‘p ko‘radi va ko‘p biladi', 'Migel de Servantes', '«Don Kixot»', 'openbook'],
+  ['Eng kuchli ikki jangchi — sabr va vaqt', 'Lev Tolstoy', '«Urush va tinchlik»', 'candle'],
+  ['Insonda hamma narsa go‘zal bo‘lishi kerak: yuzi ham, kiyimi ham, qalbi ham, fikrlari ham', 'Anton Chexov', '«Vanya tog‘a»', 'lady'],
+  ['Dunyo hammani sindiradi, keyin ko‘pchilik singan joyidan kuchliroq bo‘ladi', 'Ernest Xeminguey', '«Alvido, qurol!»', 'fire'],
+  ['Barcha hayvonlar teng, ammo ba’zilari boshqalardan ko‘ra tengroq', 'Jorj Oruell', '«Hayvonlar qo‘rg‘oni»', 'skull'],
+  ['Barcha kattalar avval bola bo‘lgan, ammo buni kamdan-kam kishi eslaydi', 'Antuan de Sent-Ekzyuperi', '«Kichkina shahzoda»', 'lights'],
+  ['Orzuning ro‘yobga chiqishi mumkinligi hayotni qiziqarli qiladi', 'Paulo Koelo', '«Alkimyogar»', 'lights'],
+  ['Bir joyda qolish uchun ham bor kuching bilan yugurishing kerak', 'Lyuis Kerroll', '«Alisa ko‘zgu ortida»', 'openbook'],
+  ['Shunday qilib, biz oqimga qarshi suzaveramiz, o‘tmish tomon tinimsiz qaytarilib', 'Frensis Skott Fitsjerald', '«Buyuk Getsbi»', 'lights'],
+  ['Bilganingni bilaman de, bilmaganingni bilmayman de — mana shu bilimdir', 'Konfutsiy', '', 'candle'],
+  ['Bizga berilgan umr qisqa emas — uni o‘zimiz qisqartiramiz', 'Seneka', '«Umrning qisqaligi haqida»', 'candle'],
+  ['Ming chaqirimlik yo‘l ham bir qadamdan boshlanadi', 'Lao-szi', '', 'snow'],
+  ['Ta’limning ildizi achchiq, ammo mevasi shirin', 'Aristotel', '', 'book'],
+  ['Har bir millatning dunyoda borligini ko‘rsatadurgan oynai hayoti til va adabiyotidur', 'Abdulla Avloniy', '«Turkiy guliston yoxud axloq»', 'book'],
+  ['Ikki til emas, to‘rt til lozim', 'Mahmudxo‘ja Behbudiy', '', 'openbook'],
+  ['Kitob — bilim bulog‘i', 'Xalq maqoli', '', 'openbook'],
+  ['O‘qigan o‘zar, o‘qimagan to‘zar', 'Xalq maqoli', '', 'book'],
+  ['Bilim — aql chirog‘i', 'Xalq maqoli', '', 'candle'],
+  ['Yaxshilik qil — suvga ot, baliq bilar, baliq bilmasa Xoliq bilar', 'Xalq maqoli', '', 'snow'],
+  ['Butun inson donoligi ikki so‘zda: kutish va umid qilish', 'Aleksandr Dyuma', '«Monte-Kristo grafi»', 'fire'],
+  ['Sevmoq yoki sevilgan bo‘lmoq — shuning o‘zi kifoya', 'Viktor Gyugo', '«Bechoralar»', 'rose2'],
+  ['Men qush emasman, hech qanday to‘r meni tutib qololmaydi', 'Sharlotta Bronte', '«Jeyn Eyr»', 'lights'],
+  ['Do‘zax — sevishga qodir bo‘lmaslik azobidir', 'Fyodor Dostoyevskiy', '«Aka-uka Karamazovlar»', 'fire'],
+  ['Boy bo‘ydoq yigitning rafiqaga muhtojligi — hammaga ma’lum haqiqat', 'Jeyn Ostin', '«G‘urur va xurofot»', 'house'],
+  ['Barcha sayr qiluvchilar ham adashgan emas', 'Jon R. R. Tolkin', '«Uzuklar hukmdori»', 'snow'],
 ];
 // a different quote every day (Tashkent time); a shuffled order so neighbours don't repeat the same author
-const dayQuote = () => { const d = Math.floor((Date.now() + 5 * 3600e3) / 864e5); return QUOTES[(d * 7) % QUOTES.length]; };
+const dayNum = () => Math.floor((Date.now() + 5 * 3600e3) / 864e5);              // Tashkent calendar day
+const dayQuote = () => { const n = QUOTES.length; let step = 7; const g = (x, y) => y ? g(y, x % y) : x; while (g(step, n) !== 1) step++;
+  return QUOTES[(dayNum() * step) % n]; };
+/* if the page stays open past midnight, the quote changes by itself */
+(function midnight() { const ms = 864e5 - ((Date.now() + 5 * 3600e3) % 864e5) + 1500;
+  setTimeout(() => { if ((location.hash || '#home') === '#home' && !QUIZ) home(); midnight(); }, ms); })();
 
 
 /* original sepia "engravings" for the quote of the day (drawn in code, viewBox 92x116) */
