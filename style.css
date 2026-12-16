@@ -872,3 +872,59 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .ar-ph figcaption{margin-top:6px;text-align:center;font-family:'IM Fell English',serif;font-style:italic;font-size:13.5px;color:#6a4a20}
 .ar-end{text-align:center;color:#8a6a32;letter-spacing:8px;margin-top:10px}
 .ar-q{color:#2a1a0b}
+
+/* ===== Sehrli hikoyalar ===== */
+.st-hero{text-align:center;padding:10px 6px 2px}
+.st-hero-orb{width:86px;height:86px;margin:0 auto;filter:drop-shadow(0 0 16px rgba(240,200,110,.55));animation:orbFloat 5s ease-in-out infinite}
+.st-hero-orb svg{width:100%;height:100%}
+.st-hero-orb .eng,.st-gi .eng,.st-mini .eng{fill:none;stroke:#d9b45f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.st-hero-orb .hatch,.st-gi .hatch,.st-mini .hatch{stroke-width:.8;stroke-opacity:.65}
+.st-hero-orb .fillg,.st-gi .fillg,.st-mini .fillg{fill:rgba(240,208,138,.2)}
+.st-hero-orb .dot,.st-gi .dot,.st-mini .dot{fill:#f0d08a;stroke:none}
+@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.st-h1{font-family:'Almendra Display','Almendra',serif;font-weight:400;font-size:36px;margin:6px 0 4px;
+  background:linear-gradient(100deg,#a8762c 10%,#fff6d4 35%,#f0d08a 50%,#fff6d4 62%,#a8762c 90%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nameShine 6s ease-in-out infinite}
+.st-lead{font-family:'IM Fell English',serif;font-style:italic;font-size:17.5px;color:#d8c49a;margin:0 10px}
+.st-label{margin:10px 2px 2px;font-family:'IM Fell English SC',serif;letter-spacing:2.5px;color:#c9b48a}
+.st-label small{letter-spacing:0;font-family:'IM Fell English',serif;font-style:italic;text-transform:none}
+.st-genres{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.st-row{display:flex;gap:10px;flex-wrap:wrap}
+.st-row .st-chip{flex:1;min-width:90px}
+.st-chip{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px 10px;border:0;border-radius:4px;cursor:pointer;color:#e9d9b4;
+  background:linear-gradient(160deg,#2a1c0e,#120a05);box-shadow:0 0 0 1px #2a1b0c,0 0 0 2px #6e5422,inset 0 0 0 1px rgba(240,208,138,.15),inset 0 0 18px rgba(0,0,0,.6);
+  transition:transform .25s cubic-bezier(.2,1.5,.4,1),box-shadow .3s}
+.st-chip b{font-family:'Almendra',serif;font-weight:700;font-size:16px}
+.st-chip small{font-family:'IM Fell English',serif;font-style:italic;font-size:12.5px;color:#a8946c;text-align:center;line-height:1.2}
+.st-chip .st-gi{width:40px;height:40px;opacity:.85}.st-chip .st-gi svg{width:100%;height:100%}
+.st-chip:hover{transform:translateY(-2px)}
+.st-chip.on{color:#fff3d0;box-shadow:0 0 0 1px #2a1b0c,0 0 0 2px #f0d08a,0 0 0 4px #120a05,0 0 0 5px #b8863b,0 0 18px rgba(240,200,110,.35),inset 0 0 18px rgba(0,0,0,.5);
+  background:radial-gradient(90% 80% at 50% 0,rgba(255,200,120,.18),transparent 70%),linear-gradient(160deg,#3a2612,#160d06)}
+.st-chip.on .st-gi{opacity:1;filter:drop-shadow(0 0 8px rgba(240,208,138,.7))}
+.st-hero-in{width:100%}
+.st-go{margin-top:6px}
+.st-mini{flex:none;width:40px;height:40px}.st-mini svg{width:100%;height:100%}
+
+.st-stage{position:fixed;inset:0;z-index:0;pointer-events:none}
+.st-fx{position:absolute;inset:0;width:100%;height:100%}
+.st-vignette{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
+.st-page{z-index:1;opacity:1!important;transform:none!important}
+.st-title{min-height:1.2em;margin:12px 6px 8px;text-align:center;font-family:'Great Vibes','Almendra',cursive;font-weight:400;font-size:40px;line-height:1.15;color:inherit;opacity:0;filter:blur(8px);transform:scale(.96);transition:opacity 1.4s,filter 1.4s,transform 1.4s}
+.st-title.in{opacity:1;filter:none;transform:none}
+.st-text p{margin:0 0 14px;font-size:18.5px;line-height:1.66}
+.st-text .sw{opacity:0;animation:swIn .9s ease-out forwards}
+@keyframes swIn{from{opacity:0;filter:blur(4px);text-shadow:0 0 12px rgba(255,210,130,.9)}60%{opacity:1;filter:none}to{opacity:1;filter:none;text-shadow:none}}
+.st-text p.first .sw:first-child::first-letter{float:left;font-family:'Almendra Display','Almendra',serif;font-size:3.2em;line-height:.85;margin:4px 8px 0 0;color:#8e2a22}
+.pg-night .st-text p.first .sw:first-child::first-letter,.pg-grief .st-text p.first .sw:first-child::first-letter{color:#e6c06a}
+.st-wait{display:flex;align-items:center;justify-content:center;gap:6px;padding:28px 0;opacity:.85}
+.st-wait span{width:8px;height:8px;border-radius:50%;background:currentColor;animation:inkDot 1.2s ease-in-out infinite}
+.st-wait span:nth-child(2){animation-delay:.2s}.st-wait span:nth-child(3){animation-delay:.4s}
+.st-wait em{margin-left:10px;font-family:'IM Fell English',serif;font-size:17px}
+@keyframes inkDot{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-6px);opacity:1}}
+.st-moral{margin:16px 4px 4px;padding:14px 16px;text-align:center;font-family:'IM Fell English',serif;font-style:italic;font-size:19px;line-height:1.45;
+  border-top:1px solid currentColor;border-bottom:1px solid currentColor;border-color:rgba(168,130,62,.5);opacity:0;transform:translateY(8px);transition:opacity 1.2s,transform 1.2s}
+.st-moral.in{opacity:1;transform:none}
+.st-m-l{display:block;font-family:'Almendra',serif;font-style:normal;font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.st-end{text-align:center;font-size:26px;color:#a8823e;opacity:0;transition:opacity 1.5s;margin-top:6px}
+.st-end.in{opacity:1}
+.st-err{text-align:center;font-style:italic}
+.st-btns{position:relative;z-index:1}

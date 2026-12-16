@@ -393,6 +393,8 @@ const ILL = {
       <ellipse cx="55" cy="17" rx="5.5" ry="11.5" transform="rotate(38 55 17)"/>
       <path d="M46 24c2-6 5-11 10-14M44 27c3-4 6-7 11-9" class="hatch"/>
       <path d="M14 30c1.6 0 2.6 1 2.6 2.6S15.6 35 14 35s-2.6-1-2.6-2.4V22l5.4-1.6M24 22c1.3 0 2.2.8 2.2 2s-.9 2.1-2.2 2.1-2.2-.8-2.2-2V15l4.4-1.2"/></g></svg>`,
+  orb: `<svg viewBox="0 0 64 64"><g class="eng"><circle cx="32" cy="28" r="18"/><path d="M20 20c3-5 8-8 14-8" class="hatch"/><path d="M24 30c4 4 12 4 16 0M27 24c3 2 7 2 10 0" class="hatch"/>
+    <path d="M18 46h28l4 10H14z"/><path d="M20 51h24" class="hatch"/><path d="M44 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" class="fillg"/><circle cx="30" cy="26" r="1.2" class="dot"/></g></svg>`,
   paper: `<svg viewBox="0 0 64 64"><g class="eng">
       <path d="M10 12h40v40c0 3 2 5 5 5H15c-3 0-5-2-5-5z"/><path d="M50 22h6v30c0 3-2 5-5 5"/>
       <path d="M16 18h28M16 22h28" /><path d="M16 29h12v10H16z" class="fillg"/>
@@ -684,6 +686,7 @@ function home() {
       ${tile('key', 'AI kalit', getKey() ? 'ulangan ✓' : 'ulanmagan', "location.hash='#settings'")}
       ${tile('scroll', 'Kitobdan parcha', typeof dayPara === 'function' ? '«' + dayPara().title + '»' : '', "location.hash='#paragraf'")}
       ${tile('gramo', 'Audio kitoblar', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
+      ${tile('orb', 'Sehrli hikoyalar', 'janr va darajani tanlang — AI siz uchun yangi hikoya to‘qiydi', "location.hash='#hikoya'", 'wide')}
       ${tile('paper', 'Kun maqolasi', typeof dayArticle === 'function' ? dayArticle().title : '', "location.hash='#maqola'", 'wide')}
     </div>`, true);
   FX.revealQuote && FX.revealQuote($app);
@@ -938,6 +941,7 @@ function route() {
   FX.play('page');
   if (h === 'paragraf' && typeof paragraf === 'function') return paragraf(arg);
   if (h === 'maqola' && typeof maqola === 'function') return maqola(arg);
+  if (h === 'hikoya' && typeof hikoya === 'function') return hikoya(arg);
   if (h === 'admin' && typeof admin === 'function') return admin();
   ({ books, setup, results, settings }[h] || home)();
 }
