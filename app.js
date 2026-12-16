@@ -215,7 +215,7 @@ const FOOTER = `<footer class="credit">
     <span class="cn-text">Alisher Shamshiyev</span>
     <svg class="cn-orn r" viewBox="0 0 60 20" aria-hidden="true"><path d="M58 10H22c-6 0-8-6-13-6S2 8 4 11s7 2 6-1M22 10c-4 0-6 5-11 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="58" cy="10" r="1.8" fill="currentColor"/></svg>
   </div>
-  <div class="cr-school"><span>✦</span> Student of TIIAME <span>✦</span></div>
+  <div class="cr-school"><span>✦</span> <b class="cs-text">Student of TIIAME</b> <span>✦</span></div>
   <div class="cr-tg">Savollar uchun: <a class="tg" href="https://t.me/aiisherbro" target="_blank" rel="noopener" aria-label="Telegram: @aiisherbro">
     <svg class="tg-emb" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1.5 2"/>
       <path d="M9 19.5 30 11l-4 19-6.5-5.2-3.4 3.4.4-5.2L27 14l-12.6 8.2z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>

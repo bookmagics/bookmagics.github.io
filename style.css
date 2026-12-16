@@ -828,3 +828,10 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .cr-school{margin-top:4px;font-family:'IM Fell English SC',serif;font-size:15px;letter-spacing:2.5px;color:#e6cf98;text-shadow:0 0 10px rgba(240,208,138,.35)}
 .cr-school span{color:#d9b45f;font-size:11px;vertical-align:2px;animation:starPulse 3s ease-in-out infinite;display:inline-block}
 @media (max-width:380px){.cn-text{font-size:27px}.cn-orn{width:32px}}
+/* name: normal size, same gilded glowing style; school line in the same graphic */
+.cn-text{font-size:23px}
+.cn-orn{width:34px;height:12px}
+.cr-school{font-family:'Almendra',serif;font-weight:700;font-size:15px;letter-spacing:1.5px;text-shadow:none;margin-top:2px}
+.cr-school .cs-text{background:linear-gradient(100deg,#a8762c 10%,#fff6d4 35%,#f0d08a 50%,#fff6d4 62%,#a8762c 90%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:nameShine 5s ease-in-out .6s infinite,nameGlow 3.2s ease-in-out .6s infinite}
+@media (max-width:380px){.cn-text{font-size:21px}.cn-orn{width:26px}}
