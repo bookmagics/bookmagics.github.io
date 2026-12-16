@@ -928,3 +928,21 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .st-end.in{opacity:1}
 .st-err{text-align:center;font-style:italic}
 .st-btns{position:relative;z-index:1}
+
+/* Jon the librarian */
+.st-jon{width:120px;height:130px;margin:0 auto;filter:drop-shadow(0 0 12px rgba(240,200,110,.35));animation:orbFloat 5s ease-in-out infinite}
+.st-jon.sm{width:84px;height:92px}
+.jon{width:100%;height:100%;overflow:visible}
+.jon .eng{fill:none;stroke:#d9b45f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.pg .jon .eng{stroke:#6a4a1e}.pg-night .jon .eng,.pg-grief .jon .eng{stroke:#e6c06a}
+.jon .hatch{stroke-width:.8;stroke-opacity:.6}.jon .fillg{fill:rgba(255,200,110,.35)}.jon .dot{stroke:none;fill:currentColor}
+.jon .jon-eyes{animation:jonBlink 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes jonBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.jon .jon-book{transform-box:fill-box;transform-origin:50% 100%;animation:jonRead 3.2s ease-in-out infinite}
+@keyframes jonRead{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-1px)}}
+.jon .jon-glow{animation:flicker 2.6s ease-in-out infinite}
+.st-wait{flex-direction:column;gap:4px;padding:18px 0 8px}
+.st-jline{margin:4px 10px 0;min-height:52px;text-align:center;font-family:'IM Fell English',serif;font-style:italic;font-size:19px;line-height:1.4;transition:opacity .45s,filter .45s}
+.st-jline.out{opacity:0;filter:blur(4px)}
+.st-jline span,.st-lead span{display:inline-block;opacity:0;animation:inkIn .7s ease-out both;animation-delay:calc(var(--k) * 90ms)}
+.st-lead span{animation-delay:calc(.4s + var(--k) * 70ms)}
