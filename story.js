@@ -40,29 +40,6 @@ const ST_ICON = {
     <path d="M18 46h28l4 10H14z"/><path d="M20 51h24" class="hatch"/><path d="M44 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" class="fillg"/><circle cx="30" cy="26" r="1.2" class="dot"/></g></svg>`,
 };
 
-/* Jon — the old librarian who finds, studies and writes every story */
-const JON = `<svg class="jon" viewBox="0 0 140 140" aria-hidden="true">
-  <defs><radialGradient id="jonBg" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#3a2410"/><stop offset=".75" stop-color="#1a0e05"/><stop offset="1" stop-color="#0c0602"/></radialGradient>
-    <linearGradient id="jonRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c9"/><stop offset=".3" stop-color="#d9b45f"/><stop offset=".65" stop-color="#8a6020"/><stop offset="1" stop-color="#f0d08a"/></linearGradient>
-    <clipPath id="jonClip"><circle cx="70" cy="70" r="54"/></clipPath></defs>
-  <circle cx="70" cy="70" r="66" fill="none" stroke="url(#jonRing)" stroke-width="3"/>
-  <circle cx="70" cy="70" r="61" fill="none" stroke="url(#jonRing)" stroke-width="1" stroke-dasharray="1.5 3.5"/>
-  <circle cx="70" cy="70" r="56" fill="url(#jonBg)" stroke="url(#jonRing)" stroke-width="2.5"/>
-  ${[0, 45, 90, 135, 180, 225, 270, 315].map(d => `<path transform="rotate(${d} 70 70)" d="M70 1l1.4 3.6L75 6l-3.6 1.4L70 11l-1.4-3.6L65 6l3.6-1.4z" fill="url(#jonRing)"/>`).join('')}
-  <g clip-path="url(#jonClip)"><g class="eng">
-    <circle class="jon-glow" cx="70" cy="104" r="30" fill="url(#iGlow)" stroke="none"/>
-    <path d="M48 46 L70 6 L92 46" /><path d="M44 47c8 4 44 4 52 0" /><path d="M54 40c6-2 26-2 32 0M60 28c4-1 16-1 20 0" class="hatch"/>
-    <path d="M77 20a5 5 0 1 1-3-6 4 4 0 1 0 3 6z" class="fillg"/><path d="M62 34l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" class="fillg"/>
-    <path d="M52 48c0 10 8 18 18 18s18-8 18-18" />
-    <path d="M57 55c2-2 6-2 8 0M75 55c2-2 6-2 8 0" />
-    <path d="M56 58a5 4 0 0 0 10 0zM74 58a5 4 0 0 0 10 0z" /><path d="M66 58h8" />
-    <g class="jon-eyes"><circle cx="61" cy="59" r="1.3" class="dot"/><circle cx="79" cy="59" r="1.3" class="dot"/></g>
-    <path d="M70 60l-2 7h4" />
-    <path d="M52 62c-2 18 6 34 18 44 12-10 20-26 18-44" /><path d="M58 70c0 12 5 22 12 28M70 72v30M82 70c0 12-5 22-12 28M64 68c-1 10 1 18 6 24M76 68c1 10-1 18-6 24" class="hatch"/>
-    <path d="M62 66c3 2 13 2 16 0" />
-    <path d="M30 140c2-26 14-40 26-44M110 140c-2-26-14-40-26-44" /><path d="M36 120c6-6 12-10 18-12M104 120c-6-6-12-10-18-12" class="hatch"/>
-    <g class="jon-book"><path d="M44 112c9-3 18-3 26 2 8-5 17-5 26-2v12c-9-3-18-3-26 2-8-5-17-5-26-2z" class="fillg"/><path d="M70 114v12M49 114c6-1 11-1 17 1M49 118c6-1 11-1 17 1M74 115c6-2 11-2 17-1M74 119c6-2 11-2 17-1" class="hatch"/></g>
-  </g></g></svg>`;
 const JON_LINES = ['Jon chang bosgan javonlarni ochyapti…', 'Jon sizning didingizni o‘rganyapti…', 'Jon kitoblar orasidan mos syujet izlayapti…',
   'Jon ko‘zoynagini artib, qahramonlarni tanlayapti…', 'Jon patini siyohga botiryapti…', 'Jon birinchi jumlani pichirlab o‘qiyapti…',
   'Jon shamni yaqinroq surib qo‘ydi…', 'Jon: «Shoshmang, eng qiziq joyi hali oldinda!»'];
@@ -77,7 +54,7 @@ function hikoya(arg) {
   if (arg && arg.startsWith('saqlangan-')) return storyShowSaved(+arg.split('-')[1]);
   const hist = stHistory();
   render(`${backBtn()}
-    <section class="st-hero"><div class="st-jon">${JON}</div>
+    <section class="st-hero"><div class="st-jon">${jonSvg()}</div>
       <h1 class="st-h1">Sehrli hikoyalar</h1>
       <p class="st-lead" id="stLead"></p></section>
     <div class="st-step" id="stStep"></div>
@@ -188,15 +165,18 @@ async function askStream(prompt, maxTokens, onDelta) {
 
 /* reading stage: an old parchment; sentences appear one by one in the middle, rise, and the oldest fades away */
 function storyPage(g, title = '') {
+  const gk = Object.keys(ST_GENRES).find(k => ST_GENRES[k] === g) || 'sehrli';
   return `${backBtn('#hikoya')}
     <div class="st-stage" aria-hidden="true"><canvas class="st-fx" id="stFx"></canvas><div class="st-vignette"></div></div>
-    <section class="st-parch st-${g.theme}" id="stParch">
+    <section class="st-parch st-${g.theme} sk-${gk}" id="stParch">
       <svg class="st-edge" aria-hidden="true"><defs><filter id="stBurn" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="4" seed="11"/><feDisplacementMap in="SourceGraphic" scale="18"/></filter></defs>
         <rect class="e1" rx="8" filter="url(#stBurn)"/></svg>
       <div class="st-paper" aria-hidden="true"></div>
+      ${skinDeco(gk)}
       ${['tl', 'tr', 'bl', 'br'].map(p => `<svg class="st-fl ${p}" aria-hidden="true"><use href="#flour"/></svg>`).join('')}
-      <div class="st-top"><span class="st-seal">${JON}</span><div><div class="st-genre">${g.name} · ${ST_LEVELS[ST.l]?.name || ''}</div>
+      <div class="st-top"><span class="st-seal">${jonSvg(gk)}</span><div><div class="st-genre">${g.name} · ${ST_LEVELS[ST.l]?.name || ''}</div>
         <div class="st-ttl" id="stTitle">${esc(title)}</div></div></div>
+      <div class="st-div" aria-hidden="true"><i></i><b>${SKIN[gk]?.orn || '❦'}</b><i></i></div>
       <div class="st-lines" id="stLines"><div class="st-wait" id="stWait"><p class="st-jline" id="stJline"></p></div></div>
       <div class="st-progress"><i id="stProg"></i></div>
     </section>
@@ -206,6 +186,7 @@ function storyPage(g, title = '') {
     </div>
     <div class="st-full" id="stFull"></div>`;
 }
+const typeSpans = t => { let k = 0; return t.split(' ').map(w => { const r = `<span class="tw">${[...w].map(c => `<i style="--k:${k++}">${esc(c)}</i>`).join('')}</span>`; k++; return r; }).join(' '); };
 function stSentences(text) {
   // split into readable sentences, keeping closing quotes with their sentence
   return text.replace(/\s+/g, ' ').match(/[^.!?…]+(?:[.!?…]+[»”"]?|$)/g)?.map(x => x.trim()).filter(Boolean) || [];
@@ -218,11 +199,11 @@ async function storyRead() {
   storyFx(g.fx);
   const titleEl = document.getElementById('stTitle'), linesEl = document.getElementById('stLines'), prog = document.getElementById('stProg');
   let raw = '', title = '', body = '', moral = '', done = false, fast = false, shown = 0, wait = document.getElementById('stWait');
-  const queue = [], all = [];
+  const queue = [], all = [], typed = ST.g === 'detektiv';
   // Jon talks while the first sentences are being written
   const jl = document.getElementById('stJline'), lines = JON_LINES.slice(); let li = 0;
   const sayJon = () => { if (!wait || !document.body.contains(jl)) return; jl.classList.add('out');
-    setTimeout(() => { jl.innerHTML = words(lines[li++ % lines.length]); jl.classList.remove('out'); FX.dust(jl); }, 450); };
+    setTimeout(() => { jl.innerHTML = words(lines[li++ % lines.length]); jl.classList.remove('out'); }, 450); };
   sayJon(); const jonT = setInterval(() => { if (!wait) return clearInterval(jonT); sayJon(); }, 2800);
 
   function parse(final) {
@@ -230,7 +211,7 @@ async function storyRead() {
     const nl = clean.indexOf('\n');
     if (!title && (nl > 0 || final)) {
       title = (nl > 0 ? clean.slice(0, nl) : clean).replace(/^\s*SARLAVHA\s*:\s*/i, '').replace(/^["«]|["»]$/g, '').trim();
-      titleEl.textContent = title; titleEl.classList.add('in'); FX.dust(titleEl);
+      titleEl.textContent = title; titleEl.classList.add('in');
     }
     if (!title) return;
     let rest = nl > 0 ? clean.slice(nl + 1) : '';
@@ -248,22 +229,22 @@ async function storyRead() {
     }
     const t = queue.shift();
     if (wait) { wait.classList.add('vanish'); const w = wait; wait = null; setTimeout(() => w.remove(), 600); }
-    const el = document.createElement('p'); el.className = 'sl'; el.innerHTML = words(t);
+    const el = document.createElement('p'); el.className = 'sl';
+    el.innerHTML = typed ? typeSpans(t) : words(t);
+    if (ST.g === 'kulgili') el.querySelectorAll('span').forEach(x => x.style.setProperty('--r', (Math.random() * 24 - 12).toFixed(1) + 'deg'));
     linesEl.appendChild(el);
     requestAnimationFrame(() => el.classList.add('in'));
-    setTimeout(() => FX.dust(el), 250);
     const live = [...linesEl.querySelectorAll('.sl:not(.out)')];
-    if (live.length >= 3) { const old = live[0]; old.classList.add('out'); setTimeout(() => old.remove(), 1400); }
+    if (live.length >= 3) { const old = live[0]; old.classList.add('out'); setTimeout(() => old.remove(), 2400); }
     if (live.length >= 2) live[live.length - 2].classList.add('prev');
     shown++; prog.style.width = Math.min(100, shown / Math.max(all.length + queue.length, 1) * 100) + '%';
     const wc = t.split(/\s+/).length;
-    setTimeout(showNext, fast ? 1100 : Math.max(2600, wc * 380 + 900));
+    setTimeout(showNext, fast ? 1100 : typed ? Math.max(2600, t.length * 34 + 1800) : Math.max(2600, wc * 380 + 900));
   }
   function finish() {
     linesEl.querySelectorAll('.sl').forEach(x => x.classList.add('out'));
     setTimeout(() => {
-      linesEl.innerHTML = `<div class="st-fin">${moral ? `<div class="st-m-l">Hikmat</div><p class="st-moral-t">${words(moral)}</p>` : ''}<div class="st-end-orn">❦</div></div>`;
-      FX.dust(linesEl.firstChild);
+      linesEl.innerHTML = `<div class="st-fin">${moral ? `<div class="st-m-l">Hikmat</div><p class="st-moral-t">${words(moral)}</p>` : ''}<div class="st-end-orn">${SKIN[ST.g]?.orn || '❦'}</div></div>`;
       document.getElementById('stFast').textContent = 'TO‘LIQ MATN';
       document.getElementById('stFast').onclick = () => showFull(title, all, moral);
       FX.music.stop(); FX.bgm.play();
@@ -295,7 +276,7 @@ function storyShowSaved(i) {
   render(storyPage(g, h.title)); storyFx(g.fx);
   document.getElementById('stTitle').classList.add('in');
   const sents = stSentences(h.text || '');
-  document.getElementById('stLines').innerHTML = `<div class="st-fin">${h.moral ? `<div class="st-m-l">Hikmat</div><p class="st-moral-t">${words(h.moral)}</p>` : ''}<div class="st-end-orn">❦</div></div>`;
+  document.getElementById('stLines').innerHTML = `<div class="st-fin">${h.moral ? `<div class="st-m-l">Hikmat</div><p class="st-moral-t">${words(h.moral)}</p>` : ''}<div class="st-end-orn">${SKIN[ST.g]?.orn || '❦'}</div></div>`;
   document.getElementById('stFast').textContent = 'TO‘LIQ MATN';
   document.getElementById('stFast').onclick = () => showFull(h.title, sents, h.moral);
   document.getElementById('stAgain').onclick = () => { ST.g = h.g; ST.l = h.l || ST.l; store.set('ks_st', ST); location.hash = '#hikoya/oqish'; };

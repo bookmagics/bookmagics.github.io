@@ -1013,3 +1013,166 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .st-wait{display:flex;align-items:center;justify-content:center;padding:0}
 .st-wait .st-jline span{width:auto;height:auto;border-radius:0;background:none;display:inline-block;opacity:0;animation:inkIn .7s ease-out both;animation-delay:calc(var(--k) * 90ms)}
 .st-parch .st-jline{font-size:21px}
+
+/* ===== v13: genre skins for the story page ===== */
+:root{--jr1:#fff3c9;--jr2:#d9b45f;--jr3:#8a6020;--jb1:#3a2410;--jb2:#0c0602;--ji:#e6c06a}
+.jon .eng,.pg .jon .eng,.pg-night .jon .eng,.pg-grief .jon .eng{stroke:var(--ji)}
+.jon .fillg{fill:var(--ji);fill-opacity:.4}.jon .dot{fill:var(--ji)}
+.jon .j-hat{fill:var(--ji);fill-opacity:.14}.jon .j-lens{fill:#fff;fill-opacity:.16}.jon .j-page{fill:var(--ji);fill-opacity:.3}
+.jon .j-glint{stroke:#fff;stroke-opacity:.8}
+.jon .j-name{font-family:Cinzel,serif;font-weight:700;font-size:11.5px;letter-spacing:5px;fill:var(--jb2)}
+.jon .j-badge .eng,.jon .j-badge g{stroke:var(--ji);stroke-width:2.4}
+.jon .j-spark path{transform-box:fill-box;transform-origin:center;animation:jSpark 3s ease-in-out infinite}
+.jon .j-spark path:nth-child(2){animation-delay:1s}.jon .j-spark path:nth-child(3){animation-delay:2s}
+@keyframes jSpark{0%{opacity:0;transform:translateY(6px) scale(.4)}40%{opacity:1}100%{opacity:0;transform:translateY(-10px) scale(1)}}
+.st-seal{width:68px;height:68px}
+
+.st-parch{--edge:#3a1f0a;--ink:#2a1608;--ink2:#4a3018;--acc:#7a5222;--ttl:#3a1c08;--orn:#8a6020;--bf:'IM Fell English','EB Garamond',serif;--bs:23px;--bst:normal;--tf:'Great Vibes',cursive;--tfs:34px}
+.st-edge .e1{fill:var(--edge)}
+.st-parch .st-fl{color:var(--orn)}
+.st-genre{color:var(--acc)}
+.st-ttl{font-family:var(--tf);font-size:var(--tfs);color:var(--ttl)}
+.sl{font-family:var(--bf);font-size:var(--bs);font-style:var(--bst);color:var(--ink);
+  transition:max-height 1.4s cubic-bezier(.3,.7,.2,1),opacity 1.4s,filter 1.4s,margin 1.4s,font-size 1.4s,color 1.4s,transform 1.6s cubic-bezier(.3,.6,.2,1),text-shadow 1.4s}
+.sl.prev{color:var(--ink2)}
+.st-parch .st-jline,.st-parch .st-moral-t{color:var(--ink);font-family:var(--bf)}
+.st-parch .st-m-l{color:var(--acc)}
+.st-end-orn{color:var(--orn)}
+.st-progress{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.st-progress i{background:linear-gradient(90deg,var(--orn),var(--acc))}
+.st-div{display:flex;align-items:center;gap:10px;margin:8px 40px 0;color:var(--orn)}
+.st-div i{flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
+.st-div b{font-weight:400;font-size:16px;line-height:1}
+.st-lines{z-index:1}
+.st-top{position:relative;z-index:1}
+
+/* watermark + stickers */
+.sk-wm{position:absolute;inset:14px;z-index:0;display:grid;place-items:center;pointer-events:none;color:var(--orn);opacity:.1;overflow:hidden}
+.sk-wm svg{width:min(78%,420px);height:auto;animation:wmTurn 120s linear infinite}
+@keyframes wmTurn{to{transform:rotate(360deg)}}
+.sk-detektiv .sk-wm svg,.sk-muhabbat .sk-wm svg,.sk-sirli .sk-wm svg{animation:wmBreath 8s ease-in-out infinite}
+@keyframes wmBreath{50%{transform:scale(1.04)}}
+.sk-stk{position:absolute;inset:0;z-index:3;pointer-events:none}
+.stk{position:absolute;display:block;transform:rotate(var(--rot));opacity:0;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.4));animation:stkOn .9s cubic-bezier(.2,1.4,.4,1) forwards,stkBob 7s ease-in-out infinite;animation-delay:calc(.3s + var(--i) * .18s),calc(1.4s + var(--i) * .7s)}
+.stk svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes stkOn{from{opacity:0;transform:rotate(var(--rot)) scale(1.5) translateY(-10px)}to{opacity:1;transform:rotate(var(--rot))}}
+@keyframes stkBob{0%,100%{transform:rotate(var(--rot))}50%{transform:rotate(calc(var(--rot) + 3deg)) translateY(-3px)}}
+.stk-coffee{filter:none}.stk-coffee,.stk-xmark,.stk-constel,.stk-hearts{animation:stkOn 1.2s ease forwards;animation-delay:calc(.3s + var(--i) * .18s)}
+.sk-muhabbat .stk,.sk-kulgili .stk,.sk-sehrli .stk-moon,.sk-sehrli .stk-potion{filter:drop-shadow(1.5px 0 0 #fffaf0) drop-shadow(-1.5px 0 0 #fffaf0) drop-shadow(0 1.5px 0 #fffaf0) drop-shadow(0 -1.5px 0 #fffaf0) drop-shadow(0 5px 6px rgba(0,0,0,.38))}
+.stk .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flameDance 1.4s ease-in-out infinite}
+.stk .halo{animation:flicker 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes flameDance{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.9,1.08) skewX(4deg)}60%{transform:scale(1.06,.94) skewX(-3deg)}}
+.sk-tape{position:absolute;z-index:3;width:84px;height:24px;background:rgba(240,230,200,.55);box-shadow:0 1px 3px rgba(0,0,0,.2);backdrop-filter:blur(1px);
+  clip-path:polygon(3% 0,97% 6%,100% 50%,96% 100%,2% 94%,0 50%)}
+.sk-tape.t1{top:4px;left:42%;transform:rotate(-4deg)}.sk-tape.t2{bottom:6px;left:30%;transform:rotate(3deg)}
+.sk-kulgili .sk-tape{background:rgba(255,190,90,.6)}.sk-kulgili .sk-tape.t2{background:rgba(120,210,230,.6)}
+
+/* ---- default entry / exit for every word ---- */
+.sl.out{transform:translateY(-14px)}
+
+/* ♥ Muhabbat — blush paper, words drift in with a rosy glow and float away like breath */
+.sk-muhabbat{--edge:#5a1422;--ink:#4a0f1e;--ink2:#86485a;--acc:#a3243e;--ttl:#8e1530;--orn:#bf6476;--bst:italic;--tfs:40px;
+  --jr1:#ffe6dc;--jr2:#e8a08e;--jr3:#9a4a3e;--jb1:#6a1a2a;--jb2:#1e0408;--ji:#f9cfc6}
+.sk-muhabbat .st-paper{background:radial-gradient(40% 30% at 85% 12%,rgba(255,170,180,.35),transparent 70%),radial-gradient(40% 30% at 12% 88%,rgba(255,170,180,.3),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 38c-5-3.5-8-6-8-9 0-2.5 2-4 4-4 1.6 0 2.8 1 4 2 1.2-1 2.4-2 4-2 2 0 4 1.5 4 4 0 3-3 5.5-8 9z' fill='%23b3243e' fill-opacity='.05'/%3E%3C/svg%3E"),
+  radial-gradient(120% 100% at 50% 45%,#fff6f1 0%,#fbe3da 50%,#f0c4b6 82%,#c98a7c 100%);box-shadow:inset 0 0 60px rgba(150,40,60,.35),inset 0 0 0 1px rgba(160,60,80,.3),inset 0 0 0 7px rgba(255,255,255,.35),inset 0 0 0 8px rgba(180,90,100,.35)}
+.sk-muhabbat .sl span{animation:loveIn 1.8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--k) * 120ms)}
+@keyframes loveIn{0%{opacity:0;transform:translateY(16px) rotate(-4deg) scale(.94);filter:blur(5px);color:#e4708e;text-shadow:0 0 16px rgba(255,120,150,.9)}
+  55%{opacity:1;filter:none;color:#c2365a;text-shadow:0 0 10px rgba(255,140,160,.55)}100%{opacity:1;transform:none;filter:none;color:inherit;text-shadow:none}}
+.sk-muhabbat .sl.out{transform:translateY(-34px) scale(1.02);filter:blur(7px);color:#d0607e;text-shadow:0 0 14px rgba(255,140,160,.7);transition-duration:2.2s}
+
+/* 🔍 Detektiv — manila case file, typewriter letters, the old line gets redacted */
+.sk-detektiv{--edge:#2b2620;--ink:#1d1a16;--ink2:#5a544a;--acc:#8a1c16;--ttl:#1d1a16;--orn:#6a5e4a;--bf:'Special Elite','Courier New',monospace;--bs:19.5px;--tf:'Special Elite',monospace;--tfs:25px;
+  --jr1:#f4f4f2;--jr2:#a9a9a4;--jr3:#4f4f4a;--jb1:#3a3731;--jb2:#0e0d0b;--ji:#dcd6c8}
+.sk-detektiv .st-paper{border-radius:2px;background:linear-gradient(90deg,transparent 46px,rgba(170,40,30,.35) 46px,rgba(170,40,30,.35) 47.5px,transparent 47.5px),
+  repeating-linear-gradient(180deg,transparent 0 33px,rgba(70,90,120,.13) 33px 34px),
+  radial-gradient(50% 40% at 80% 20%,rgba(90,60,20,.14),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .26 0 0 0 0 .2 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+  linear-gradient(170deg,#f1e6c8,#e4d3a8 60%,#cdb684);box-shadow:inset 0 0 40px rgba(60,40,10,.35),inset 0 0 0 1px rgba(60,50,30,.35)}
+.sk-detektiv .st-ttl{letter-spacing:1px}
+.sk-detektiv .st-genre{font-family:'Special Elite',monospace;letter-spacing:3px}
+.sk-detektiv .sl{text-align:left;padding-left:34px;position:relative;line-height:1.6}
+.sk-detektiv .sl span{opacity:1;animation:none;display:inline-block;white-space:nowrap}
+.sk-detektiv .sl i{font-style:normal;opacity:0;animation:typeIn .06s linear both;animation-delay:calc(.2s + var(--k) * 34ms)}
+@keyframes typeIn{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+.sk-detektiv .sl::after{content:'';position:absolute;left:30px;right:0;top:12%;bottom:12%;background:#14120f;border-radius:1px;transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.6,0,.3,1)}
+.sk-detektiv .sl.out::after{transform:scaleX(1)}
+.sk-detektiv .sl.out{transform:none;filter:none;transition-delay:.6s}
+.sk-detektiv .sl.prev{font-size:17.5px}
+
+/* ✦ Sehrli olam — parchment touched by violet night, words ignite in gold then settle as ink */
+.sk-sehrli{--edge:#1e1238;--ink:#24163e;--ink2:#5a4878;--acc:#6a3fa0;--ttl:#3a1d66;--orn:#a8862e;
+  --jr1:#fff3c9;--jr2:#e0b850;--jr3:#8a6020;--jb1:#2e1c5a;--jb2:#07041a;--ji:#f3d57c}
+.sk-sehrli .st-paper{background:radial-gradient(70% 50% at 50% 0%,rgba(110,70,180,.22),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(60,40,140,.22),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M20 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM68 58l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z' fill='%23a8862e' fill-opacity='.22'/%3E%3C/svg%3E"),
+  radial-gradient(120% 100% at 50% 45%,#fbf3de 0%,#eedfbd 55%,#d2bd93 82%,#8a74a0 100%);box-shadow:inset 0 0 70px rgba(50,30,110,.45),inset 0 0 0 1px rgba(168,134,46,.5),inset 0 0 0 6px rgba(255,250,235,.25),inset 0 0 0 7px rgba(168,134,46,.45)}
+.sk-sehrli .sl span{animation:magicIn 1.5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.15s + var(--k) * 95ms)}
+@keyframes magicIn{0%{opacity:0;transform:scale(.6) translateY(6px);filter:blur(4px) brightness(2);color:#e0a820;text-shadow:0 0 18px #ffe08a,0 0 34px #b48cff}
+  50%{opacity:1;filter:brightness(1.3);color:#b8860b;text-shadow:0 0 10px #ffe08a}100%{opacity:1;transform:none;filter:none;color:inherit;text-shadow:none}}
+.sk-sehrli .sl.out{transform:translateY(-26px);filter:blur(10px) brightness(1.8);color:#c9a030;text-shadow:0 0 16px #ffe08a}
+
+/* ✠ Sarguzasht — a treasure map, words are drawn along the route */
+.sk-sarguzasht{--edge:#4a2a0e;--ink:#3a210a;--ink2:#6e4c26;--acc:#9a3a12;--ttl:#5a2a08;--orn:#8a5a24;--bf:'Almendra',serif;--bs:22px;--tf:'Almendra Display',serif;--tfs:32px;
+  --jr1:#ffe6b8;--jr2:#c98a3a;--jr3:#6a3a10;--jb1:#5a3414;--jb2:#140802;--ji:#f5d390}
+.sk-sarguzasht .st-paper{border-radius:3px;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cg fill='none' stroke='%236a3a10' stroke-opacity='.12'%3E%3Cpath d='M40 120c30-40 90-50 120-20s20 80-30 90-100-30-90-70z'/%3E%3Cpath d='M60 122c24-28 70-34 92-12s12 58-22 64-76-22-70-52z'/%3E%3Cpath d='M84 124c14-14 40-16 52-4s6 30-12 34-44-12-40-30z'/%3E%3Cpath d='M200 230c20-30 70-30 84 0s-20 50-50 46-46-20-34-46z'/%3E%3Cpath d='M220 232c12-16 40-16 48 0s-12 28-28 26-28-12-20-26z'/%3E%3C/g%3E%3C/svg%3E"),
+  repeating-linear-gradient(0deg,transparent 0 59px,rgba(106,58,16,.07) 59px 60px),repeating-linear-gradient(90deg,transparent 0 59px,rgba(106,58,16,.07) 59px 60px),
+  radial-gradient(120% 100% at 50% 45%,#f6e6c0 0%,#e6cc94 55%,#c99f5c 84%,#8a5e2a 100%);box-shadow:inset 0 0 60px rgba(90,50,10,.55),inset 0 0 0 1px rgba(106,58,16,.4)}
+.sk-sarguzasht .sl span{animation:mapIn .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.1s + var(--k) * 85ms)}
+@keyframes mapIn{0%{opacity:0;transform:translateX(-14px) skewX(-8deg);filter:blur(3px);color:#b3221a}60%{opacity:1;color:#7a2a12}100%{opacity:1;transform:none;filter:none;color:inherit}}
+.sk-sarguzasht .sl.out{transform:translateX(40px) skewX(-6deg);filter:blur(5px)}
+
+/* ❄ Qishki ertak — frosted paper, letters crystallise from cold mist and melt away */
+.sk-qish{--edge:#24364f;--ink:#14284a;--ink2:#4e6888;--acc:#2f5f9a;--ttl:#1c3a6a;--orn:#7a9cc4;
+  --jr1:#ffffff;--jr2:#a9c8e8;--jr3:#4a6a90;--jb1:#21406a;--jb2:#060e1e;--ji:#e2f2ff}
+.sk-qish .st-paper{background:radial-gradient(30% 24% at 0 0,rgba(255,255,255,.95),transparent 70%),radial-gradient(30% 24% at 100% 0,rgba(255,255,255,.9),transparent 70%),
+  radial-gradient(30% 24% at 0 100%,rgba(255,255,255,.9),transparent 70%),radial-gradient(30% 24% at 100% 100%,rgba(255,255,255,.95),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg stroke='%235f8fc4' stroke-opacity='.12' fill='none'%3E%3Cpath d='M20 10v20M11 15l18 10M11 25l18-10M60 50v14M54 53l12 8M54 61l12-8'/%3E%3C/g%3E%3C/svg%3E"),
+  radial-gradient(120% 100% at 50% 45%,#ffffff 0%,#eef5fb 50%,#d4e3f1 80%,#9fb7d2 100%);box-shadow:inset 0 0 60px rgba(70,110,160,.45),inset 0 0 0 1px rgba(95,143,196,.45),inset 0 0 0 6px rgba(255,255,255,.6),inset 0 0 0 7px rgba(95,143,196,.35)}
+.sk-qish .sl span{animation:frostIn 1.7s ease-out both;animation-delay:calc(.15s + var(--k) * 100ms)}
+@keyframes frostIn{0%{opacity:0;filter:blur(8px);color:#9fc8f0;letter-spacing:.35em;text-shadow:0 0 14px #fff}60%{opacity:1;filter:blur(.5px);color:#5d8fc8;text-shadow:0 0 8px #fff}100%{opacity:1;filter:none;letter-spacing:0;color:inherit;text-shadow:none}}
+.sk-qish .sl.out{transform:translateY(18px);filter:blur(10px);color:#b8d4f0}
+
+/* ✧ Koinot — a star chart, words warp in from deep space and recede into it */
+.sk-kosmos{--edge:#02040a;--ink:#eaf0ff;--ink2:#93a8d4;--acc:#7fd3ff;--ttl:#ffffff;--orn:#7fa4e0;--bf:'EB Garamond',serif;--tf:'Cinzel',serif;--tfs:26px;
+  --jr1:#ffffff;--jr2:#9fd8ff;--jr3:#3a6aa0;--jb1:#16285a;--jb2:#02040c;--ji:#c4e8ff;color:#eaf0ff}
+.sk-kosmos .st-paper{border-radius:10px;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='20' r='.8' opacity='.8'/%3E%3Ccircle cx='70' cy='44' r='.6' opacity='.6'/%3E%3Ccircle cx='130' cy='12' r='1' opacity='.9'/%3E%3Ccircle cx='100' cy='96' r='.7' opacity='.7'/%3E%3Ccircle cx='30' cy='120' r='.9' opacity='.8'/%3E%3Ccircle cx='150' cy='140' r='.6' opacity='.6'/%3E%3Ccircle cx='60' cy='150' r='.5' opacity='.5'/%3E%3C/g%3E%3C/svg%3E"),
+  repeating-radial-gradient(circle at 50% 50%,transparent 0 79px,rgba(127,180,255,.07) 79px 80px),
+  radial-gradient(50% 40% at 80% 20%,rgba(120,80,200,.3),transparent 70%),radial-gradient(50% 40% at 15% 85%,rgba(40,140,200,.25),transparent 70%),
+  radial-gradient(120% 100% at 50% 45%,#1d2d5a 0%,#111b3a 55%,#070c1e 100%);box-shadow:inset 0 0 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(127,180,255,.35),inset 0 0 0 6px rgba(127,180,255,.06),inset 0 0 0 7px rgba(127,180,255,.25)}
+.sk-kosmos .st-genre{font-family:Cinzel,serif;letter-spacing:4px}
+.sk-kosmos .sl span{animation:warpIn 1.2s cubic-bezier(.15,.8,.2,1) both;animation-delay:calc(.1s + var(--k) * 75ms)}
+@keyframes warpIn{0%{opacity:0;transform:scale(2.4);filter:blur(8px);color:#7fd3ff;text-shadow:0 0 18px #7fd3ff}60%{opacity:1;filter:none;text-shadow:0 0 8px #7fd3ff}100%{opacity:1;transform:none;color:inherit;text-shadow:0 0 6px rgba(127,211,255,.25)}}
+.sk-kosmos .sl.out{transform:scale(.55);filter:blur(6px);color:#7fd3ff}
+
+/* ☾ Sirli kecha — dark old paper lit by a candle, words flicker into being and are snuffed out */
+.sk-sirli{--edge:#030201;--ink:#f3e2bf;--ink2:#a8916a;--acc:#e7a24a;--ttl:#ffd89a;--orn:#a0763a;--tf:'Almendra Display',serif;--tfs:30px;
+  --jr1:#ffdca8;--jr2:#b07a2a;--jr3:#4a2c08;--jb1:#21130a;--jb2:#000;--ji:#ffc878;color:#f3e2bf}
+.sk-sirli .st-paper{background:radial-gradient(55% 45% at 88% 6%,rgba(255,170,80,.32),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.7' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .7 0 0 0 0 .4 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(120% 100% at 50% 45%,#4a3522 0%,#2c1d10 55%,#120a05 100%);box-shadow:inset 0 0 70px rgba(0,0,0,.8),inset 0 0 0 1px rgba(160,118,58,.4)}
+.sk-sirli .st-paper::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 50% at 86% 8%,rgba(255,180,90,.18),transparent 70%);animation:flicker 2.4s ease-in-out infinite}
+.sk-sirli .sl span{animation:candleIn 1.6s ease-out both;animation-delay:calc(.15s + var(--k) * 110ms)}
+@keyframes candleIn{0%{opacity:0;filter:blur(3px);color:#ffb34a;text-shadow:0 0 14px #ff9a2a}25%{opacity:.75}40%{opacity:.2}62%{opacity:1;text-shadow:0 0 10px #ffae4a}100%{opacity:1;filter:none;color:inherit;text-shadow:0 0 6px rgba(255,170,80,.25)}}
+.sk-sirli .sl.out{animation:candleOut 1.4s ease-in forwards}
+@keyframes candleOut{0%{opacity:.62}20%{opacity:.2}32%{opacity:.6}100%{opacity:0;filter:blur(6px);color:#5a3a1a}}
+
+/* ★ Kulgili — a school notebook with stickers, words pop in and tumble off */
+.sk-kulgili{--edge:#f0a43a;--ink:#26324a;--ink2:#6a7690;--acc:#ff6a3d;--ttl:#e0482a;--orn:#f0a020;--bf:'Caveat',cursive;--bs:28px;--tf:'Caveat',cursive;--tfs:42px;
+  --jr1:#fff6c0;--jr2:#ffb84a;--jr3:#d0601a;--jb1:#1f7a84;--jb2:#0a2a30;--ji:#fff4c8}
+.sk-kulgili .st-edge{filter:none}.sk-kulgili .st-edge .e1{filter:none}
+.sk-kulgili .st-paper{border-radius:12px;background:linear-gradient(90deg,transparent 46px,rgba(255,90,90,.45) 46px,rgba(255,90,90,.45) 48px,transparent 48px),
+  repeating-linear-gradient(180deg,transparent 0 37px,rgba(70,140,220,.22) 37px 38px),
+  radial-gradient(circle at 12% 20%,#ffd23f 0 3px,transparent 4px),radial-gradient(circle at 88% 70%,#ff6aa2 0 3px,transparent 4px),radial-gradient(circle at 70% 12%,#2bb3d6 0 2.5px,transparent 3.5px),
+  radial-gradient(circle at 20% 82%,#7a4cff 0 2.5px,transparent 3.5px),#fffdf3;box-shadow:inset 0 0 0 1px rgba(240,164,58,.5),inset 0 0 30px rgba(240,164,58,.2)}
+.sk-kulgili .st-ttl{font-weight:700}
+.sk-kulgili .st-genre{font-family:'Caveat',cursive;font-size:20px;letter-spacing:1px;font-weight:700}
+.sk-kulgili .sl{font-weight:500;line-height:1.35}
+.sk-kulgili .sl span{animation:popIn .75s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(.1s + var(--k) * 90ms)}
+@keyframes popIn{0%{opacity:0;transform:scale(0) rotate(var(--r,0deg))}60%{opacity:1;transform:scale(1.25) rotate(calc(var(--r,0deg) * -1))}100%{opacity:1;transform:none}}
+.sk-kulgili .sl.out{transform:translateY(50px) rotate(5deg);transition-timing-function:cubic-bezier(.5,0,.9,.4)}
+
+@media (max-width:520px){.st-parch{padding:24px 16px 20px}.sl{font-size:calc(var(--bs) - 3px)}.sk-detektiv .sl{padding-left:26px}.st-seal{width:58px;height:58px}}
+@media (prefers-reduced-motion:reduce){.stk,.sk-wm svg{animation:none;opacity:1}}
