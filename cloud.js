@@ -54,7 +54,7 @@ const fmtSec = s => s ? (s >= 60 ? `${Math.floor(s / 60)} daq ${s % 60} s` : `${
 function admin() {
   setTab('settings');
   if (!adminTok.get()) return adminLoginScreen();
-  render(`<div class="top"><h1 class="title">Admin</h1><button class="btn ghost" style="height:38px;padding:0 14px" onclick="adminTok.del();admin()">CHIQISH</button></div>
+  render(`<div class="top"><h1 class="title">Admin</h1><div style="display:flex;gap:8px"><button class="btn ghost" id="admRef" style="height:38px;padding:0 14px" onclick="adminRefresh()">↻ YANGILASH</button><button class="btn ghost" style="height:38px;padding:0 14px" onclick="adminTok.del();admin()">CHIQISH</button></div></div>
     <div id="adm" class="center" style="color:var(--muted)">Yuklanmoqda…</div>`);
   adminLoad();
 }
@@ -76,7 +76,7 @@ function adminLoginScreen(err) {
 async function adminLoad() {
   try { ADMIN_ROWS = await adminFetch('results?select=*&order=created_at.desc&limit=5000'); }
   catch (e) { if (e.message === 'AUTH') return adminLoginScreen('Sessiya tugadi, qayta kiring'); document.getElementById('adm').textContent = 'Xato: ' + e.message; return; }
-  adminDraw('');
+  adminDraw(document.getElementById('admQ')?.value || '');
 }
 function adminDraw(q) {
   const el = document.getElementById('adm'); if (!el) return;
@@ -106,6 +106,13 @@ function adminDraw(q) {
       </div>`).join('') : '<div style="color:var(--muted);font-style:italic">Hozircha natija yo‘q</div>'}</div>`;
   const inp = document.getElementById('admQ');
   inp.oninput = () => { const v = inp.value, pos = inp.selectionStart; adminDraw(v); const n = document.getElementById('admQ'); n.focus(); n.setSelectionRange(pos, pos); };
+}
+async function adminRefresh() {
+  const b = document.getElementById('admRef'); if (!b || b.disabled) return;
+  b.disabled = true; b.textContent = '↻ …'; const n = ADMIN_ROWS.length;
+  await adminLoad();
+  const nb = document.getElementById('admRef'); if (nb) { nb.disabled = false; nb.textContent = '↻ YANGILASH'; }
+  if (document.getElementById('adm')) toast(ADMIN_ROWS.length > n ? `${ADMIN_ROWS.length - n} ta yangi natija` : 'Yangilandi');
 }
 async function adminDel(id) {
   if (!confirm('Bu natijani o‘chirasizmi? Qaytarib bo‘lmaydi.')) return;
