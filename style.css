@@ -1235,3 +1235,11 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .st-parch .sk-stk,.st-parch .sk-wm{display:none}
 @media (max-width:520px){.st-plate{width:86%}.pl-muhabbat,.pl-sehrli{width:50%}.pl-qish,.pl-kosmos{width:56%}}
 .jon .j-hair{fill:var(--ji);fill-opacity:.32}.jon .j-coat{fill:var(--ji);fill-opacity:.1}.jon .j-band{fill:var(--ji);fill-opacity:.45}.jon .j-tie{fill:var(--ji);fill-opacity:.35}
+
+/* creator name: brighter gold so it never sinks into the dark background */
+.cn-text{background:linear-gradient(100deg,#f0cf7a 0%,#fff8dc 30%,#ffe9a8 50%,#fff8dc 70%,#f0cf7a 100%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.cr-school .cs-text{background:linear-gradient(100deg,#e8c46a 0%,#fff6d4 35%,#ffe3a0 50%,#fff6d4 65%,#e8c46a 100%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.cr-by{color:#d8c49a}
+.free-note{border:1px dashed var(--gold);border-radius:8px;padding:10px 12px;color:var(--gold-hi);font-size:14px;line-height:1.4;background:rgba(217,180,95,.08)}

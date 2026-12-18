@@ -272,7 +272,7 @@ const FOOTER = `<footer class="credit">
     <svg class="cn-orn r" viewBox="0 0 60 20" aria-hidden="true"><path d="M58 10H22c-6 0-8-6-13-6S2 8 4 11s7 2 6-1M22 10c-4 0-6 5-11 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="58" cy="10" r="1.8" fill="currentColor"/></svg>
   </div>
   <div class="cr-school"><span>✦</span> <b class="cs-text">Student of TIIAME</b> <span>✦</span></div>
-  <div class="cr-tg">Savollar uchun: <a class="tg" href="https://t.me/aiisherbro" target="_blank" rel="noopener" aria-label="Telegram: @aiisherbro">
+  <div class="cr-tg">For questions: <a class="tg" href="https://t.me/aiisherbro" target="_blank" rel="noopener" aria-label="Telegram: @aiisherbro">
     <svg class="tg-emb" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="currentColor" stroke-width=".6" stroke-dasharray="1.5 2"/>
       <path d="M9 19.5 30 11l-4 19-6.5-5.2-3.4 3.4.4-5.2L27 14l-12.6 8.2z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
     <span>@aiisherbro</span></a></div>
@@ -797,6 +797,7 @@ function setup() {
     <div class="label">ISMINGIZ</div>
     <input class="field" id="pname" maxlength="40" value="${esc(store.get('ks_name', ''))}" placeholder="Ism va familiyangiz" style="letter-spacing:0;width:100%" autocomplete="name">
     <div style="color:var(--muted);font-size:13px;font-style:italic;margin-top:-6px">Ismingiz va natijangiz sayt egasiga yuboriladi.</div>
+    ${!getKey() && freeTestOk(b) ? '<div class="free-note">🎁 Birinchi testingiz bepul — AI kalitsiz, tayyor savollar bilan (10 tagacha).</div>' : ''}
     <button class="btn wide" id="go">TESTNI BOSHLASH</button>`);
   $app.querySelectorAll('.seg').forEach(s => s.addEventListener('click', e => {
     const btn = e.target.closest('button'); if (!btn) return;
@@ -808,7 +809,15 @@ function setup() {
     if (nm.length < 2) { toast('Ismingizni yozing'); document.getElementById('pname')?.focus(); return; }
     store.set('ks_name', nm);
     store.set('ks_last', st);
-    if (!getKey()) return aiErrorScreen(new AIError('NO_KEY'));
+    if (!getKey()) {
+      if (freeTestOk(b)) {
+        store.set('ks_free_used', true);
+        toast('Birinchi test — sovg‘a! AI kalitsiz 🎁');
+        return startQuiz(b, st.level, bankQuestions(b.title, st.level, Math.min(+st.count, 10)));
+      }
+      if (store.get('ks_free_used', false)) toast('Bepul sinov testingiz ishlatildi — endi bepul AI kalit kerak');
+      return aiErrorScreen(new AIError('NO_KEY'));
+    }
     loading('Sehrli savollar tayyorlanmoqda…', true);
     try { startQuiz(b, st.level, await makeQuestions(b, st.level, +st.count)); }
     catch (e) { aiErrorScreen(e, start); }
@@ -818,9 +827,10 @@ function setup() {
 
 /* ---------- quiz ---------- */
 let QUIZ = null;
+const freeTestOk = b => typeof bankFor === 'function' && !store.get('ks_free_used', false) && !!bankFor(b.title, 'orta');
 function startQuiz(book, level, qs) {
   FX.music.stop(); FX.bgm.stop();
-  QUIZ = { book, level, qs, t0: Date.now(), i: 0, right: 0, score: 0, log: [], warnings: 0, timer: null, answered: false };
+  QUIZ = { book, level, qs, started: Date.now(), i: 0, right: 0, score: 0, log: [], warnings: 0, timer: null, answered: false };
   setTab('quiz'); showQuestion();
 }
 function showQuestion() {
@@ -884,7 +894,7 @@ async function finish() {
   try { feedback = (await ask(FEEDBACK(Q.book.title, Q.book.author, Q.right, total, Q.log), 1600)).trim(); } catch (e) {}
   const rec = { title: Q.book.title, author: Q.book.author, level: Q.level, right: Q.right, total, score: Q.score, grade, emoji, feedback, at: Date.now() };
   store.set('ks_hist', [rec, ...hist()].slice(0, 100));
-  if (typeof sendResult === 'function') sendResult({ ...rec, name: store.get('ks_name', ''), seconds: Math.round((Date.now() - (Q.t0 || Date.now())) / 1000) });
+  if (typeof sendResult === 'function') sendResult({ ...rec, name: store.get('ks_name', ''), seconds: Math.round((Date.now() - (Q.started || Date.now())) / 1000) });
   showResult(rec, true);
 }
 
