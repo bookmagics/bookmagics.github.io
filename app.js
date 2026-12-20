@@ -670,7 +670,8 @@ const OWL = `<svg class="owl" viewBox="0 0 80 70" aria-hidden="true">
 function medallion(score) {
   return `<div class="medal-wrap" aria-label="Jami ball: ${score}">
     <div class="nseal"><b>${score}</b><small>BALL</small>
-      <span class="ntick" aria-hidden="true">${Array.from({ length: 9 }, (_, k) => `<i style="--d:${(k * .55).toFixed(2)}s;--x:${(Math.random() * 26 - 13).toFixed(1)}px;--s:${(1.5 + Math.random() * 2).toFixed(1)}px"></i>`).join('')}<svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.8 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <span class="ntick" aria-hidden="true">${Array.from({ length: 9 }, (_, k) => `<i style="--d:${(k * .55).toFixed(2)}s;--x:${(Math.random() * 26 - 13).toFixed(1)}px;--s:${(1.5 + Math.random() * 2).toFixed(1)}px"></i>`).join('')}${(r => r ? `<em class="nrank" title="${r[1]}">${r[2]}</em>` : `<svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.6 3.6L15.8 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`)(typeof rankOf === 'function' ? rankOf(store.get('ks_shelf', []).length) : null)}</span></div>
+    ${(r => r ? `<button class="nrank-name" onclick="location.hash='#quick'" title="Kitob javonim">${r[1]}</button>` : '')(typeof rankOf === 'function' ? rankOf(store.get('ks_shelf', []).length) : null)}
     <div class="owl-perch">${OWL}</div>
   </div>`;
 }
@@ -834,14 +835,20 @@ function startQuiz(book, level, qs, extra = {}) {
   QUIZ = { book, level, qs, started: Date.now(), i: 0, right: 0, score: 0, log: [], warnings: 0, timer: null, answered: false, ...extra };
   setTab('quiz'); showQuestion();
 }
+function bookTab(raw) {
+  const m = String(raw).match(/^«?([^»(]+?)»?\s*(?:\((.+)\))?\s*$/) || [], t = (m[1] || raw).trim();
+  const a = m[2] || (typeof catalog === 'function' && (catalog().find(c => c.t === t) || {}).a) || '';
+  return `<div class="qbook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 6v14" stroke="currentColor" stroke-width="1.2"/></svg><span><b>${esc(t)}</b>${a ? `<small>${esc(a)}</small>` : ''}</span></div>`;
+}
 function showQuestion() {
   const q = QUIZ.qs[QUIZ.i]; QUIZ.answered = false;
   render(`
     <div class="top"><span class="label">SAVOL ${QUIZ.i + 1} / ${QUIZ.qs.length}</span><span class="pts" id="sec">${QUIZ.secs || SECONDS}s</span></div>
     <div class="timer${QUIZ.secs ? ' quick' : ''}"><i id="bar"></i></div>
-    ${q.book ? `<div class="qbook">📖 ${esc(q.book)}</div>` : ''}
-    <section class="parch">${corners}<div class="q">${esc(q.q)}</div></section>
-    <div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}" style="--i:${i}">${esc(o)}</button>`).join('')}</div>
+    ${q.book ? bookTab(q.book) : ''}
+    <section class="parch qpage"><span class="qp-ribbon" aria-hidden="true"></span><div class="q">${esc(q.q)}</div>
+      <div class="qp-num">— ${QUIZ.i + 1} —</div></section>
+    <div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}" style="--i:${i}"><span class="olt">${'ABCD'[i]}</span><span class="otx">${esc(o)}</span></button>`).join('')}</div>
     <div id="after"></div>`);
   $app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.i));
   FX.play('page');
@@ -873,7 +880,9 @@ function answer(choice) {
   });
   const last = QUIZ.i + 1 >= QUIZ.qs.length;
   document.getElementById('after').innerHTML = `
-    <p class="explain">${choice === -1 ? '⌛ Vaqt tugadi. ' : ok ? `✨ To‘g‘ri! +${pts} ball. ` : 'Afsus, noto‘g‘ri. '}${esc(q.explanation)}</p>
+    <aside class="explain qnote ${ok ? 'ok' : 'no'}"><span class="qn-clip" aria-hidden="true"></span>
+      <div class="qn-head">${choice === -1 ? '⌛ Vaqt tugadi' : ok ? `To‘g‘ri! +${pts} ball` : 'Afsus, noto‘g‘ri'}</div>
+      <div class="qn-body">${esc(q.explanation)}</div><div class="qn-sign">— kutubxonachi izohi</div></aside>
     <button class="btn wide" id="next">${last ? 'NATIJANI KO‘RISH' : 'KEYINGI SAVOL'}</button>`;
   document.getElementById('next').onclick = () => last ? finish() : (QUIZ.i++, showQuestion());
 }
