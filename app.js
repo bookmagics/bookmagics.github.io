@@ -742,6 +742,7 @@ function home() {
       ${tile('key', 'AI kalit', getKey() ? 'ulangan ✓' : 'ulanmagan', "location.hash='#settings'")}
       ${tile('scroll', 'Kitobdan parcha', typeof dayPara === 'function' ? '«' + dayPara().title + '»' : '', "location.hash='#paragraf'")}
       ${tile('gramo', 'Audio kitoblar', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
+      ${tile('wand', 'Qisqa quiz ⚡', (n => n ? `javoningizda ${n} ta kitob — hammasidan 7 ta chaqmoq savol` : 'o‘qigan kitoblaringizni javonga qo‘ying — hammasidan aralash 7 ta savol')(store.get('ks_shelf', []).length), "location.hash='#quick'", 'wide')}
       ${tile('orb', 'Sehrli hikoyalar', 'janr va darajani tanlang — AI siz uchun yangi hikoya to‘qiydi', "location.hash='#hikoya'", 'wide')}
       ${tile('paper', 'Kun maqolasi', typeof dayArticle === 'function' ? dayArticle().title : '', "location.hash='#maqola'", 'wide')}
     </div>`, true);
@@ -836,14 +837,15 @@ function startQuiz(book, level, qs) {
 function showQuestion() {
   const q = QUIZ.qs[QUIZ.i]; QUIZ.answered = false;
   render(`
-    <div class="top"><span class="label">SAVOL ${QUIZ.i + 1} / ${QUIZ.qs.length}</span><span class="pts" id="sec">${SECONDS}s</span></div>
-    <div class="timer"><i id="bar"></i></div>
+    <div class="top"><span class="label">SAVOL ${QUIZ.i + 1} / ${QUIZ.qs.length}</span><span class="pts" id="sec">${QUIZ.secs || SECONDS}s</span></div>
+    <div class="timer${QUIZ.secs ? ' quick' : ''}"><i id="bar"></i></div>
+    ${q.book ? `<div class="qbook">📖 ${esc(q.book)}</div>` : ''}
     <section class="parch">${corners}<div class="q">${esc(q.q)}</div></section>
     <div class="opts">${q.options.map((o, i) => `<button class="opt" data-i="${i}" style="--i:${i}">${esc(o)}</button>`).join('')}</div>
     <div id="after"></div>`);
   $app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.i));
   FX.play('page');
-  const t0 = performance.now(), total = SECONDS * 1000;
+  const t0 = performance.now(), total = (QUIZ.secs || SECONDS) * 1000;
   QUIZ.t0 = t0; clearInterval(QUIZ.timer);
   QUIZ.timer = setInterval(() => {
     const left = Math.max(0, total - (performance.now() - t0));
@@ -858,7 +860,7 @@ function answer(choice) {
   if (!QUIZ || QUIZ.answered) return;
   QUIZ.answered = true; clearInterval(QUIZ.timer);
   const q = QUIZ.qs[QUIZ.i], elapsed = (performance.now() - QUIZ.t0) / 1000;
-  const ok = choice === q.answer, pts = ok ? POINTS[QUIZ.level] + (elapsed <= SECONDS / 2 ? 1 : 0) : 0;
+  const ok = choice === q.answer, pts = ok ? POINTS[QUIZ.level] + (elapsed <= (QUIZ.secs || SECONDS) / 2 ? 1 : 0) : 0;
   QUIZ.right += ok; QUIZ.score += pts;
   QUIZ.streak = ok ? (QUIZ.streak || 0) + 1 : 0;
   QUIZ.log.push({ q: q.q, ok, right: q.options[q.answer], secs: Math.round(elapsed), timeout: choice === -1 });
@@ -892,7 +894,7 @@ async function finish() {
   loading('Natijangiz tahlil qilinmoqda…');
   let feedback = '';
   try { feedback = (await ask(FEEDBACK(Q.book.title, Q.book.author, Q.right, total, Q.log), 1600)).trim(); } catch (e) {}
-  const rec = { title: Q.book.title, author: Q.book.author, level: Q.level, right: Q.right, total, score: Q.score, grade, emoji, feedback, at: Date.now() };
+  const rec = { title: Q.book.title, author: Q.book.author, level: Q.level, right: Q.right, total, score: Q.score, grade, emoji, feedback, at: Date.now(), ...(Q.book.quick ? { quick: true } : {}) };
   store.set('ks_hist', [rec, ...hist()].slice(0, 100));
   if (typeof sendResult === 'function') sendResult({ ...rec, name: store.get('ks_name', ''), seconds: Math.round((Date.now() - (Q.started || Date.now())) / 1000) });
   showResult(rec, true);
@@ -913,7 +915,7 @@ function showResult(r, fresh) {
       <div class="letter-body">${r.feedback.split(/\n+/).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join('')}</div>
       <div class="letter-sign">— Kutubxonachi</div></section>` : ''}
     <button class="btn wide" id="shareRes">NATIJANI ULASHISH</button>
-    <button class="btn wide ghost" onclick="PICK={title:${esc(JSON.stringify(r.title))},author:${esc(JSON.stringify(r.author || ''))}};location.hash='#setup'">YANA BIR BOR YECHISH</button>
+    ${r.quick ? `<button class="btn wide ghost" onclick="location.hash='#quick'">YANA QISQA QUIZ ⚡</button>` : `<button class="btn wide ghost" onclick="PICK={title:${esc(JSON.stringify(r.title))},author:${esc(JSON.stringify(r.author || ''))}};location.hash='#setup'">YANA BIR BOR YECHISH</button>`}
     <button class="btn wide ghost" onclick="location.hash='#home'">BOSH SAHIFA</button>`);
   if (fresh) {
     FX.play('finish'); FX.buzz('success');
@@ -1009,6 +1011,7 @@ function route() {
   if (h === 'maqola' && typeof maqola === 'function') return maqola(arg);
   if (h === 'hikoya' && typeof hikoya === 'function') return hikoya(arg);
   if (h === 'admin' && typeof admin === 'function') return admin();
+  if (h === 'quick' && typeof quick === 'function') return quick();
   ({ books, setup, results, settings }[h] || home)();
 }
 window.addEventListener('beforeunload', e => { if (QUIZ) { e.preventDefault(); e.returnValue = ''; } });
