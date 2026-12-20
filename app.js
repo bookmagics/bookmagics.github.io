@@ -225,24 +225,12 @@ const QPHOTO = [
   ["Boy bo‘ydoq", "Houghton Typ 805.94.8320 - Pride and Prejudice, 1894, Hugh Thomson - superior dancing.jpg", "X. Tomson, «G‘urur va xurofot» uchun (1894)"],
   ["Do‘zax — sevishga", "St Panteleimon Russian Orthodox Church, Minneapolis 2018.jpg", "Pravoslav ibodatxonasi — Wikimedia Commons, CC BY-SA 4.0"],
   ["Orzuning ro‘yobga", "Night Skies at Little Sahara (49991333898).jpg", "Cho‘l ustidagi yulduzlar — jamoat mulki"],
-  ["Barcha sayr", "Emigrants Crossing the Plains, or The Oregon Trail (Albert Bierstadt), 1869.jpg", "A. Birshtadt, «Uzoq yo‘l» (1869)"]
+  ["Har bir sargardon", "Caspar David Friedrich - Wanderer above the sea of fog.jpg", "K. D. Fridrix, «Tuman dengizi uzra sayyoh» (1818)"]
 ];
 const photoUrl = f => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=360`;
 const quoteArt0 = key => `<svg class="qart" viewBox="0 0 92 116" aria-hidden="true">${ART_DEFS}<g class="kb">${ART[key] || ART.book}</g><rect width="92" height="116" fill="url(#aVig)"/></svg>`;
-const quoteArt = (key, text = '', author = '') => {
-  const words = author.replace(/[«»"]/g, '').split(/\s+/).filter(w => /^[A-ZА-ЯЁO‘G‘SH]/.test(w));
-  if (!author || /maqol/i.test(author) || !words.length) return quoteArt0(key);
-  const last = words[words.length - 1].replace(/\.$/, ''), ini = (words.length > 1 ? words[0][0] : '') + last[0];
-  return `<svg class="cameo" viewBox="0 0 112 140" aria-hidden="true">
-    <defs><radialGradient id="cmIn" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#7a2a1c"/><stop offset=".7" stop-color="#3e120b"/><stop offset="1" stop-color="#1e0805"/></radialGradient></defs>
-    <ellipse cx="56" cy="66" rx="50" ry="60" fill="url(#iGold)"/><ellipse cx="56" cy="66" rx="45" ry="55" fill="#2a1606"/>
-    <ellipse cx="56" cy="66" rx="42" ry="52" fill="url(#cmIn)"/>
-    <ellipse cx="56" cy="66" rx="37" ry="47" fill="none" stroke="#e6c06a" stroke-opacity=".45" stroke-dasharray="1.5 3"/>
-    <path d="M36 30q20-10 40 0M36 102q20 10 40 0" fill="none" stroke="#e6c06a" stroke-opacity=".6" stroke-width="1.2"/>
-    <text x="56" y="${ini.length > 1 ? 80 : 82}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="${ini.length > 1 ? 44 : 52}" fill="url(#iGold)">${esc(ini)}</text>
-    <path d="M10 118h92l-6 9 6 9H10l6-9z" fill="#8e2a22" stroke="#e6c06a" stroke-width=".8"/>
-    <text x="56" y="131" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="${last.length > 9 ? 8.5 : 10}" letter-spacing="1" fill="#f6e3b0">${esc(last.toUpperCase())}</text>
-  </svg>`; };
+const quoteArt = (key, text = '') => { const q = QPHOTO.find(x => text.startsWith(x[0])), p = q ? [q[1], q[2]] : PHOTO[key] || PHOTO.book;
+  return `${quoteArt0(key)}<img class="qphoto" src="${photoUrl(p[0])}" alt="" title="${esc(p[1])}" loading="lazy" referrerpolicy="no-referrer" onload="this.classList.add('ok')" onerror="this.remove()">`; };
 
 const ICON = {
   test: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',
@@ -739,9 +727,9 @@ function home() {
     <section class="parch" style="margin-top:6px">${corners}
       <div class="ribbon">KUN IBORASI</div>
       <div class="quote">
-        <div class="portrait">${quoteArt(art, text, author)}</div>
+        <div class="portrait">${quoteArt(art, text)}</div>
         <div><div class="quote-text">${('«' + text + '»').split(' ').map((w, k, all) => `<span class="w hl" style="--k:${k}">${esc(w)}${k < all.length - 1 ? ' ' : ''}</span>`).join('')}</div>
-        <div class="quote-by">— ${esc(author)}${source ? ', ' + esc(source) : ''}</div>${mean ? `<div class="quote-mean"><b>Ma’nosi:</b> ${esc(mean)}</div>` : ''}</div>
+        <div class="quote-by">— ${esc(author)}${source ? ', ' + esc(source) : ''}</div>${mean ? `<div class="quote-mean">${esc(mean)}</div>` : ''}</div>
       </div>
     </section>
     ${getKey() ? '' : `<button class="item keycard" style="text-align:left;color:inherit" onclick="location.hash='#settings'">

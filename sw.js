@@ -1,5 +1,5 @@
 // Kitob Sehri service worker — versiyani har yangilanishda oshiring
-const VER = 'ks-v3';
+const VER = 'ks-v4';
 const SHELL = ['/', '/index.html', '/style.css', '/fx.js', '/paragraf.js', '/article.js', '/skins.js',
   '/story.js', '/bank.js', '/cloud.js', '/quick.js', '/app.js', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png'];

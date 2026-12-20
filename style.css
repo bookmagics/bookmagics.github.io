@@ -1370,7 +1370,7 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 /* author cameo instead of an unrelated painting */
 .portrait .cameo{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 8px rgba(40,20,0,.45))}
 .quote.show .portrait .cameo{animation:develop 2.2s ease-out both}
-.quote-mean{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(92,67,38,.35);font-family:'EB Garamond',serif;font-size:15px;line-height:1.4;color:#4a3218;opacity:0}
+.quote-mean{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(92,67,38,.35);font-family:'EB Garamond',serif;font-style:italic;font-size:15px;line-height:1.4;color:#4a3218;opacity:0}
 .quote-mean b{font-family:'IM Fell English SC',serif;font-weight:400;color:#8e2a22;letter-spacing:.5px}
 .quote.show .quote-mean{animation:inkIn .8s ease-out 2.2s both}
 
