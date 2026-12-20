@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Kitob Sehri",
+  "short_name": "Kitob Sehri",
+  "description": "O‘qigan kitobingiz bo‘yicha AI test — qadimiy sehrli kutubxona.",
+  "lang": "uz",
+  "start_url": "/?src=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a0d05",
+  "theme_color": "#2a1606",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Qisqa quiz", "url": "/#quick", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Natijalar", "url": "/#results", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
