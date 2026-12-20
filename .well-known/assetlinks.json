@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "uz.bookmagics.kitobsehri",
+        "sha256_cert_fingerprints": ["C5:3B:61:C6:03:8D:75:FA:5F:33:C6:94:C6:24:47:DC:AE:02:DA:9E:AA:4B:3D:74:F1:18:5A:D8:17:9C:61:5A"]
+      }
+    }]
