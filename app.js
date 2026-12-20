@@ -755,7 +755,7 @@ function home() {
       ${tile('key', 'AI kalit', getKey() ? 'ulangan ✓' : 'ulanmagan', "location.hash='#settings'")}
       ${tile('scroll', 'Kitobdan parcha', typeof dayPara === 'function' ? '«' + dayPara().title + '»' : '', "location.hash='#paragraf'")}
       ${tile('gramo', 'Audio kitoblar', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
-      ${tile('wand', 'Chaqmoq sinov ⚡', (n => n ? `javoningizda ${n} ta kitob — hammasidan 7 ta chaqmoq savol` : 'o‘qigan kitoblaringizni javonga qo‘ying — hammasidan aralash 7 ta savol')(store.get('ks_shelf', []).length), "location.hash='#quick'", 'wide')}
+      ${tile('wand', 'Jondan savol 🦉', (n => n ? `javoningizda ${n} ta kitob — hammasidan 7 ta chaqmoq savol` : 'o‘qigan kitoblaringizni javonga qo‘ying — hammasidan aralash 7 ta savol')(store.get('ks_shelf', []).length), "location.hash='#quick'", 'wide')}
       ${tile('orb', 'Sehrli hikoyalar', 'janr va darajani tanlang — AI siz uchun yangi hikoya to‘qiydi', "location.hash='#hikoya'", 'wide')}
       ${tile('paper', 'Kun maqolasi', typeof dayArticle === 'function' ? dayArticle().title : '', "location.hash='#maqola'", 'wide')}
     </div>`, true);

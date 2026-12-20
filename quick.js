@@ -1,4 +1,4 @@
-/* Kitob Sehri — «Chaqmoq sinov»: the reader fills a personal bookshelf (with live search + suggestions),
+/* Kitob Sehri — «Jondan savol»: the reader fills a personal bookshelf (with live search + suggestions),
    then gets a fast mixed quiz from ALL the books on it. Built-in bank books work without an AI key. */
 const QUICK_N = 7;
 const QLV = {
@@ -45,8 +45,8 @@ function quick() {
   setTab('home');
   const list = shelf.get(), rank = rankOf(list.length), next = RANKS.find(r => r[0] > list.length);
   render(`${backBtn('#home')}
-    <h1 class="title">Chaqmoq sinov ⚡</h1>
-    <p class="qk-sub">O‘qigan kitoblaringizni javoningizga qo‘ying — men hammasidan aralash <b>${QUICK_N} ta chaqmoq savol</b> tuzaman. Darajani o‘zingiz tanlang!</p>
+    <h1 class="title">Jondan savol 🦉</h1>
+    <p class="qk-sub">Men — kutubxonachi Jon. O‘qigan kitoblaringizni javoningizga qo‘ying, men hammasidan aralash <b>${QUICK_N} ta chaqmoq savol</b> tuzaman. Darajani o‘zingiz tanlang!</p>
     <div class="qk-search">
       <input id="qkIn" class="field" placeholder="Kitob nomi yoki muallif… (masalan: Navoiy)" autocomplete="off" style="letter-spacing:0">
       <div id="qkSug" class="qk-sug" hidden></div>
@@ -191,7 +191,7 @@ async function startQuick() {
   const final = qs.sort(() => Math.random() - .5).slice(0, QUICK_N);
   store.set('ks_qseen', [...final.map(q => q.q), ...store.get('ks_qseen', [])].slice(0, 300));
   const books = [...new Set(final.map(q => q.book).filter(Boolean))];
-  startQuiz({ title: `Chaqmoq sinov (${L.name}): ${books.slice(0, 3).join(', ')}${books.length > 3 ? '…' : ''}`, author: `${books.length} ta kitob`, quick: true }, level, final, { secs: L.secs });
+  startQuiz({ title: `Jondan savol (${L.name}): ${books.slice(0, 3).join(', ')}${books.length > 3 ? '…' : ''}`, author: `${books.length} ta kitob`, quick: true }, level, final, { secs: L.secs });
 }
 
 function levelPicker() {
