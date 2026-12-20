@@ -829,9 +829,9 @@ function setup() {
 /* ---------- quiz ---------- */
 let QUIZ = null;
 const freeTestOk = b => typeof bankFor === 'function' && !store.get('ks_free_used', false) && !!bankFor(b.title, 'orta');
-function startQuiz(book, level, qs) {
+function startQuiz(book, level, qs, extra = {}) {
   FX.music.stop(); FX.bgm.stop();
-  QUIZ = { book, level, qs, started: Date.now(), i: 0, right: 0, score: 0, log: [], warnings: 0, timer: null, answered: false };
+  QUIZ = { book, level, qs, started: Date.now(), i: 0, right: 0, score: 0, log: [], warnings: 0, timer: null, answered: false, ...extra };
   setTab('quiz'); showQuestion();
 }
 function showQuestion() {

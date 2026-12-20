@@ -171,6 +171,5 @@ async function startQuick() {
   const final = qs.sort(() => Math.random() - .5).slice(0, QUICK_N);
   store.set('ks_qseen', [...final.map(q => q.q), ...store.get('ks_qseen', [])].slice(0, 300));
   const books = [...new Set(final.map(q => q.book).filter(Boolean))];
-  startQuiz({ title: `Qisqa quiz: ${books.slice(0, 3).join(', ')}${books.length > 3 ? '…' : ''}`, author: `${books.length} ta kitob`, quick: true }, 'orta', final);
-  QUIZ.secs = QUICK_SECS;
+  startQuiz({ title: `Qisqa quiz: ${books.slice(0, 3).join(', ')}${books.length > 3 ? '…' : ''}`, author: `${books.length} ta kitob`, quick: true }, 'orta', final, { secs: QUICK_SECS });
 }
