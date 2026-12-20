@@ -502,13 +502,14 @@ const FX = (() => {
     drawShelves(); starField();
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { drawShelves(); starField(); }, 200); });
     // a soft tap sound + light haptic on every button / link press
-    document.addEventListener('pointerdown', e => {
+    // only on a real press (click), never when a finger just slides over buttons while scrolling
+    document.addEventListener('click', e => {
       const t = e.target.closest('button, a, .opt, .tile, input[type=submit]');
       if (!t || t.disabled) return;
       dust(t);
       if (t.classList.contains('opt')) return;
       play('tap'); buzz('light');
-    }, { passive: true });
+    }, { capture: true, passive: true });
   }
 
   return { init, dust, burstSides, music, bgm, loadCovers, revealQuote, play, buzz, cover, confetti, sparkle, countUp, get muted() { return muted; }, setMuted, reduce };

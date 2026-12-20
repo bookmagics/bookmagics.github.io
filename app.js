@@ -18,56 +18,56 @@ const BOOKS = [
 ].map(([title, author, cat]) => ({ title, author, cat }));
 
 const QUOTES = [
-  ['Go‘zallik dunyoni qutqaradi', 'Fyodor Dostoyevskiy', '«Idiot»', 'lady'],
-  ['Barcha baxtli oilalar bir-biriga o‘xshaydi, har bir baxtsiz oila esa o‘zicha baxtsiz', 'Lev Tolstoy', '«Anna Karenina»', 'house'],
-  ['Bo‘lmoq yoki bo‘lmaslik — masala shu', 'Uilyam Shekspir', '«Gamlet»', 'skull'],
-  ['Odami ersang, demagil odami, Oniki yo‘q xalq g‘amidin g‘ami', 'Alisher Navoiy', '', 'domes'],
-  ['Eng muhim narsani ko‘z bilan ko‘rib bo‘lmaydi. Faqat qalb hushyor', 'Antuan de Sent-Ekzyuperi', '«Kichkina shahzoda»', 'rose2'],
-  ['Sen qo‘lga o‘rgatganing uchun umrbod javobgarsan', 'Antuan de Sent-Ekzyuperi', '«Kichkina shahzoda»', 'lights'],
-  ['Inson mag‘lubiyat uchun yaratilmagan. Uni yo‘q qilish mumkin, ammo yengib bo‘lmaydi', 'Ernest Xeminguey', '«Chol va dengiz»', 'fire'],
-  ['Agar biror narsani chin dildan istasang, butun olam uning amalga oshishiga ko‘maklashadi', 'Paulo Koelo', '«Alkimyogar»', 'openbook'],
-  ['Soddalik, ezgulik va haqiqat bo‘lmagan joyda buyuklik ham yo‘q', 'Lev Tolstoy', '«Urush va tinchlik»', 'snow'],
-  ['Haqiqiy muhabbat yo‘li hech qachon ravon bo‘lmagan', 'Uilyam Shekspir', '«Yoz kechasidagi tush»', 'lady'],
-  ['Tilga ixtiyorsiz — elga e’tiborsiz', 'Alisher Navoiy', '«Mahbub ul-qulub»', 'domes'],
-  ['Har kimki vafo qilsa, vafo topgusidur, Har kimki jafo qilsa, jafo topgusidur', 'Zahiriddin Muhammad Bobur', 'ruboiy', 'candle'],
-  ['Tarbiya biz uchun yo hayot — yo mamot, yo najot — yo halokat, yo saodat — yo falokat masalasidir', 'Abdulla Avloniy', '«Turkiy guliston yoxud axloq»', 'book'],
-  ['Fikrlayapman, demak, mavjudman', 'Rene Dekart', '', 'candle'],
-  ['Men faqat hech narsa bilmasligimni bilaman', 'Suqrot', '', 'skull'],
-  ['Ilm olish — igna bilan quduq qazishdir', 'Xalq maqoli', '', 'openbook'],
-  ['Urush — bu tinchlik. Erkinlik — bu qullik. Jaholat — bu kuch', 'Jorj Oruell', '«1984»', 'fire'],
-  ['Hamma dunyoni o‘zgartirishni o‘ylaydi, ammo hech kim o‘zini o‘zgartirishni o‘ylamaydi', 'Lev Tolstoy', '', 'snow'],
-  ['Kitob — bilim manbai, uni sevinglar', 'Maksim Gorkiy', '', 'book'],
-  ['Kimki bir ko‘ngli buzug‘ning ko‘nglin obod aylagay, Oni Haq bir Ka’bani qilg‘oncha obod aylagay', 'Alisher Navoiy', '', 'domes'],
-  ['Moziyga qaytib ish ko‘rish xayrlik, deydilar', 'Abdulla Qodiriy', '«O‘tkan kunlar»', 'domes'],
-  ['Har kimki chuchuk so‘z elga izhor aylagay, Har nechaki ag‘yor erur, yor aylagay', 'Alisher Navoiy', '', 'domes'],
-  ['Butun dunyo — sahna, odamlar esa unda aktyorlar', 'Uilyam Shekspir', '«Sizga yoqqanicha»', 'candle'],
-  ['Har yaltiragan narsa ham oltin emas', 'Uilyam Shekspir', '«Venetsiya savdogari»', 'fire'],
-  ['Bu zamonlarning eng yaxshisi edi, bu zamonlarning eng yomoni edi', 'Charlz Dikkens', '«Ikki shahar qissasi»', 'house'],
-  ['Kim ko‘p o‘qisa va ko‘p yursa, ko‘p ko‘radi va ko‘p biladi', 'Migel de Servantes', '«Don Kixot»', 'openbook'],
-  ['Eng kuchli ikki jangchi — sabr va vaqt', 'Lev Tolstoy', '«Urush va tinchlik»', 'candle'],
-  ['Insonda hamma narsa go‘zal bo‘lishi kerak: yuzi ham, kiyimi ham, qalbi ham, fikrlari ham', 'Anton Chexov', '«Vanya tog‘a»', 'lady'],
-  ['Dunyo hammani sindiradi, keyin ko‘pchilik singan joyidan kuchliroq bo‘ladi', 'Ernest Xeminguey', '«Alvido, qurol!»', 'fire'],
-  ['Barcha hayvonlar teng, ammo ba’zilari boshqalardan ko‘ra tengroq', 'Jorj Oruell', '«Hayvonlar qo‘rg‘oni»', 'skull'],
-  ['Barcha kattalar avval bola bo‘lgan, ammo buni kamdan-kam kishi eslaydi', 'Antuan de Sent-Ekzyuperi', '«Kichkina shahzoda»', 'lights'],
-  ['Orzuning ro‘yobga chiqishi mumkinligi hayotni qiziqarli qiladi', 'Paulo Koelo', '«Alkimyogar»', 'lights'],
-  ['Bir joyda qolish uchun ham bor kuching bilan yugurishing kerak', 'Lyuis Kerroll', '«Alisa ko‘zgu ortida»', 'openbook'],
-  ['Shunday qilib, biz oqimga qarshi suzaveramiz, o‘tmish tomon tinimsiz qaytarilib', 'Frensis Skott Fitsjerald', '«Buyuk Getsbi»', 'lights'],
-  ['Bilganingni bilaman de, bilmaganingni bilmayman de — mana shu bilimdir', 'Konfutsiy', '', 'candle'],
-  ['Bizga berilgan umr qisqa emas — uni o‘zimiz qisqartiramiz', 'Seneka', '«Umrning qisqaligi haqida»', 'candle'],
-  ['Ming chaqirimlik yo‘l ham bir qadamdan boshlanadi', 'Lao-szi', '', 'snow'],
-  ['Ta’limning ildizi achchiq, ammo mevasi shirin', 'Aristotel', '', 'book'],
-  ['Har bir millatning dunyoda borligini ko‘rsatadurgan oynai hayoti til va adabiyotidur', 'Abdulla Avloniy', '«Turkiy guliston yoxud axloq»', 'book'],
-  ['Ikki til emas, to‘rt til lozim', 'Mahmudxo‘ja Behbudiy', '', 'openbook'],
-  ['Kitob — bilim bulog‘i', 'Xalq maqoli', '', 'openbook'],
-  ['O‘qigan o‘zar, o‘qimagan to‘zar', 'Xalq maqoli', '', 'book'],
-  ['Bilim — aql chirog‘i', 'Xalq maqoli', '', 'candle'],
-  ['Yaxshilik qil — suvga ot, baliq bilar, baliq bilmasa Xoliq bilar', 'Xalq maqoli', '', 'snow'],
-  ['Butun inson donoligi ikki so‘zda: kutish va umid qilish', 'Aleksandr Dyuma', '«Monte-Kristo grafi»', 'fire'],
-  ['Sevmoq yoki sevilgan bo‘lmoq — shuning o‘zi kifoya', 'Viktor Gyugo', '«Bechoralar»', 'rose2'],
-  ['Men qush emasman, hech qanday to‘r meni tutib qololmaydi', 'Sharlotta Bronte', '«Jeyn Eyr»', 'lights'],
-  ['Do‘zax — sevishga qodir bo‘lmaslik azobidir', 'Fyodor Dostoyevskiy', '«Aka-uka Karamazovlar»', 'fire'],
-  ['Boy bo‘ydoq yigitning rafiqaga muhtojligi — hammaga ma’lum haqiqat', 'Jeyn Ostin', '«G‘urur va xurofot»', 'house'],
-  ['Barcha sayr qiluvchilar ham adashgan emas', 'Jon R. R. Tolkin', '«Uzuklar hukmdori»', 'snow'],
+  ['Go‘zallik dunyoni qutqaradi', 'Fyodor Dostoyevskiy', '«Idiot»', 'lady', 'Ezgulik va go‘zallik odamlarni yaxshi tomonga o‘zgartira oladi.'],
+  ['Barcha baxtli oilalar bir-biriga o‘xshaydi, har bir baxtsiz oila esa o‘zicha baxtsiz', 'Lev Tolstoy', '«Anna Karenina»', 'house', 'Baxt oddiy va o‘xshash, muammolar esa har oilada o‘ziga xos bo‘ladi.'],
+  ['Bo‘lmoq yoki bo‘lmaslik — masala shu', 'Uilyam Shekspir', '«Gamlet»', 'skull', 'Qiyinchilikka qarshi kurashish kerakmi yoki taslim bo‘lishmi — Gamletning ikkilanishi.'],
+  ['Odami ersang, demagil odami, Oniki yo‘q xalq g‘amidin g‘ami', 'Alisher Navoiy', '', 'domes', 'Haqiqiy inson faqat o‘zini emas, xalqning dardini ham o‘ylaydi.'],
+  ['Eng muhim narsani ko‘z bilan ko‘rib bo‘lmaydi. Faqat qalb hushyor', 'Antuan de Sent-Ekzyuperi', '«Kichkina shahzoda»', 'rose2', 'Do‘stlik, sevgi kabi eng qimmatli narsalar ko‘zga emas, qalbga ko‘rinadi.'],
+  ['Sen qo‘lga o‘rgatganing uchun umrbod javobgarsan', 'Antuan de Sent-Ekzyuperi', '«Kichkina shahzoda»', 'lights', 'Kimnidir o‘zingga bog‘lab qo‘ysang, unga g‘amxo‘rlik qilish burching bo‘ladi.'],
+  ['Inson mag‘lubiyat uchun yaratilmagan. Uni yo‘q qilish mumkin, ammo yengib bo‘lmaydi', 'Ernest Xeminguey', '«Chol va dengiz»', 'fire', 'Odamni jismonan yengish mumkin, lekin irodasi sinmasa, u yutqazmagan.'],
+  ['Agar biror narsani chin dildan istasang, butun olam uning amalga oshishiga ko‘maklashadi', 'Paulo Koelo', '«Alkimyogar»', 'openbook', 'Orzungga chin dildan intilsang, yo‘l o‘zi ochila boshlaydi.'],
+  ['Soddalik, ezgulik va haqiqat bo‘lmagan joyda buyuklik ham yo‘q', 'Lev Tolstoy', '«Urush va tinchlik»', 'snow', 'Yaxshilik va rostgo‘ylik bo‘lmasa, hech qanday shon-shuhrat haqiqiy ulug‘lik emas.'],
+  ['Haqiqiy muhabbat yo‘li hech qachon ravon bo‘lmagan', 'Uilyam Shekspir', '«Yoz kechasidagi tush»', 'lady', 'Chin sevgi doim sinovlardan o‘tadi.'],
+  ['Tilga ixtiyorsiz — elga e’tiborsiz', 'Alisher Navoiy', '«Mahbub ul-qulub»', 'domes', 'So‘zini tiya olmagan odam el orasida hurmat topmaydi.'],
+  ['Har kimki vafo qilsa, vafo topgusidur, Har kimki jafo qilsa, jafo topgusidur', 'Zahiriddin Muhammad Bobur', 'ruboiy', 'candle', 'Yaxshilik qilsang yaxshilik, yomonlik qilsang yomonlik qaytadi.'],
+  ['Tarbiya biz uchun yo hayot — yo mamot, yo najot — yo halokat, yo saodat — yo falokat masalasidir', 'Abdulla Avloniy', '«Turkiy guliston yoxud axloq»', 'book', 'Xalqning kelajagi — omon qolishi yoki halok bo‘lishi — tarbiyaga bog‘liq.'],
+  ['Fikrlayapman, demak, mavjudman', 'Rene Dekart', '', 'candle', 'Hamma narsaga shubha qilsa bo‘ladi, ammo o‘ylayotganim — mavjudligimning isboti.'],
+  ['Men faqat hech narsa bilmasligimni bilaman', 'Suqrot', '', 'skull', 'Donolik — bilimingiz chegarasini tan olishdan boshlanadi.'],
+  ['Ilm olish — igna bilan quduq qazishdir', 'Xalq maqoli', '', 'openbook', 'Bilim sekin, sabr va mehnat bilan to‘planadi.'],
+  ['Urush — bu tinchlik. Erkinlik — bu qullik. Jaholat — bu kuch', 'Jorj Oruell', '«1984»', 'fire', 'Zolim hokimiyat so‘zlarning ma’nosini teskari qilib, odamlarni aldaydi.'],
+  ['Hamma dunyoni o‘zgartirishni o‘ylaydi, ammo hech kim o‘zini o‘zgartirishni o‘ylamaydi', 'Lev Tolstoy', '', 'snow', 'O‘zgarishni avvalo o‘zingdan boshlash kerak.'],
+  ['Kitob — bilim manbai, uni sevinglar', 'Maksim Gorkiy', '', 'book', 'Kitobni sevgan odam bilimga yo‘l topadi.'],
+  ['Kimki bir ko‘ngli buzug‘ning ko‘nglin obod aylagay, Oni Haq bir Ka’bani qilg‘oncha obod aylagay', 'Alisher Navoiy', '', 'domes', 'Siniq ko‘ngilni ko‘tarish — eng ulug‘ savob ishlardan biri.'],
+  ['Moziyga qaytib ish ko‘rish xayrlik, deydilar', 'Abdulla Qodiriy', '«O‘tkan kunlar»', 'domes', 'O‘tmishdan saboq olib ish qilish foydalidir.'],
+  ['Har kimki chuchuk so‘z elga izhor aylagay, Har nechaki ag‘yor erur, yor aylagay', 'Alisher Navoiy', '', 'domes', 'Shirin so‘z begonani ham do‘stga aylantiradi.'],
+  ['Butun dunyo — sahna, odamlar esa unda aktyorlar', 'Uilyam Shekspir', '«Sizga yoqqanicha»', 'candle', 'Hayotda har birimiz o‘z rolimizni o‘ynaymiz, rollar esa vaqt o‘tib almashadi.'],
+  ['Har yaltiragan narsa ham oltin emas', 'Uilyam Shekspir', '«Venetsiya savdogari»', 'fire', 'Tashqi ko‘rinish aldamchi bo‘lishi mumkin.'],
+  ['Bu zamonlarning eng yaxshisi edi, bu zamonlarning eng yomoni edi', 'Charlz Dikkens', '«Ikki shahar qissasi»', 'house', 'Bir davrning o‘zida ham umid, ham fojia yonma-yon yashaydi.'],
+  ['Kim ko‘p o‘qisa va ko‘p yursa, ko‘p ko‘radi va ko‘p biladi', 'Migel de Servantes', '«Don Kixot»', 'openbook', 'O‘qish va sayohat odamning dunyoqarashini kengaytiradi.'],
+  ['Eng kuchli ikki jangchi — sabr va vaqt', 'Lev Tolstoy', '«Urush va tinchlik»', 'candle', 'Sabr qilib, vaqtini kutgan odam ko‘p narsaga erishadi.'],
+  ['Insonda hamma narsa go‘zal bo‘lishi kerak: yuzi ham, kiyimi ham, qalbi ham, fikrlari ham', 'Anton Chexov', '«Vanya tog‘a»', 'lady', 'Faqat tashqi ko‘rinish emas, ichki dunyo ham chiroyli bo‘lishi kerak.'],
+  ['Dunyo hammani sindiradi, keyin ko‘pchilik singan joyidan kuchliroq bo‘ladi', 'Ernest Xeminguey', '«Alvido, qurol!»', 'fire', 'Qiyinchiliklar ko‘pchilikni chiniqtiradi va kuchliroq qiladi.'],
+  ['Barcha hayvonlar teng, ammo ba’zilari boshqalardan ko‘ra tengroq', 'Jorj Oruell', '«Hayvonlar qo‘rg‘oni»', 'skull', 'Tenglik haqida gapiradigan hokimiyat ham ba’zan o‘ziga imtiyoz yaratadi.'],
+  ['Barcha kattalar avval bola bo‘lgan, ammo buni kamdan-kam kishi eslaydi', 'Antuan de Sent-Ekzyuperi', '«Kichkina shahzoda»', 'lights', 'Kattalar bolalikdagi soddalik va xayolotni unutib qo‘yishadi.'],
+  ['Orzuning ro‘yobga chiqishi mumkinligi hayotni qiziqarli qiladi', 'Paulo Koelo', '«Alkimyogar»', 'lights', 'Orzu ushalishiga ishonch hayotga ma’no va qiziqish beradi.'],
+  ['Bir joyda qolish uchun ham bor kuching bilan yugurishing kerak', 'Lyuis Kerroll', '«Alisa ko‘zgu ortida»', 'openbook', 'Tez o‘zgaradigan dunyoda orqada qolmaslik uchun ham tinmay harakat qilish kerak.'],
+  ['Shunday qilib, biz oqimga qarshi suzaveramiz, o‘tmish tomon tinimsiz qaytarilib', 'Frensis Skott Fitsjerald', '«Buyuk Getsbi»', 'lights', 'Odam oldinga intilsa ham, o‘tmish uni doim o‘ziga tortib turadi.'],
+  ['Bilganingni bilaman de, bilmaganingni bilmayman de — mana shu bilimdir', 'Konfutsiy', '', 'candle', 'Bilmaganini tan olish ham bilimning bir qismi.'],
+  ['Bizga berilgan umr qisqa emas — uni o‘zimiz qisqartiramiz', 'Seneka', '«Umrning qisqaligi haqida»', 'candle', 'Umr qisqa emas — biz uni behuda ishlarga sarflab qisqartiramiz.'],
+  ['Ming chaqirimlik yo‘l ham bir qadamdan boshlanadi', 'Lao-szi', '', 'snow', 'Har qanday katta ish kichik birinchi qadamdan boshlanadi.'],
+  ['Ta’limning ildizi achchiq, ammo mevasi shirin', 'Aristotel', '', 'book', 'O‘qish qiyin, ammo uning natijasi quvonch keltiradi.'],
+  ['Har bir millatning dunyoda borligini ko‘rsatadurgan oynai hayoti til va adabiyotidur', 'Abdulla Avloniy', '«Turkiy guliston yoxud axloq»', 'book', 'Millatning borligini uning tili va adabiyoti ko‘rsatadi.'],
+  ['Ikki til emas, to‘rt til lozim', 'Mahmudxo‘ja Behbudiy', '', 'openbook', 'Zamon bilan teng yurish uchun ko‘p til bilish kerak.'],
+  ['Kitob — bilim bulog‘i', 'Xalq maqoli', '', 'openbook', 'Kitobdan bilim xuddi buloqdan suv kabi tinmay oqadi.'],
+  ['O‘qigan o‘zar, o‘qimagan to‘zar', 'Xalq maqoli', '', 'book', 'O‘qigan odam oldinga ketadi, o‘qimagan esa orqada qoladi.'],
+  ['Bilim — aql chirog‘i', 'Xalq maqoli', '', 'candle', 'Bilim aqlni yoritadi va to‘g‘ri yo‘lni ko‘rsatadi.'],
+  ['Yaxshilik qil — suvga ot, baliq bilar, baliq bilmasa Xoliq bilar', 'Xalq maqoli', '', 'snow', 'Yaxshilikni minnatsiz qil, u albatta qadrlanadi.'],
+  ['Butun inson donoligi ikki so‘zda: kutish va umid qilish', 'Aleksandr Dyuma', '«Monte-Kristo grafi»', 'fire', 'Sabr bilan kutish va umidni yo‘qotmaslik — eng katta donolik.'],
+  ['Sevmoq yoki sevilgan bo‘lmoq — shuning o‘zi kifoya', 'Viktor Gyugo', '«Bechoralar»', 'rose2', 'Sevgi odamni baxtli qilishi uchun boshqa hech narsa kerak emas.'],
+  ['Men qush emasman, hech qanday to‘r meni tutib qololmaydi', 'Sharlotta Bronte', '«Jeyn Eyr»', 'lights', 'Men erkin insonman, hech kim meni o‘z xohishimga qarshi bog‘lab qo‘ya olmaydi.'],
+  ['Do‘zax — sevishga qodir bo‘lmaslik azobidir', 'Fyodor Dostoyevskiy', '«Aka-uka Karamazovlar»', 'fire', 'Eng katta azob — hech kimni seva olmaslikdir.'],
+  ['Boy bo‘ydoq yigitning rafiqaga muhtojligi — hammaga ma’lum haqiqat', 'Jeyn Ostin', '«G‘urur va xurofot»', 'house', 'Kinoya: jamiyat boy yigit albatta uylanishi kerak, deb hisoblaydi.'],
+  ['Har bir sargardon ham yo‘ldan adashgan emas', 'Jon R. R. Tolkin', '«Uzuklar hukmdori»', 'snow', 'Ko‘rinishdan maqsadsiz kezib yurgan odamning ham o‘z yo‘li va maqsadi bo‘lishi mumkin.'],
 ];
 // a different quote every day (Tashkent time); a shuffled order so neighbours don't repeat the same author
 const dayNum = () => Math.floor((Date.now() + 5 * 3600e3) / 864e5);              // Tashkent calendar day
@@ -229,8 +229,20 @@ const QPHOTO = [
 ];
 const photoUrl = f => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=360`;
 const quoteArt0 = key => `<svg class="qart" viewBox="0 0 92 116" aria-hidden="true">${ART_DEFS}<g class="kb">${ART[key] || ART.book}</g><rect width="92" height="116" fill="url(#aVig)"/></svg>`;
-const quoteArt = (key, text = '') => { const q = QPHOTO.find(x => text.startsWith(x[0])), p = q ? [q[1], q[2]] : PHOTO[key] || PHOTO.book;
-  return `${quoteArt0(key)}<img class="qphoto" src="${photoUrl(p[0])}" alt="" title="${esc(p[1])}" loading="lazy" referrerpolicy="no-referrer" onload="this.classList.add('ok')" onerror="this.remove()">`; };
+const quoteArt = (key, text = '', author = '') => {
+  const words = author.replace(/[«»"]/g, '').split(/\s+/).filter(w => /^[A-ZА-ЯЁO‘G‘SH]/.test(w));
+  if (!author || /maqol/i.test(author) || !words.length) return quoteArt0(key);
+  const last = words[words.length - 1].replace(/\.$/, ''), ini = (words.length > 1 ? words[0][0] : '') + last[0];
+  return `<svg class="cameo" viewBox="0 0 112 140" aria-hidden="true">
+    <defs><radialGradient id="cmIn" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#7a2a1c"/><stop offset=".7" stop-color="#3e120b"/><stop offset="1" stop-color="#1e0805"/></radialGradient></defs>
+    <ellipse cx="56" cy="66" rx="50" ry="60" fill="url(#iGold)"/><ellipse cx="56" cy="66" rx="45" ry="55" fill="#2a1606"/>
+    <ellipse cx="56" cy="66" rx="42" ry="52" fill="url(#cmIn)"/>
+    <ellipse cx="56" cy="66" rx="37" ry="47" fill="none" stroke="#e6c06a" stroke-opacity=".45" stroke-dasharray="1.5 3"/>
+    <path d="M36 30q20-10 40 0M36 102q20 10 40 0" fill="none" stroke="#e6c06a" stroke-opacity=".6" stroke-width="1.2"/>
+    <text x="56" y="${ini.length > 1 ? 80 : 82}" text-anchor="middle" font-family="Great Vibes, cursive" font-size="${ini.length > 1 ? 44 : 52}" fill="url(#iGold)">${esc(ini)}</text>
+    <path d="M10 118h92l-6 9 6 9H10l6-9z" fill="#8e2a22" stroke="#e6c06a" stroke-width=".8"/>
+    <text x="56" y="131" text-anchor="middle" font-family="Cinzel, serif" font-weight="700" font-size="${last.length > 9 ? 8.5 : 10}" letter-spacing="1" fill="#f6e3b0">${esc(last.toUpperCase())}</text>
+  </svg>`; };
 
 const ICON = {
   test: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',
@@ -712,7 +724,7 @@ function pointsGlass(score) {
 /* ---------- screens ---------- */
 function home() {
   setTab('home');
-  const [text, author, source, art] = dayQuote();
+  const [text, author, source, art, mean] = dayQuote();
   const h = hist(), score = h.reduce((s, a) => s + (a.score || 0), 0);
   const name = store.get('ks_name', '');
   render(`
@@ -727,9 +739,9 @@ function home() {
     <section class="parch" style="margin-top:6px">${corners}
       <div class="ribbon">KUN IBORASI</div>
       <div class="quote">
-        <div class="portrait">${quoteArt(art, text)}</div>
+        <div class="portrait">${quoteArt(art, text, author)}</div>
         <div><div class="quote-text">${('«' + text + '»').split(' ').map((w, k, all) => `<span class="w hl" style="--k:${k}">${esc(w)}${k < all.length - 1 ? ' ' : ''}</span>`).join('')}</div>
-        <div class="quote-by">— ${esc(author)}${source ? ', ' + esc(source) : ''}</div></div>
+        <div class="quote-by">— ${esc(author)}${source ? ', ' + esc(source) : ''}</div>${mean ? `<div class="quote-mean"><b>Ma’nosi:</b> ${esc(mean)}</div>` : ''}</div>
       </div>
     </section>
     ${getKey() ? '' : `<button class="item keycard" style="text-align:left;color:inherit" onclick="location.hash='#settings'">
@@ -743,7 +755,7 @@ function home() {
       ${tile('key', 'AI kalit', getKey() ? 'ulangan ✓' : 'ulanmagan', "location.hash='#settings'")}
       ${tile('scroll', 'Kitobdan parcha', typeof dayPara === 'function' ? '«' + dayPara().title + '»' : '', "location.hash='#paragraf'")}
       ${tile('gramo', 'Audio kitoblar', 'tez orada', "toast('Tez orada qo‘shiladi ✨')", 'soon')}
-      ${tile('wand', 'Qisqa quiz ⚡', (n => n ? `javoningizda ${n} ta kitob — hammasidan 7 ta chaqmoq savol` : 'o‘qigan kitoblaringizni javonga qo‘ying — hammasidan aralash 7 ta savol')(store.get('ks_shelf', []).length), "location.hash='#quick'", 'wide')}
+      ${tile('wand', 'Chaqmoq sinov ⚡', (n => n ? `javoningizda ${n} ta kitob — hammasidan 7 ta chaqmoq savol` : 'o‘qigan kitoblaringizni javonga qo‘ying — hammasidan aralash 7 ta savol')(store.get('ks_shelf', []).length), "location.hash='#quick'", 'wide')}
       ${tile('orb', 'Sehrli hikoyalar', 'janr va darajani tanlang — AI siz uchun yangi hikoya to‘qiydi', "location.hash='#hikoya'", 'wide')}
       ${tile('paper', 'Kun maqolasi', typeof dayArticle === 'function' ? dayArticle().title : '', "location.hash='#maqola'", 'wide')}
     </div>`, true);

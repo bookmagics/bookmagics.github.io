@@ -1366,3 +1366,39 @@ th{font-family:'Libre Baskerville','IM Fell English SC',Cinzel,serif;font-size:1
 .qnote.ok .qn-head{color:#2f6a1a}.qnote.no .qn-head{color:#a02a1c}
 .qn-body{font:500 20px/1.3 'Caveat',cursive;margin-top:4px;color:#2e2214}
 .qn-sign{text-align:right;font:italic 12px 'IM Fell English',serif;color:#8a7350;margin-top:4px}
+
+/* author cameo instead of an unrelated painting */
+.portrait .cameo{display:block;width:100%;height:100%;filter:drop-shadow(0 4px 8px rgba(40,20,0,.45))}
+.quote.show .portrait .cameo{animation:develop 2.2s ease-out both}
+.quote-mean{margin-top:10px;padding-top:8px;border-top:1px dashed rgba(92,67,38,.35);font-family:'EB Garamond',serif;font-size:15px;line-height:1.4;color:#4a3218;opacity:0}
+.quote-mean b{font-family:'IM Fell English SC',serif;font-weight:400;color:#8e2a22;letter-spacing:.5px}
+.quote.show .quote-mean{animation:inkIn .8s ease-out 2.2s both}
+
+/* Chaqmoq sinov — difficulty picker */
+.qlv-wrap{margin:18px 0 14px}
+.qlv-lbl{text-align:center;margin-bottom:10px}
+.qlv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.qlv{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 6px 12px;border:0;border-radius:10px 10px 4px 4px;cursor:pointer;color:#e9d6a6;text-align:center;
+  background:radial-gradient(90% 60% at 50% 0%,rgba(255,200,120,.12),transparent 70%),linear-gradient(170deg,#2f2010,#160e07 85%);
+  box-shadow:0 0 0 1px #2a1b0c,0 0 0 2px #6e5422,inset 0 0 18px rgba(0,0,0,.6),0 6px 14px rgba(0,0,0,.5);
+  opacity:.72;transform:translateY(0) scale(.97);transition:transform .35s cubic-bezier(.2,.9,.3,1.3),opacity .3s,box-shadow .3s;animation:qlvIn .55s ease-out both;animation-delay:calc(var(--i)*90ms)}
+.qlv:hover{opacity:.9}
+.qlv.on{opacity:1;transform:translateY(-5px) scale(1);
+  box-shadow:0 0 0 1px #2a1b0c,0 0 0 2px #f0d08a,0 0 0 4px #1a1008,0 0 0 5px #b8863b,inset 0 0 22px rgba(0,0,0,.5),0 12px 24px rgba(0,0,0,.6),0 0 26px var(--glow)}
+.qlv.oson{--glow:rgba(255,190,90,.45)}.qlv.orta{--glow:rgba(150,200,255,.4)}.qlv.qiyin{--glow:rgba(255,80,60,.5)}
+.qlv-seal{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b8473a,#6e1a12 60%,#3e0c08);box-shadow:0 0 0 2px #e6c06a,0 0 0 4px #2a1606,0 4px 10px rgba(0,0,0,.6)}
+.qlv.orta .qlv-seal{background:radial-gradient(circle at 35% 30%,#3d6a8e,#1c3550 60%,#0c1824)}
+.qlv.qiyin .qlv-seal{background:radial-gradient(circle at 35% 30%,#5a5a2a,#2a2810 60%,#121006)}
+.qlv-ico{font-size:26px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.qlv.on .qlv-ico{animation:qlvBob 2.2s ease-in-out infinite}
+.qlv.on.qiyin .qlv-seal{animation:qlvFire 1.6s ease-in-out infinite}
+.qlv-name{font-family:'Cinzel',serif;font-size:14px;letter-spacing:1px;color:#f6e3b0}
+.qlv-bolts i{font-style:normal;font-size:12px;filter:drop-shadow(0 0 4px rgba(255,210,90,.8))}
+.qlv-bolts i.off{filter:grayscale(1);opacity:.25}
+.qlv-d{font-family:'EB Garamond',serif;font-size:12.5px;line-height:1.25;color:#cdb688;min-height:31px}
+.qlv-meta{font-size:11px;letter-spacing:.5px;color:#a88c5c;border-top:1px solid rgba(217,180,95,.25);padding-top:5px;width:80%}
+@keyframes qlvIn{from{opacity:0;transform:translateY(14px) scale(.9)}}
+@keyframes qlvBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-5deg)}}
+@keyframes qlvFire{0%,100%{box-shadow:0 0 0 2px #e6c06a,0 0 0 4px #2a1606,0 0 10px rgba(255,90,40,.5)}50%{box-shadow:0 0 0 2px #f0d08a,0 0 0 4px #2a1606,0 0 22px rgba(255,90,40,.9)}}
+@media (max-width:380px){.qlv-d{display:none}.qlv-seal{width:44px;height:44px}}
